@@ -1,9 +1,10 @@
 // Leituras do treino em andamento, num formato pronto para as telas.
 import { planFor, targetFor, type RuleCfg, type Target } from '../../core/progression'
+import { bestSet, e1rm, recordReach, safeTarget } from '../../core/records'
 import type { FichaExercise, Session, SetLog, SetValue } from '../../core/types'
 import type { KataDb, Local } from '../../data/db'
 import { listExercises } from '../../data/repos/fichaExercises'
-import { currentSession, lastTimeFor } from '../../data/repos/sessions'
+import { currentSession, historyFor } from '../../data/repos/sessions'
 import { sessionLogs } from '../../data/repos/setLogs'
 
 export interface Prefs {
@@ -27,6 +28,9 @@ export interface ExerciseState {
   logs: Local<SetLog>[]
   /** Só as séries de trabalho de hoje. */
   work: Local<SetLog>[]
+  /** Recorde dos treinos anteriores (0 = sem recorde: sem modo recorde). */
+  histBest: number
+  histBestSet: SetValue | null
 }
 
 export interface WorkoutView {
@@ -45,10 +49,13 @@ export async function loadWorkout(db: KataDb): Promise<WorkoutView | null> {
   const [fes, logs, profile] = await Promise.all([listExercises(db, session.treinoId), sessionLogs(db, session.id), db.profiles.get(db.userId)])
   const exercises = await Promise.all(
     fes.map(async (ex) => {
-      const last = await lastTimeFor(db, ex.exerciseRef)
+      const h = await historyFor(db, ex.exerciseRef)
       const mine = logs.filter((l) => l.fichaExerciseId === ex.id)
       const cfg = cfgOf(ex)
-      return { ex, cfg, last, fresh: !last.length, plan: planFor(last, cfg, ex.sets), logs: mine, work: mine.filter((l) => !l.isWarmup) }
+      return {
+        ex, cfg, last: h.last, fresh: !h.last.length, plan: planFor(h.last, cfg, ex.sets),
+        logs: mine, work: mine.filter((l) => !l.isWarmup), histBest: h.best, histBestSet: h.bestSet,
+      }
     }),
   )
   const prefs = profile && !profile.deletedAt
@@ -70,3 +77,31 @@ export const isComplete = (s: ExerciseState, extra = false): boolean => s.work.l
 export function plannedTargets(s: ExerciseState): Target[] {
   return Array.from({ length: s.ex.sets }, (_, i) => targetFor(s.last, s.cfg, s.ex.sets, s.work.map(valueOf), i))
 }
+
+/** Recorde agora: o dos treinos anteriores ou o de hoje, se passou. */
+export function bestNow(s: ExerciseState): number {
+  return Math.max(s.histBest, ...s.work.map((l) => e1rm(l.weightKg, l.reps)))
+}
+
+/** O recorde como série (o de hoje, se passou o anterior). */
+export function bestSetNow(s: ExerciseState): SetValue | null {
+  const today = bestSet(s.work.map(valueOf))
+  if (today && e1rm(today.w, today.r) >= s.histBest) return today
+  return s.histBestSet
+}
+
+/** Tem recorde para tentar (FR-035). Primeira vez ou sem carga: não. */
+export const hasRecord = (s: ExerciseState): boolean => s.histBest > 0
+
+/** Meta fora do modo recorde: não vem pronta para recorde (FR-023). */
+export function safeTargetOf(s: ExerciseState): Target {
+  const raw = targetOf(s)
+  if (!hasRecord(s)) return raw
+  const n = s.work.length
+  const last = s.last.length ? s.last[Math.min(n, s.last.length - 1)] : null
+  return safeTarget(raw, last, bestNow(s))
+}
+
+/** "Recorde ao alcance": a meta da progressão passaria do recorde (FR-035, sol na lista). */
+export const reachOf = (s: ExerciseState, extra = false): boolean =>
+  hasRecord(s) && !isComplete(s, extra) && recordReach(targetOf(s), bestNow(s))

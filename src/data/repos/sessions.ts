@@ -1,8 +1,10 @@
 // Treinos feitos ou em andamento (data-model.md › sessions.status, sessions.local_date, sessions.ficha_size).
 // Só existe um em andamento por conta; ele sobrevive a fechar o app (FR-020).
+import Dexie from 'dexie'
 import { RuleError } from '../../core/errors'
 import { localDate } from '../../core/ficha'
 import { lastTime } from '../../core/lastTime'
+import { bestSet, e1rm } from '../../core/records'
 import { letterOf, type Session, type SetValue } from '../../core/types'
 import type { KataDb, Local } from '../db'
 import { newRow, saveRow } from './base'
@@ -49,10 +51,25 @@ export async function startSession(db: KataDb, treinoId: string, opts: { countsI
   })
 }
 
-/** "Última vez" de um exercício, lida do banco (índice [exerciseRef+loggedAt]). */
-export async function lastTimeFor(db: KataDb, exerciseRef: string): Promise<SetValue[]> {
-  const logs = await db.setLogs.where('[exerciseRef+loggedAt]').between([exerciseRef, ''], [exerciseRef, '￿']).toArray()
-  if (!logs.length) return []
-  const sessions = await db.sessions.where('id').anyOf([...new Set(logs.map((l) => l.sessionId))]).toArray()
-  return lastTime(logs, sessions, exerciseRef)
+export interface ExerciseHistory {
+  /** "Última vez" (séries de trabalho). */
+  last: SetValue[]
+  /** Recorde (maior 1RM de Epley) dos treinos concluídos; 0 = sem recorde. */
+  best: number
+  /** A série do recorde, para mostrar "recorde: 60 kg". */
+  bestSet: SetValue | null
 }
+
+/** Última vez e recorde de um exercício, lidos do banco (índice [exerciseRef+loggedAt]). */
+export async function historyFor(db: KataDb, exerciseRef: string): Promise<ExerciseHistory> {
+  const logs = await db.setLogs.where('[exerciseRef+loggedAt]').between([exerciseRef, Dexie.minKey], [exerciseRef, Dexie.maxKey]).toArray()
+  if (!logs.length) return { last: [], best: 0, bestSet: null }
+  const sessions = await db.sessions.where('id').anyOf([...new Set(logs.map((l) => l.sessionId))]).toArray()
+  const done = new Set(sessions.filter((s) => s.status === 'done' && !s.deletedAt).map((s) => s.id))
+  const work = logs.filter((l) => !l.deletedAt && !l.isWarmup && done.has(l.sessionId)).map((l) => ({ w: l.weightKg, r: l.reps }))
+  const top = bestSet(work)
+  return { last: lastTime(logs, sessions, exerciseRef), best: top ? e1rm(top.w, top.r) : 0, bestSet: top }
+}
+
+/** "Última vez" de um exercício. */
+export const lastTimeFor = async (db: KataDb, exerciseRef: string): Promise<SetValue[]> => (await historyFor(db, exerciseRef)).last
