@@ -1,0 +1,119 @@
+/* Entrada (protótipo: .onb, .alt, .or, .ocard) */
+.onb {
+  gap: 12px;
+  padding: 20px 0 max(16px, env(safe-area-inset-bottom, 0px));
+}
+.onb h1 {
+  font: 800 30px/1.1 var(--disp);
+  text-wrap: balance;
+}
+.onb-hero {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  text-align: center;
+}
+.onb-top {
+  display: grid;
+  gap: 6px;
+}
+.onb-form {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.onb-form.mid,
+.onb-mid {
+  display: grid;
+  align-content: center;
+  gap: 10px;
+}
+.onb-list {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+.onb-foot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+}
+.onb .link.center {
+  justify-self: center;
+}
+.onb .fg {
+  color: var(--fg);
+}
+.onb .alt {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 14px;
+  background: var(--sf);
+  border: 1px solid var(--line);
+  font-weight: 700;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--fg);
+}
+.onb .alt svg {
+  width: 20px;
+  height: 20px;
+}
+.onb .or {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mu);
+  font-size: 13px;
+}
+.onb .or::before,
+.onb .or::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.ocard {
+  width: 100%;
+  text-align: left;
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 14px;
+  display: grid;
+  gap: 4px;
+  color: var(--fg);
+}
+.ocard b {
+  font: 800 18px/1.2 var(--disp);
+}
+.ocard small {
+  color: var(--mu);
+  font-size: 13.5px;
+  line-height: 1.4;
+}
+.ocard[aria-pressed='true'] {
+  border: 2px solid var(--ac);
+  background: color-mix(in srgb, var(--ac) 8%, var(--sf));
+}
+.ocard:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.onb .qdots {
+  display: flex;
+  gap: 5px;
+}
+.onb .qdots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.onb .qdots i.on {
+  background: var(--ac);
+}
