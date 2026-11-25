@@ -274,14 +274,14 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 
 ### Tests for User Story 7 ⚠️
 
-- [ ] T105 [P] [US7] Escrever testes do mês do histórico (grade segunda a domingo, resumo "N treinos · X t · Y recordes", marca de recorde e de surpresa, dois treinos no mesmo dia) em `src/core/history.test.ts`
-- [ ] T106 [P] [US7] Escrever testes de componente do Histórico (calendário, hoje destacado, card com letra, nome, data, duração, toneladas, séries, esforço, etiquetas de energia, dor e surpresa, nota; "Ver séries de cada exercício"; alternar treinos do mesmo dia; mês vazio "Nenhum treino neste mês.") e o estado de erro (FR-056: falha ao salvar mostra "Não foi possível salvar. Tentar novamente" sem perder o que foi ajustado; falha ao carregar mostra a mensagem com "Tentar novamente") em `src/features/historico/HistoricoPage.test.tsx`
+- [X] T105 [P] [US7] Escrever testes do mês do histórico (grade segunda a domingo, resumo "N treinos · X t · Y recordes", marca de recorde e de surpresa, dois treinos no mesmo dia) em `src/core/history.test.ts`
+- [X] T106 [P] [US7] Escrever testes de componente do Histórico (calendário, hoje destacado, card com letra, nome, data, duração, toneladas, séries, esforço, etiquetas de energia, dor e surpresa, nota; "Ver séries de cada exercício"; alternar treinos do mesmo dia; mês vazio "Nenhum treino neste mês.") e o estado de erro (FR-056: falha ao salvar mostra "Não foi possível salvar. Tentar novamente" sem perder o que foi ajustado; falha ao carregar mostra a mensagem com "Tentar novamente") em `src/features/historico/HistoricoPage.test.tsx`
 
 ### Implementation for User Story 7
 
-- [ ] T107 [US7] Implementar `src/core/history.ts`; passar T105
-- [ ] T108 [US7] Implementar `src/features/historico/HistoricoPage.tsx` e `src/features/historico/SessionSetsSheet.tsx` (rota `/historico/:ano-:mes`); passar T106
-- [ ] T109 [US7] Escrever e passar o fluxo do histórico em `e2e/historico.spec.ts`
+- [X] T107 [US7] Implementar `src/core/history.ts`; passar T105
+- [X] T108 [US7] Implementar `src/features/historico/HistoricoPage.tsx` e `src/features/historico/SessionSetsSheet.tsx` (rota `/historico/:ano-:mes`); passar T106
+- [X] T109 [US7] Escrever e passar o fluxo do histórico em `e2e/historico.spec.ts`
 
 **Checkpoint**: tudo o que foi treinado aparece no calendário
 
