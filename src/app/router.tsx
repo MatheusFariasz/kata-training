@@ -5,6 +5,7 @@ import { FichasPage } from '../features/fichas/FichasPage'
 import { TreinoDetail } from '../features/fichas/TreinoDetail'
 import { InicioPage } from '../features/inicio/InicioPage'
 import { ExerciseScreen } from '../features/treino/ExerciseScreen'
+import { SummaryPage } from '../features/treino/SummaryPage'
 import { TreinoShell } from '../features/treino/TreinoShell'
 import { WorkoutList } from '../features/treino/WorkoutList'
 import { GuardContext } from './GuardContext'
@@ -63,7 +64,7 @@ export const routes: RouteObject[] = [
             element: <TreinoShell />,
             children: [
               { path: '/treino', element: <WorkoutList /> },
-              { path: '/treino/resumo', element: <Placeholder title="Resumo" /> },
+              { path: '/treino/resumo', element: <SummaryPage /> },
               { path: '/treino/:fichaExerciseId', element: <ExerciseScreen /> },
             ],
           },

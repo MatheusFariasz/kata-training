@@ -1,11 +1,14 @@
 // Lista do treino em andamento (FR-019): título, contador, barra em onda e a meta de todas as séries.
 // Sair mantém o treino para retomar (FR-020).
+import { useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useDb } from '../../app/DbContext'
 import { fmtSet } from '../../core/progression'
 import { useLiveQuery } from '../../data/useLiveQuery'
 import { Button } from '../../ui/Button'
 import { ErrorState } from '../../ui/ErrorState'
+import { toast } from '../../ui/Toast'
+import { FinishSheet } from './FinishSheet'
 import { doneCount, isComplete, loadWorkout, plannedTargets, reachOf } from './queries'
 import { useWorkoutUi } from './workoutStore'
 import './treino.css'
@@ -15,6 +18,7 @@ export function WorkoutList() {
   const navigate = useNavigate()
   const live = useLiveQuery(() => loadWorkout(db), [db])
   const extra = useWorkoutUi((s) => s.extra)
+  const [confirm, setConfirm] = useState<string[] | null>(null)
 
   if (live.status === 'loading') return <div className="page wo" aria-busy="true" />
   if (live.status === 'error')
@@ -30,6 +34,17 @@ export function WorkoutList() {
   const totalSets = exercises.reduce((t, s) => t + s.ex.sets, 0)
   const doneSets = exercises.reduce((t, s) => t + doneCount(s), 0)
   const pct = totalSets ? (100 * doneSets) / totalSets : 0
+
+  /** FR-038: precisa de ao menos uma série; com séries abertas, confirma com a lista. */
+  const finish = () => {
+    if (!exercises.some((s) => s.work.length)) {
+      toast.show({ text: 'Registre ao menos uma série para finalizar' })
+      return
+    }
+    const missing = exercises.filter((s) => s.work.length < s.ex.sets).map((s) => s.ex.name)
+    if (missing.length) setConfirm(missing)
+    else navigate('/treino/resumo')
+  }
 
   return (
     <div className="page wo">
@@ -75,8 +90,9 @@ export function WorkoutList() {
         })}
       </div>
       <div className="foot">
-        <Button onClick={() => navigate('/treino/resumo')}>Finalizar treino</Button>
+        <Button onClick={finish}>Finalizar treino</Button>
       </div>
+      {confirm && <FinishSheet missing={confirm} onClose={() => setConfirm(null)} onFinish={() => navigate('/treino/resumo')} />}
     </div>
   )
 }

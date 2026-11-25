@@ -52,10 +52,13 @@ describe('lista do treino', () => {
     expect((await currentSession(db))?.status).toBe('in_progress')
   })
 
-  it('"Finalizar treino" vai para o resumo', async () => {
-    await seedWorkout(db)
+  it('"Finalizar treino" com tudo feito vai direto para o resumo', async () => {
+    const { supino, triceps, session } = await seedWorkout(db)
+    for (let i = 0; i < 4; i++) await logSet(db, session!.id, supino, { w: 60, r: 9 })
+    for (let i = 0; i < 3; i++) await logSet(db, session!.id, triceps, { w: 20, r: 12 })
     const router = renderWorkout(db, '/treino')
-    await userEvent.click(await screen.findByRole('button', { name: 'Finalizar treino' }))
+    await screen.findByLabelText('2 de 2 exercícios completos')
+    await userEvent.click(screen.getByRole('button', { name: 'Finalizar treino' }))
     expect(router.state.location.pathname).toBe('/treino/resumo')
   })
 

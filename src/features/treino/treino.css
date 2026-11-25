@@ -706,3 +706,144 @@ textarea.f {
   color: var(--po);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--pr) 25%, transparent);
 }
+
+/* Resumo e questionário (US3) */
+.sum {
+  gap: 8px;
+}
+.sum2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sum2 .n {
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1;
+  display: block;
+  margin-top: 6px;
+}
+.sum .small {
+  font-size: 13px;
+}
+.up {
+  color: var(--ok);
+}
+.down {
+  color: var(--pr);
+}
+.rseal {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--pr);
+}
+.rseal.gold {
+  background: var(--gd);
+}
+.rseal.ghost {
+  background: transparent;
+  border: 2px dashed var(--line);
+}
+.sumrows {
+  overflow: auto;
+}
+.var {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.var:last-child {
+  border-bottom: 0;
+}
+.var .n {
+  font-size: 20px;
+  font-weight: 700;
+}
+.quiz {
+  display: grid;
+  gap: clamp(6px, 1.1vh, 10px);
+}
+.qtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 44px;
+}
+.qtop .qb {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  background: var(--sf2);
+  font-weight: 700;
+  font-size: 13px;
+}
+.qdots {
+  display: flex;
+  gap: 5px;
+}
+.qdots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.qdots i.on {
+  background: var(--ac);
+}
+.qstep {
+  display: grid;
+  gap: 8px;
+}
+.qq {
+  font: 800 18px/1.2 var(--disp);
+}
+.qopts {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.qopts button {
+  flex: 1 0 auto;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: var(--sf2);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+.qopts.n5 button {
+  flex: 1;
+  font: 700 19px/1 var(--num);
+}
+.qopts.big button {
+  min-height: 46px;
+  font-size: 15px;
+}
+.qopts button[aria-pressed='true'] {
+  background: var(--ac);
+  color: var(--oa);
+}
+.qscale {
+  font-size: 12px;
+  display: flex;
+  justify-content: space-between;
+}
+.qnext {
+  min-height: 44px;
+  font-size: 15px;
+}
+.qdone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+.quiz textarea.f {
+  min-height: 64px;
+}

@@ -12,8 +12,11 @@ import { createFicha } from '../../data/repos/fichas'
 import { startSession } from '../../data/repos/sessions'
 import { listTreinos, updateTreino } from '../../data/repos/treinos'
 import { makeSession, makeSetLog, USER_A } from '../../test/factories'
+import { LeavesHost } from '../../ui/Leaves'
 import { ToastHost } from '../../ui/Toast'
+import { WaveCoverHost } from '../../ui/WaveCover'
 import { ExerciseScreen } from './ExerciseScreen'
+import { SummaryPage } from './SummaryPage'
 import { TreinoShell } from './TreinoShell'
 import { WorkoutList } from './WorkoutList'
 import { workout } from './workoutStore'
@@ -48,10 +51,10 @@ export function renderWorkout(db: KataDb, path: string) {
   const router = createMemoryRouter(
     [
       { path: '/', element: <h1>Início</h1> },
-      { path: '/treino/resumo', element: <h1>Resumo</h1> },
       {
         element: <TreinoShell />,
         children: [
+          { path: '/treino/resumo', element: <SummaryPage /> },
           { path: '/treino', element: <WorkoutList /> },
           { path: '/treino/:fichaExerciseId', element: <ExerciseScreen /> },
         ],
@@ -63,6 +66,8 @@ export function renderWorkout(db: KataDb, path: string) {
     <DbContext.Provider value={db}>
       <RouterProvider router={router} />
       <ToastHost />
+      <WaveCoverHost />
+      <LeavesHost />
     </DbContext.Provider>,
   )
   return router
