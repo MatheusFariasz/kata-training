@@ -4,6 +4,8 @@
 import { expect, test } from './support/setup'
 
 test('montar e manter as fichas', async ({ page, account, seeded }) => {
+  // O fluxo é longo e espera a sincronização: com os testes em paralelo, 30 s fica apertado.
+  test.setTimeout(60_000)
   await page.goto('/')
   await page.getByRole('link', { name: 'Fichas' }).click()
 
