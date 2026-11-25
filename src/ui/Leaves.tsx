@@ -8,6 +8,7 @@ const LIFE_MS = 7000
 interface Leaf {
   id: number
   style: CSSProperties
+  drift?: boolean
 }
 
 const useLeaves = create<{ leaves: Leaf[] }>(() => ({ leaves: [] }))
@@ -30,12 +31,29 @@ export function dropLeaves(n = 6): void {
   setTimeout(() => useLeaves.setState((s) => ({ leaves: s.leaves.filter((l) => !ids.has(l.id)) })), LIFE_MS)
 }
 
+/** Três folhas atravessando a tela de lado (uma vez por dia no Início). */
+export function driftLeaves(): void {
+  const batch: Leaf[] = [0, 700, 1500].map((delay, i) => ({
+    id: ++seq,
+    drift: true,
+    style: {
+      top: `${70 + i * 60}px`,
+      animationDelay: `${delay}ms`,
+      '--lc': COLORS[i % COLORS.length],
+      '--d': `${6 + i * 0.6}s`,
+    } as CSSProperties,
+  }))
+  useLeaves.setState((s) => ({ leaves: [...s.leaves, ...batch] }))
+  const ids = new Set(batch.map((l) => l.id))
+  setTimeout(() => useLeaves.setState((s) => ({ leaves: s.leaves.filter((l) => !ids.has(l.id)) })), 9000)
+}
+
 export function LeavesHost() {
   const leaves = useLeaves((s) => s.leaves)
   return (
     <>
       {leaves.map((l) => (
-        <span key={l.id} className="leaf" style={l.style} aria-hidden="true">
+        <span key={l.id} className={`leaf${l.drift ? ' drift' : ''}`} style={l.style} aria-hidden="true">
           <svg viewBox="-12 -12 24 24">
             <path d="M0 -11 C7 -6 8 4 0 11 C-8 4 -7 -6 0 -11Z" fill="var(--lc)" />
             <path d="M0 -9 V11" stroke="rgba(0,0,0,.25)" strokeWidth="1" />

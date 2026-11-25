@@ -589,3 +589,36 @@
   stroke: var(--ac);
   stroke-width: 2;
 }
+.leaf.drift {
+  top: 90px;
+  left: -24px;
+  opacity: 0;
+  animation: ldrift var(--d, 6.5s) ease-in-out forwards;
+}
+@keyframes ldrift {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  20% {
+    transform: translate(18vw, -40px) rotate(120deg);
+  }
+  38% {
+    transform: translate(34vw, 50px) rotate(260deg);
+  }
+  55% {
+    transform: translate(52vw, -30px) rotate(420deg);
+  }
+  72% {
+    transform: translate(70vw, 60px) rotate(560deg);
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(min(110vw, 520px), 10px) rotate(720deg);
+    opacity: 0;
+  }
+}
