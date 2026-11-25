@@ -1,0 +1,164 @@
+/* Aba Fichas (protótipo: .fsel, .tgrid, .tcard, .flist, .fitem, .newf, .swatch) */
+.fsel {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border-left: 5px solid var(--ac);
+}
+.fsel b {
+  font: 800 18px/1.1 var(--disp);
+  display: block;
+  margin-top: 4px;
+}
+.fsel .mu {
+  font-size: 13px;
+}
+.tgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-content: start;
+  overflow: auto;
+}
+.tcard {
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--tc, var(--line));
+  border-radius: 14px;
+  padding: 12px;
+  text-align: left;
+  display: grid;
+  gap: 6px;
+  min-height: 92px;
+  align-content: start;
+}
+.tcard b {
+  font: 800 16px/1.15 var(--disp);
+}
+.tcard .mu {
+  font-size: 12px;
+}
+.tcard.add {
+  border-style: dashed;
+  place-items: center;
+  align-content: center;
+  color: var(--ac);
+  font-weight: 700;
+}
+.tdh {
+  flex: 1;
+  min-width: 0;
+}
+.tdh h1 {
+  font: 800 22px/1.1 var(--disp);
+}
+.tdh .mu {
+  font-size: 13px;
+}
+.exlist {
+  padding: 4px 12px;
+  overflow: auto;
+}
+.flist {
+  display: grid;
+  gap: 8px;
+}
+.fitem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  min-height: 62px;
+}
+.fitem .rd {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--mu);
+  flex: none;
+  position: relative;
+}
+.fitem .tx {
+  flex: 1;
+  min-width: 0;
+}
+.fitem b {
+  display: block;
+  font: 800 17px/1.15 var(--disp);
+}
+.fitem small {
+  color: var(--mu);
+  font-size: 12px;
+}
+.fitem.on {
+  border: 2px solid var(--ac);
+  background: color-mix(in srgb, var(--ac) 10%, var(--sf));
+}
+.fitem.on .rd {
+  border-color: var(--ac);
+}
+.fitem.on .rd::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--ac);
+}
+.fitem .badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--oa);
+  background: var(--ac);
+  border-radius: 999px;
+  padding: 4px 10px;
+}
+.newf {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.newf button {
+  min-height: 64px;
+  border-radius: 14px;
+  border: 1.5px dashed var(--ac);
+  color: var(--ac);
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.newf button svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.swatch {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.swatch button {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--tc);
+  box-shadow: inset 0 0 0 3px var(--sf);
+}
+.swatch button[aria-pressed='true'] {
+  outline: 3px solid var(--fg);
+  outline-offset: 1px;
+}
