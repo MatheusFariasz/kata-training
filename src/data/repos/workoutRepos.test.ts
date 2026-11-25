@@ -4,7 +4,7 @@ import { USER_A } from '../../test/factories'
 import { closeAccountDb, openAccountDb, type KataDb } from '../db'
 import { addExercise } from './fichaExercises'
 import { createFicha } from './fichas'
-import { currentSession, lastTimeFor, startSession } from './sessions'
+import { currentSession, finishSession, lastTimeFor, previousVolume, startSession } from './sessions'
 import { correctSet, logSet, removeSet, sessionLogs } from './setLogs'
 import { addTreino, listTreinos, updateTreino } from './treinos'
 
@@ -91,5 +91,44 @@ describe('setLogs', () => {
     expect(await lastTimeFor(db, 'lib:supino-reto')).toEqual([])
     await db.sessions.update(s.id, { status: 'done', finishedAt: new Date().toISOString() })
     expect(await lastTimeFor(db, 'lib:supino-reto')).toEqual([{ w: 60, r: 9 }, { w: 60, r: 8 }])
+  })
+})
+
+describe('finishSession', () => {
+  const answers = { effort: 4, energy: 'disposto' as const, pain: [], note: '  dormi bem ' }
+
+  it('grava done, término, respostas e complete; a última vez passa a ser este treino', async () => {
+    const { a, ex } = await setup()
+    const s = await startSession(db, a.id)
+    for (let i = 0; i < 3; i++) await logSet(db, s.id, ex, { w: 62.5, r: 8 })
+    const done = await finishSession(db, s.id, answers)
+    expect(done).toMatchObject({ status: 'done', complete: true, effort: 4, energy: 'disposto', pain: [], note: 'dormi bem', countsInQueue: true })
+    expect(done.finishedAt).not.toBeNull()
+    expect(await currentSession(db)).toBeUndefined()
+    expect(await lastTimeFor(db, 'lib:supino-reto')).toEqual([{ w: 62.5, r: 8 }, { w: 62.5, r: 8 }, { w: 62.5, r: 8 }])
+  })
+
+  it('com séries abertas fica incompleto; pular respostas guarda null', async () => {
+    const { a, ex } = await setup()
+    const s = await startSession(db, a.id)
+    await logSet(db, s.id, ex, { w: 60, r: 9 })
+    const done = await finishSession(db, s.id, { effort: null, energy: null, pain: null, note: null })
+    expect(done).toMatchObject({ complete: false, effort: null, energy: null, pain: null, note: null })
+  })
+
+  it('sem série de trabalho não salva', async () => {
+    const { a, ex } = await setup()
+    const s = await startSession(db, a.id)
+    await logSet(db, s.id, ex, { w: 30, r: 10, warmup: true })
+    await expect(finishSession(db, s.id, answers)).rejects.toThrow('Registre ao menos uma série para finalizar')
+  })
+
+  it('volume do último treino igual', async () => {
+    const { a, ex } = await setup()
+    const s1 = await startSession(db, a.id)
+    await logSet(db, s1.id, ex, { w: 60, r: 10 })
+    await finishSession(db, s1.id, answers)
+    const s2 = await startSession(db, a.id)
+    expect(await previousVolume(db, s2)).toBe(600)
   })
 })

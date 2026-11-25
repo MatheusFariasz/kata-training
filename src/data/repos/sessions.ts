@@ -5,7 +5,8 @@ import { RuleError } from '../../core/errors'
 import { localDate } from '../../core/ficha'
 import { lastTime } from '../../core/lastTime'
 import { bestSet, e1rm } from '../../core/records'
-import { letterOf, type Session, type SetValue } from '../../core/types'
+import { isSessionComplete } from '../../core/summary'
+import { letterOf, type Energy, type PainSpot, type Session, type SetValue } from '../../core/types'
 import type { KataDb, Local } from '../db'
 import { newRow, saveRow } from './base'
 
@@ -73,3 +74,53 @@ export async function historyFor(db: KataDb, exerciseRef: string): Promise<Exerc
 
 /** "Última vez" de um exercício. */
 export const lastTimeFor = async (db: KataDb, exerciseRef: string): Promise<SetValue[]> => (await historyFor(db, exerciseRef)).last
+
+/** Volume do último treino concluído do mesmo treino (null se não houver). */
+export async function previousVolume(db: KataDb, session: Session): Promise<number | null> {
+  const prev = (await db.sessions.where('treinoId').equals(session.treinoId).filter((s) => s.status === 'done' && !s.deletedAt && s.id !== session.id).toArray())
+    .sort((a, b) => (b.finishedAt ?? b.startedAt).localeCompare(a.finishedAt ?? a.startedAt))[0]
+  if (!prev) return null
+  const logs = await db.setLogs.where('sessionId').equals(prev.id).filter((l) => !l.deletedAt && !l.isWarmup).toArray()
+  return logs.reduce((t, l) => t + l.weightKg * l.reps, 0)
+}
+
+export interface Answers {
+  effort: number | null
+  energy: Energy | null
+  /** [] = "Nenhuma"; null = pulou. */
+  pain: PainSpot[] | null
+  note: string | null
+}
+
+export const NOTE_MAX = 500
+
+/**
+ * Salvar (FR-041): o treino vira `done` com hora de término, respostas e `complete`
+ * (data-model.md › sessions.complete, sessions.counts_in_queue fica como começou).
+ */
+export async function finishSession(db: KataDb, sessionId: string, answers: Answers): Promise<Session> {
+  const note = answers.note?.trim() || null
+  if (note && note.length > NOTE_MAX) throw new RuleError(`A nota pode ter até ${NOTE_MAX} caracteres.`)
+  if (answers.effort !== null && !(Number.isInteger(answers.effort) && answers.effort >= 1 && answers.effort <= 5))
+    throw new RuleError('Esforço vai de 1 a 5.')
+  return db.transaction('rw', db.sessions, db.setLogs, db.fichaExercises, db.outbox, async () => {
+    const s = await db.sessions.get(sessionId)
+    if (!s || s.deletedAt || s.status !== 'in_progress') throw new RuleError('Este treino já foi concluído.')
+    const logs = await db.setLogs.where('sessionId').equals(sessionId).filter((l) => !l.deletedAt && !l.isWarmup).toArray()
+    if (!logs.length) throw new RuleError('Registre ao menos uma série para finalizar')
+    const exs = await db.fichaExercises.where('treinoId').equals(s.treinoId).filter((e) => !e.deletedAt).toArray()
+    const complete = isSessionComplete(exs.map((e) => ({ planned: e.sets, done: logs.filter((l) => l.fichaExerciseId === e.id).length })))
+    const done: Session = {
+      ...s,
+      status: 'done',
+      finishedAt: new Date().toISOString(),
+      complete,
+      effort: answers.effort,
+      energy: answers.energy,
+      pain: answers.pain,
+      note,
+    }
+    await saveRow(db, 'sessions', done)
+    return done
+  })
+}
