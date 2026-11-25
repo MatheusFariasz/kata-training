@@ -83,6 +83,11 @@ describe('guardas das rotas', () => {
     expect(guard('/nova-senha', { status: 'signedOut', hasFicha: null, inProgress: null })).toEqual({ ok: true })
   })
 
+  it('resumo sem treino em andamento fica para a própria tela decidir (onda ao salvar)', () => {
+    expect(guard('/treino/resumo', signedIn({ inProgress: false }))).toEqual({ ok: true })
+    expect(guard('/treino/abc', signedIn({ inProgress: false }))).toEqual({ to: '/' })
+  })
+
   it('rota desconhecida vai para o Início', () => {
     const r = renderAt('/nao-existe', signedIn())
     expect(r.state.location.pathname).toBe('/')

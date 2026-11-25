@@ -23,7 +23,8 @@ export function guard(path: string, s: GuardState): GuardResult {
   if (isFirstFicha(path)) return { to: '/' }
   if (isWorkout(path)) {
     if (s.inProgress === null) return { wait: true }
-    if (!s.inProgress) return { to: '/' }
+    // O resumo cuida de si: logo depois de salvar ele continua na tela enquanto a onda cobre.
+    if (!s.inProgress && path !== '/treino/resumo') return { to: '/' }
   }
   return { ok: true }
 }
