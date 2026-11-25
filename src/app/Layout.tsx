@@ -3,6 +3,7 @@ import { LeavesHost } from '../ui/Leaves'
 import { ToastHost } from '../ui/Toast'
 import { WaveCoverHost } from '../ui/WaveCover'
 import { showsTabs } from './guards'
+import { InstallPrompt } from './InstallPrompt'
 import './layout.css'
 
 const TABS = [
@@ -73,7 +74,7 @@ export function Layout() {
         <Outlet />
       </main>
       {tabs && (
-        <nav className="tabs" aria-label="Seções">
+        <nav className="tabs" aria-label="Seções" data-tip="abas">
           {TABS.map((t) => (
             <NavLink key={t.to} to={t.to} end={t.to === '/'}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -84,6 +85,7 @@ export function Layout() {
           ))}
         </nav>
       )}
+      <InstallPrompt />
       <ToastHost />
       <WaveCoverHost />
       <LeavesHost />

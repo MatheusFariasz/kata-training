@@ -13,9 +13,11 @@ import { DbContext } from './app/DbContext'
 import { createAppRouter, GuardContext } from './app/router'
 import { startApp, useAuthState, useGuardState } from './app/session'
 import { currentDb } from './data/db'
+import { watchInstall } from './app/installState'
 import { watchPatterns } from './ui/patterns'
 
 watchPatterns()
+watchInstall()
 const router = createAppRouter()
 
 function App() {

@@ -566,3 +566,26 @@
     display: none;
   }
 }
+
+/* Aviso de instalar */
+.ilogo {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  display: block;
+}
+.isteps {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+}
+.isteps svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  fill: none;
+  stroke: var(--ac);
+  stroke-width: 2;
+}
