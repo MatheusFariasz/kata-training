@@ -46,7 +46,7 @@ describe('guardas das rotas', () => {
   it('com ficha → Início', async () => {
     const r = renderAt('/entrar', signedIn())
     expect(r.state.location.pathname).toBe('/')
-    expect(await screen.findByRole('heading', { name: 'Início' })).toBeInTheDocument()
+    expect(await screen.findByText(/na semana/)).toBeInTheDocument()
   })
 
   it('com ficha não volta para a primeira ficha', () => {
