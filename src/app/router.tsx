@@ -1,0 +1,77 @@
+// Rotas e guardas (contracts/routes.md). As telas de cada história entram no lugar dos marcadores.
+import { useContext, type ReactNode } from 'react'
+import { createBrowserRouter, Navigate, Outlet, useLocation, type RouteObject } from 'react-router-dom'
+import { FichasPage } from '../features/fichas/FichasPage'
+import { TreinoDetail } from '../features/fichas/TreinoDetail'
+import { InicioPage } from '../features/inicio/InicioPage'
+import { ExerciseScreen } from '../features/treino/ExerciseScreen'
+import { TreinoShell } from '../features/treino/TreinoShell'
+import { WorkoutList } from '../features/treino/WorkoutList'
+import { GuardContext } from './GuardContext'
+import { guard } from './guards'
+import { Layout } from './Layout'
+
+export { GuardContext }
+
+function Splash() {
+  return (
+    <div className="splash" role="status" aria-label="Carregando">
+      <span className="lbl">Kata</span>
+    </div>
+  )
+}
+
+export function Guarded() {
+  const state = useContext(GuardContext)
+  const { pathname } = useLocation()
+  const g = guard(pathname, state)
+  if ('wait' in g) return <Splash />
+  if ('to' in g) return <Navigate to={g.to} replace />
+  return <Outlet />
+}
+
+/** Marcador de tela ainda não construída (cada história substitui o seu). */
+export function Placeholder({ title }: { title: string }): ReactNode {
+  return (
+    <div className="page">
+      <div className="ptop">
+        <h1>{title}</h1>
+      </div>
+    </div>
+  )
+}
+
+export const routes: RouteObject[] = [
+  {
+    element: <Layout />,
+    children: [
+      {
+        element: <Guarded />,
+        children: [
+          { path: '/entrar', element: <Placeholder title="Entrar" /> },
+          { path: '/nova-senha', element: <Placeholder title="Crie uma nova senha" /> },
+          { path: '/primeira-ficha', element: <Placeholder title="Monte sua ficha" /> },
+          { path: '/primeira-ficha/perguntas/:n', element: <Placeholder title="Ficha pronta" /> },
+          { path: '/', element: <InicioPage /> },
+          { path: '/fichas', element: <FichasPage /> },
+          { path: '/fichas/:treinoId', element: <TreinoDetail /> },
+          { path: '/progresso', element: <Placeholder title="Progresso" /> },
+          { path: '/historico', element: <Placeholder title="Histórico" /> },
+          { path: '/historico/:mes', element: <Placeholder title="Histórico" /> },
+          { path: '/pessoal', element: <Placeholder title="Pessoal" /> },
+          {
+            element: <TreinoShell />,
+            children: [
+              { path: '/treino', element: <WorkoutList /> },
+              { path: '/treino/resumo', element: <Placeholder title="Resumo" /> },
+              { path: '/treino/:fichaExerciseId', element: <ExerciseScreen /> },
+            ],
+          },
+          { path: '*', element: <Navigate to="/" replace /> },
+        ],
+      },
+    ],
+  },
+]
+
+export const createAppRouter = () => createBrowserRouter(routes)
