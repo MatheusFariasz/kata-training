@@ -42,12 +42,9 @@ export interface WorkoutView {
 export const cfgOf = (e: FichaExercise): RuleCfg => ({ lo: e.repMin, hi: e.repMax, step: e.loadStep })
 export const valueOf = (l: SetLog): SetValue => ({ w: l.weightKg, r: l.reps })
 
-/** null quando não há treino em andamento. */
-export async function loadWorkout(db: KataDb): Promise<WorkoutView | null> {
-  const session = await currentSession(db)
-  if (!session) return null
-  const [fes, logs, profile] = await Promise.all([listExercises(db, session.treinoId), sessionLogs(db, session.id), db.profiles.get(db.userId)])
-  const exercises = await Promise.all(
+/** Estado de cada exercício: histórico (última vez, recorde) e o que foi registrado hoje. */
+export async function exerciseStates(db: KataDb, fes: Local<FichaExercise>[], logs: Local<SetLog>[] = []): Promise<ExerciseState[]> {
+  return Promise.all(
     fes.map(async (ex) => {
       const h = await historyFor(db, ex.exerciseRef)
       const mine = logs.filter((l) => l.fichaExerciseId === ex.id)
@@ -58,6 +55,14 @@ export async function loadWorkout(db: KataDb): Promise<WorkoutView | null> {
       }
     }),
   )
+}
+
+/** null quando não há treino em andamento. */
+export async function loadWorkout(db: KataDb): Promise<WorkoutView | null> {
+  const session = await currentSession(db)
+  if (!session) return null
+  const [fes, logs, profile] = await Promise.all([listExercises(db, session.treinoId), sessionLogs(db, session.id), db.profiles.get(db.userId)])
+  const exercises = await exerciseStates(db, fes, logs)
   const prefs = profile && !profile.deletedAt
     ? { restS: profile.restS, restWarmS: profile.restWarmS, vibration: profile.vibration, sound: profile.sound }
     : DEFAULT_PREFS
