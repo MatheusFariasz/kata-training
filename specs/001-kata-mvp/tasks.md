@@ -221,22 +221,22 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 
 ### Tests for User Story 5 ⚠️
 
-- [ ] T084 [P] [US5] Escrever testes da ficha pronta (2–5 dias, divisões, séries e faixas por objetivo, 3/4/5 exercícios por experiência, exercícios marcados "primeira vez") em `src/core/fichaPronta.test.ts`
-- [ ] T085 [P] [US5] Escrever testes de componente da entrada (validação de nome, e-mail e senha de 8+; Google; "Já tem conta? Entrar"; "Esqueci a senha" envia link; nova senha; sem internet avisa e oferece tentar de novo) em `src/features/entrada/Entrada.test.tsx`
-- [ ] T086 [P] [US5] Escrever testes de componente da primeira ficha e das 3 perguntas (com voltar) e o estado de erro (FR-056: falha ao salvar mostra "Não foi possível salvar. Tentar novamente" sem perder o que foi ajustado; falha ao carregar mostra a mensagem com "Tentar novamente") em `src/features/entrada/PrimeiraFicha.test.tsx`
+- [X] T084 [P] [US5] Escrever testes da ficha pronta (2–5 dias, divisões, séries e faixas por objetivo, 3/4/5 exercícios por experiência, exercícios marcados "primeira vez") em `src/core/fichaPronta.test.ts`
+- [X] T085 [P] [US5] Escrever testes de componente da entrada (validação de nome, e-mail e senha de 8+; Google; "Já tem conta? Entrar"; "Esqueci a senha" envia link; nova senha; sem internet avisa e oferece tentar de novo) em `src/features/entrada/Entrada.test.tsx`
+- [X] T086 [P] [US5] Escrever testes de componente da primeira ficha e das 3 perguntas (com voltar) e o estado de erro (FR-056: falha ao salvar mostra "Não foi possível salvar. Tentar novamente" sem perder o que foi ajustado; falha ao carregar mostra a mensagem com "Tentar novamente") em `src/features/entrada/PrimeiraFicha.test.tsx`
 - [ ] T087 [P] [US5] Escrever testes de componente das dicas (uma vez por tela, destaque no elemento, "Próxima", "Pular", "Entendi", marca em data-model.md › profiles.tips_seen; Progresso mostra dados de exemplo e volta ao real) em `src/features/dicas/Coach.test.tsx`
 
 ### Implementation for User Story 5
 
-- [ ] T088 [US5] Implementar `src/core/fichaPronta.ts`; passar T084
-- [ ] T089 [US5] Implementar as telas `src/features/entrada/ContaPage.tsx` (logo "Mar raso", Google, e-mail, entrar, esqueci a senha) e `src/features/entrada/NovaSenhaPage.tsx` usando `src/data/auth.ts` (data-model.md › profiles.name); passar T085
-- [ ] T090 [US5] Implementar `src/features/entrada/PrimeiraFichaPage.tsx` e `src/features/entrada/PerguntasPage.tsx` (do zero cria o treino A vazio e abre o detalhe com a dica); passar T086
+- [X] T088 [US5] Implementar `src/core/fichaPronta.ts`; passar T084
+- [X] T089 [US5] Implementar as telas `src/features/entrada/ContaPage.tsx` (logo "Mar raso", Google, e-mail, entrar, esqueci a senha) e `src/features/entrada/NovaSenhaPage.tsx` usando `src/data/auth.ts` (data-model.md › profiles.name); passar T085
+- [X] T090 [US5] Implementar `src/features/entrada/PrimeiraFichaPage.tsx` e `src/features/entrada/PerguntasPage.tsx` (do zero cria o treino A vazio e abre o detalhe com a dica); passar T086
 - [ ] T091 [US5] Implementar o mecanismo de dicas em `src/features/dicas/Coach.tsx`, os textos do protótipo por tela em `src/features/dicas/tips.ts` e os dados de exemplo em `src/features/dicas/demoData.ts`; passar T087
 - [ ] T092 [P] [US5] [Dono] Criar no Google Cloud o projeto, a tela de consentimento e as credenciais OAuth (Web) com o retorno do Supabase, e colar ID e segredo no Supabase em Authentication → Google (tarefa 5)
 - [ ] T093 [P] [US5] [Dono] No Supabase real, ligar o login por e-mail com confirmação e cadastrar as URLs permitidas (tarefa 4)
-- [ ] T094 [P] [US5] Escrever testes de componente do aviso de instalar (aparece a cada carregamento da página no navegador sem o app instalado e não reaparece ao voltar de outra aba sem recarregar; não aparece em `display-mode: standalone` nem em `/treino*`; Android usa `beforeinstallprompt`; iPhone mostra o passo a passo e, fora do Safari, orienta abrir no Safari; outros navegadores mostram o caminho pelo menu; "Agora não" fecha só até a próxima abertura) em `src/app/InstallPrompt.test.tsx`
-- [ ] T095 [US5] Implementar a detecção de instalação e de plataforma em `src/app/installState.ts` e o aviso em `src/app/InstallPrompt.tsx` (FR-057, depois da aprovação em T017); passar T094
-- [ ] T096 [US5] Escrever e passar o fluxo "entrar e ficha pronta" e o de "Esqueci a senha" (e-mail pego no Inbucket do Supabase local) e o aviso de instalar (aparece no navegador comum; não aparece com `display-mode: standalone` emulado) em `e2e/entrada.spec.ts`
+- [X] T094 [P] [US5] Escrever testes de componente do aviso de instalar (aparece a cada carregamento da página no navegador sem o app instalado e não reaparece ao voltar de outra aba sem recarregar; não aparece em `display-mode: standalone` nem em `/treino*`; Android usa `beforeinstallprompt`; iPhone mostra o passo a passo e, fora do Safari, orienta abrir no Safari; outros navegadores mostram o caminho pelo menu; "Agora não" fecha só até a próxima abertura) em `src/app/InstallPrompt.test.tsx`
+- [X] T095 [US5] Implementar a detecção de instalação e de plataforma em `src/app/installState.ts` e o aviso em `src/app/InstallPrompt.tsx` (FR-057, depois da aprovação em T017); passar T094
+- [X] T096 [US5] Escrever e passar o fluxo "entrar e ficha pronta" e o de "Esqueci a senha" (e-mail pego no Inbucket do Supabase local) e o aviso de instalar (aparece no navegador comum; não aparece com `display-mode: standalone` emulado) em `e2e/entrada.spec.ts`
 
 **Checkpoint**: um usuário novo chega sozinho até a primeira ficha
 
