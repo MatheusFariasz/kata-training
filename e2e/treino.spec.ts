@@ -4,7 +4,7 @@ import { expect, test } from './support/setup'
 test('treino com um toque e Feito no descanso', async ({ page, seeded }) => {
   void seeded
   await page.goto('/')
-  await page.getByRole('button', { name: 'Começar treino A' }).click()
+  await page.getByRole('button', { name: 'Começar treino' }).click()
   await expect(page.getByRole('heading', { name: 'Treino A' })).toBeVisible()
 
   await page.getByRole('button', { name: /Supino reto/ }).click()
@@ -29,7 +29,7 @@ test('treino com um toque e Feito no descanso', async ({ page, seeded }) => {
 test('treino inteiro sem internet; ao voltar a rede, tudo sobe', async ({ page, context, account, seeded }) => {
   void seeded
   await page.goto('/')
-  await page.getByRole('button', { name: 'Começar treino A' }).click()
+  await page.getByRole('button', { name: 'Começar treino' }).click()
   await expect(page.getByRole('heading', { name: 'Treino A' })).toBeVisible()
 
   await context.setOffline(true)

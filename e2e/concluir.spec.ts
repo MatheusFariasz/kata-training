@@ -1,11 +1,11 @@
 // US3 de ponta a ponta (quickstart "Concluir"): finalizar com séries abertas, responder o questionário,
-// salvar e voltar ao Início; o treino chega concluído à nuvem. (Fila e Histórico entram na US6 e na US7.)
+// salvar e voltar ao Início; o treino sai da fila da semana e chega concluído à nuvem.
 import { expect, test } from './support/setup'
 
 test('concluir o treino com o questionário', async ({ page, account, seeded }) => {
   void seeded
   await page.goto('/')
-  await page.getByRole('button', { name: 'Começar treino A' }).click()
+  await page.getByRole('button', { name: 'Começar treino' }).click()
   await page.getByRole('button', { name: /Supino reto/ }).click()
   await page.getByRole('button', { name: 'Mais 2,5 kg' }).click()
   await page.getByRole('button', { name: 'Feito' }).click()
@@ -28,7 +28,10 @@ test('concluir o treino com o questionário', async ({ page, account, seeded }) 
   await expect(page).toHaveURL(/\/$/)
   await expect(page.getByText('Treino salvo no histórico')).toBeVisible()
   await expect(page.getByRole('button', { name: /Retomar treino/ })).toHaveCount(0)
-  await expect(page.getByRole('button', { name: 'Começar treino A' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Começar treino' })).toBeVisible()
+  // A saiu da fila: agora está "feito" e o de hoje é o B
+  await expect(page.getByRole('list', { name: 'Semana' }).getByRole('listitem').first()).toHaveText('Afeito')
+  await expect(page.getByRole('region', { name: 'Hoje' })).toContainText('B · Costas e bíceps')
 
   await expect
     .poll(async () => (await account.db.from('sessions').select('status, complete, effort, energy, pain, note')).data, { timeout: 45_000 })

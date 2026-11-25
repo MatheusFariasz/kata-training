@@ -16,7 +16,7 @@ test('recorde programado e recorde surpresa', async ({ page, account, seeded }) 
   }))).throwOnError()
 
   await page.goto('/')
-  await page.getByRole('button', { name: 'Começar treino A' }).click()
+  await page.getByRole('button', { name: 'Começar treino' }).click()
   const supinoRow = page.getByRole('button', { name: /Supino reto/ })
   await expect(supinoRow).toHaveAccessibleDescription('Recorde ao alcance')
   await supinoRow.click()
