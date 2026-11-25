@@ -1,0 +1,53 @@
+// Perfil (data-model.md › profiles.name, profiles.body_weight_kg, profiles.rest_s, profiles.rest_warm_s,
+// profiles.vibration, profiles.sound, profiles.quotes, profiles.theme, profiles.tips_seen, profiles.today_pick).
+// O perfil nasce na nuvem junto com a conta; aqui só se edita o que já chegou.
+import { RuleError } from '../../core/errors'
+import { THEMES, type Profile } from '../../core/types'
+import type { KataDb, Local } from '../db'
+import { saveRow } from './base'
+
+export const NAME_MAX = 60
+export const REST_MIN = 15
+export const REST_MAX = 600
+export const REST_WARM_MAX = 300
+
+export async function getProfile(db: KataDb): Promise<Local<Profile> | undefined> {
+  const p = await db.profiles.get(db.userId)
+  return p && !p.deletedAt ? p : undefined
+}
+
+export type ProfilePatch = Partial<Pick<Profile, 'name' | 'bodyWeightKg' | 'restS' | 'restWarmS' | 'vibration' | 'sound' | 'quotes' | 'theme' | 'tipsSeen' | 'todayPick'>>
+
+function check(p: ProfilePatch): ProfilePatch {
+  const out = { ...p }
+  if (out.name !== undefined) {
+    const n = out.name.replace(/\s+/g, ' ').trim()
+    if (!n || n.length > NAME_MAX) throw new RuleError(`O nome precisa ter de 1 a ${NAME_MAX} caracteres.`)
+    out.name = n
+  }
+  if (out.bodyWeightKg !== undefined && out.bodyWeightKg !== null && !(out.bodyWeightKg > 0 && out.bodyWeightKg < 400))
+    throw new RuleError('Informe um peso corporal válido.')
+  if (out.restS !== undefined && !(out.restS >= REST_MIN && out.restS <= REST_MAX)) throw new RuleError('Descanso entre 0:15 e 10:00.')
+  if (out.restWarmS !== undefined && !(out.restWarmS >= 0 && out.restWarmS <= REST_WARM_MAX)) throw new RuleError('Descanso do aquecimento até 5:00.')
+  if (out.theme !== undefined && !THEMES.includes(out.theme)) throw new RuleError('Tema inválido.')
+  return out
+}
+
+/** Edita o perfil. Sem perfil no aparelho (ainda não chegou da nuvem), avisa para tentar de novo. */
+export async function updateProfile(db: KataDb, patch: ProfilePatch): Promise<Profile> {
+  const clean = check(patch)
+  return db.transaction('rw', db.profiles, db.outbox, async () => {
+    const p = await getProfile(db)
+    if (!p) throw new Error('Perfil ainda não chegou da nuvem')
+    const next = { ...p, ...clean }
+    await saveRow(db, 'profiles', next)
+    return next
+  })
+}
+
+/** Marca as dicas de uma tela como vistas (uma vez por tela, FR-004). */
+export async function markTipsSeen(db: KataDb, key: string): Promise<void> {
+  const p = await getProfile(db)
+  if (!p || p.tipsSeen.includes(key)) return
+  await updateProfile(db, { tipsSeen: [...p.tipsSeen, key] })
+}
