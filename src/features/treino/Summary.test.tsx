@@ -131,3 +131,16 @@ describe('questionário', () => {
     expect((await db.sessions.get(session.id))?.effort).toBe(3)
   })
 })
+
+describe('faixa ao salvar', () => {
+  it('treino que leva a um novo grau mostra "Novo grau na faixa branca"', async () => {
+    // Um treino antigo completo (1 ponto); este, completo, soma 1 e chega ao 1º grau (2 pontos)
+    const { supino, triceps, session } = await seedWorkout(db, { oldRecord: false })
+    for (let i = 0; i < 4; i++) await logSet(db, session!.id, supino, { w: 60, r: 9 })
+    for (let i = 0; i < 3; i++) await logSet(db, session!.id, triceps, { w: 20, r: 12 })
+    renderWorkout(db, '/treino/resumo')
+    await userEvent.click(await screen.findByRole('button', { name: 'Concluir treino' }))
+    expect(await screen.findByText('Novo grau na faixa branca', {}, { timeout: 3000 })).toBeInTheDocument()
+  })
+})
+

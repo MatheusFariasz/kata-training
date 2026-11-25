@@ -3,11 +3,14 @@
 import { useEffect, useState } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { useDb } from '../../app/DbContext'
+import { beltOf, beltUp, rankOf } from '../../core/belts'
+import { localDate } from '../../core/ficha'
 import { fmtPct, summarize } from '../../core/summary'
 import { finishSession, previousVolume } from '../../data/repos/sessions'
 import { useLiveQuery } from '../../data/useLiveQuery'
 import { Button } from '../../ui/Button'
 import { ErrorState } from '../../ui/ErrorState'
+import { flyCrane } from '../../ui/Crane'
 import { dropLeaves } from '../../ui/Leaves'
 import { save } from '../../ui/save'
 import { playSound } from '../../ui/sound'
@@ -54,15 +57,23 @@ export function SummaryPage() {
   if (!view.exercises.some((s) => s.work.length)) return <Navigate to="/treino" replace />
   const { session, prefs } = view
 
-  const concluir = () =>
+  const points = async () => rankOf(await db.sessions.filter((s) => s.status === 'done' && !s.deletedAt).toArray(), localDate()).points
+
+  const concluir = () => {
+    let up: { kind: 'faixa' | 'grau'; after: number } | null = null
     void save(
-      () =>
-        finishSession(db, session.id, {
+      async () => {
+        const before = await points()
+        await finishSession(db, session.id, {
           effort: quiz.effort,
           energy: quiz.energy,
           pain: quiz.pain,
           note: quiz.note.trim() || null,
-        }),
+        })
+        const after = await points()
+        const kind = beltUp(before, after)
+        up = kind ? { kind, after } : null
+      },
       () => {
         setFrozen(data)
         workout.reset()
@@ -70,9 +81,22 @@ export function SummaryPage() {
         playSound('rest', prefs.sound)
         setTimeout(() => navigate('/', { replace: true }), 700)
         setTimeout(() => dropLeaves(6), 900)
-        setTimeout(() => toast.show({ text: 'Treino salvo no histórico' }), 1500)
+        // FR-042: novo grau ou faixa faz o grou voar, com o aviso correspondente
+        const gained = up
+        if (gained)
+          setTimeout(() => {
+            flyCrane()
+            playSound('pr', prefs.sound)
+          }, 1700)
+        setTimeout(() => {
+          const b = gained ? beltOf(gained.after) : null
+          toast.show({
+            text: !b ? 'Treino salvo no histórico' : gained!.kind === 'faixa' ? `Faixa ${b.name.toLowerCase()}! Constância é tudo.` : `Novo grau na faixa ${b.name.toLowerCase()}`,
+          })
+        }, 1500)
       },
     )
+  }
 
   const sealCls = summary.surprises ? 'gold' : summary.records ? 'red' : 'ghost'
   return (
