@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { bestSet, e1rm, isRecord, recordSuggestion, safeTarget } from './records'
+import { bestSet, e1rm, isRecord, recordKind, recordLabel, recordReach, recordSuggestion, safeTarget } from './records'
 
 const cfg = { lo: 8, hi: 12, step: 2.5 }
 
@@ -77,5 +77,33 @@ describe('safeTarget: fora do modo recorde a meta não vem pronta para recorde',
 
   it('sem recorde registrado, devolve a meta', () => {
     expect(safeTarget({ w: 60, r: 9 }, null, 0)).toEqual({ w: 60, r: 9 })
+  })
+})
+
+describe('recordKind: tipo gravado na série', () => {
+  it('passou do recorde no modo é planejado; fora do modo é surpresa', () => {
+    expect(recordKind({ w: 60, r: 9 }, 76, { mode: true })).toBe('planned')
+    expect(recordKind({ w: 60, r: 9 }, 76, { mode: false })).toBe('surprise')
+  })
+
+  it('não passou, aquecimento ou sem recorde anterior: none', () => {
+    expect(recordKind({ w: 60, r: 8 }, 76, { mode: true })).toBe('none')
+    expect(recordKind({ w: 80, r: 9 }, 76, { mode: false, warmup: true })).toBe('none')
+    expect(recordKind({ w: 80, r: 9 }, 0, { mode: false })).toBe('none')
+  })
+})
+
+describe('recordReach: "Recorde ao alcance"', () => {
+  it('quando a meta da progressão passaria do recorde', () => {
+    expect(recordReach({ w: 60, r: 9 }, 76)).toBe(true)
+    expect(recordReach({ w: 60, r: 8 }, 76)).toBe(false)
+    expect(recordReach({ w: 60, r: 9 }, 0)).toBe(false)
+  })
+})
+
+describe('recordLabel: o recorde como série', () => {
+  it('"recorde: 60 kg" e "recorde: 9 reps com 60 kg"', () => {
+    expect(recordLabel({ w: 60, r: 9 })).toEqual({ weight: 'recorde: 60 kg', reps: 'recorde: 9 reps com 60 kg' })
+    expect(recordLabel({ w: 62.5, r: 1 })).toEqual({ weight: 'recorde: 62,5 kg', reps: 'recorde: 1 rep com 62,5 kg' })
   })
 })
