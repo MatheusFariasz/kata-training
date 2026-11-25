@@ -13,6 +13,15 @@ const isWorkout = (p: string) => p === '/treino' || p.startsWith('/treino/')
 
 export type GuardResult = { wait: true } | { to: string } | { ok: true }
 
+/**
+ * Para onde ir quando a primeira ficha acaba de ser criada: a ficha pronta abre Fichas; do zero abre
+ * o detalhe do treino A. As telas da primeira ficha marcam isto antes de gravar.
+ */
+let afterFirstFicha = '/'
+export const setAfterFirstFicha = (path: string): void => {
+  afterFirstFicha = path
+}
+
 export function guard(path: string, s: GuardState): GuardResult {
   if (s.status === 'loading') return { wait: true }
   if (s.status === 'signedOut') return isOpenRoute(path) ? { ok: true } : { to: '/entrar' }
@@ -20,7 +29,7 @@ export function guard(path: string, s: GuardState): GuardResult {
   if (path === '/entrar') return { to: '/' }
   if (s.hasFicha === null) return { wait: true }
   if (!s.hasFicha) return isFirstFicha(path) ? { ok: true } : { to: '/primeira-ficha' }
-  if (isFirstFicha(path)) return { to: '/' }
+  if (isFirstFicha(path)) return { to: afterFirstFicha }
   if (isWorkout(path)) {
     if (s.inProgress === null) return { wait: true }
     // O resumo cuida de si: logo depois de salvar ele continua na tela enquanto a onda cobre.

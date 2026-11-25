@@ -35,7 +35,7 @@ describe('guardas das rotas', () => {
   it('sem sessão → /entrar', () => {
     const r = renderAt('/fichas', { status: 'signedOut', hasFicha: null, inProgress: null })
     expect(r.state.location.pathname).toBe('/entrar')
-    expect(screen.getByRole('heading', { name: 'Entrar' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Crie sua conta' })).toBeInTheDocument()
   })
 
   it('com sessão e sem ficha → /primeira-ficha', () => {

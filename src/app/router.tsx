@@ -1,6 +1,10 @@
 // Rotas e guardas (contracts/routes.md). As telas de cada história entram no lugar dos marcadores.
 import { useContext, type ReactNode } from 'react'
 import { createBrowserRouter, Navigate, Outlet, useLocation, type RouteObject } from 'react-router-dom'
+import { ContaPage } from '../features/entrada/ContaPage'
+import { NovaSenhaPage } from '../features/entrada/NovaSenhaPage'
+import { PerguntasPage } from '../features/entrada/PerguntasPage'
+import { PrimeiraFichaPage } from '../features/entrada/PrimeiraFichaPage'
 import { FichasPage } from '../features/fichas/FichasPage'
 import { TreinoDetail } from '../features/fichas/TreinoDetail'
 import { InicioPage } from '../features/inicio/InicioPage'
@@ -49,10 +53,10 @@ export const routes: RouteObject[] = [
       {
         element: <Guarded />,
         children: [
-          { path: '/entrar', element: <Placeholder title="Entrar" /> },
-          { path: '/nova-senha', element: <Placeholder title="Crie uma nova senha" /> },
-          { path: '/primeira-ficha', element: <Placeholder title="Monte sua ficha" /> },
-          { path: '/primeira-ficha/perguntas/:n', element: <Placeholder title="Ficha pronta" /> },
+          { path: '/entrar', element: <ContaPage /> },
+          { path: '/nova-senha', element: <NovaSenhaPage /> },
+          { path: '/primeira-ficha', element: <PrimeiraFichaPage /> },
+          { path: '/primeira-ficha/perguntas/:n', element: <PerguntasPage /> },
           { path: '/', element: <InicioPage /> },
           { path: '/fichas', element: <FichasPage /> },
           { path: '/fichas/:treinoId', element: <TreinoDetail /> },
