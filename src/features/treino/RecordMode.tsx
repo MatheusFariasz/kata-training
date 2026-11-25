@@ -6,7 +6,7 @@ import type { SetValue } from '../../core/types'
 /** "Modo recorde" / "Recorde ao alcance" (cheio em vermelho) / "Sair do modo recorde". */
 export function RecordButton({ on, reach, onToggle }: { on: boolean; reach: boolean; onToggle: () => void }) {
   return (
-    <button type="button" className={`prb${on ? ' on' : reach ? ' hot' : ''}`} aria-pressed={on} onClick={onToggle}>
+    <button type="button" className={`prb${on ? ' on' : reach ? ' hot' : ''}`} data-tip="recorde" aria-pressed={on} onClick={onToggle}>
       {!on && <span className="ds" aria-hidden="true" />}
       {on ? 'Sair do modo recorde' : reach ? 'Recorde ao alcance' : 'Modo recorde'}
     </button>

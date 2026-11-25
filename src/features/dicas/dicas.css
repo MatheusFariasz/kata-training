@@ -1,0 +1,54 @@
+/* Dicas (protótipo: #coach, .cspot, .ctip) */
+.coach {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+}
+.coach .cspot {
+  position: fixed;
+  border-radius: 14px;
+  box-shadow: 0 0 0 9999px rgba(5, 10, 20, 0.66);
+  pointer-events: none;
+  transition: all 0.25s;
+}
+.coach .ctip {
+  position: fixed;
+  background: var(--sf);
+  border-radius: 14px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+.coach .ctip p {
+  font-size: 15px;
+  line-height: 1.4;
+}
+.coach .crow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.coach .crow > span:first-child {
+  font-size: 12px;
+  color: var(--mu);
+  font-weight: 700;
+}
+.coach .cbtns {
+  display: flex;
+  gap: 6px;
+}
+.coach .crow button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-weight: 700;
+}
+.coach .crow .nx {
+  background: var(--ac);
+  color: var(--oa);
+}
+.coach .crow .sk {
+  color: var(--mu);
+}

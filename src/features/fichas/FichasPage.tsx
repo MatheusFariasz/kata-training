@@ -12,6 +12,7 @@ import { save } from '../../ui/save'
 import { TagSeal } from '../../ui/TagSeal'
 import { treinoColorVar } from '../../ui/theme'
 import { toast } from '../../ui/Toast'
+import { Coach } from '../dicas/Coach'
 import { FichasSheet } from './FichasSheet'
 import { NameSheet } from './NameSheet'
 import { loadFichas } from './queries'
@@ -50,7 +51,7 @@ export function FichasPage() {
     <div className="page">
       <Header />
       {active && (
-        <button type="button" className="card fsel" onClick={() => setOpen({ kind: 'fichas' })}>
+        <button type="button" className="card fsel" data-tip="ficha" onClick={() => setOpen({ kind: 'fichas' })}>
           <span>
             <span className="lbl">Em uso</span>
             <b>{active.name}</b>
@@ -60,7 +61,7 @@ export function FichasPage() {
         </button>
       )}
       <div className="tgrid grow">
-        {cards.map(({ treino, exercises }) => {
+        {cards.map(({ treino, exercises }, idx) => {
           const letter = letterOf(treino.position)
           const names = exercises.slice(0, 2).map((e) => e.name).join(', ') + (exercises.length > 2 ? '…' : '')
           return (
@@ -68,6 +69,7 @@ export function FichasPage() {
               key={treino.id}
               type="button"
               className="tcard"
+              data-tip={idx === 0 ? 'treino' : undefined}
               style={{ '--tc': treinoColorVar(treino.color) } as CSSProperties}
               aria-label={`Treino ${letter}: ${treino.name}, ${exercises.length} ${exercises.length === 1 ? 'exercício' : 'exercícios'}`}
               onClick={() => navigate(`/fichas/${treino.id}`)}
@@ -88,6 +90,7 @@ export function FichasPage() {
         )}
       </div>
       <p className="mu note">Mudar um peso durante o treino não altera a ficha. Fichas antigas ficam guardadas.</p>
+      <Coach screen="ficha" />
 
       {open?.kind === 'fichas' && (
         <FichasSheet

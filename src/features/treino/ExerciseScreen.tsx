@@ -19,6 +19,7 @@ import { Button } from '../../ui/Button'
 import { playSound, vibrate } from '../../ui/sound'
 import { showSunrise } from '../../ui/Sunrise'
 import { toast } from '../../ui/Toast'
+import { Coach } from '../dicas/Coach'
 import { EditSetSheet } from './EditSetSheet'
 import { ExerciseMenu } from './ExerciseMenu'
 import {
@@ -218,12 +219,14 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
         </button>
       </div>
 
-      <SetTabs sets={ex.sets} work={work} complete={complete} warm={ui.warm} onWarm={() => workout.toggleWarm()} onFix={(log, i) => setOpen({ edit: log, n: i })} />
+      <div data-tip="series">
+        <SetTabs sets={ex.sets} work={work} complete={complete} warm={ui.warm} onWarm={() => workout.toggleWarm()} onFix={(log, i) => setOpen({ edit: log, n: i })} />
+      </div>
 
       <section className={`target grow${ui.warm && !complete ? ' warm' : ''}`} aria-label="Meta da série">
         {isPR && !prMode && <span className="sun gold" data-testid="surprise-sun" aria-hidden="true" />}
         <span className="tl">{label}</span>
-        <div className="tbody">
+        <div className="tbody" data-tip="ajuste">
           {complete ? (
             <span className="tn">
               {n}
@@ -278,11 +281,12 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
         {ui.rest && <RestTimer rest={ui.rest} />}
       </div>
 
-      <div className="foot">
+      <div className="foot" data-tip="feito">
         <DoneButton label={doneLabel} level={n / ex.sets} variant={variant} onTap={tap} />
         <div className="cue">{cue}</div>
       </div>
 
+      {!open && <Coach screen="ex" />}
       {open === 'menu' && (
         <ExerciseMenu
           ex={ex}

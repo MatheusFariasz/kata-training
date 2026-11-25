@@ -13,6 +13,7 @@ import { save } from '../../ui/save'
 import { Sheet } from '../../ui/Sheet'
 import { TagSeal } from '../../ui/TagSeal'
 import { toast } from '../../ui/Toast'
+import { Coach } from '../dicas/Coach'
 import { AddExerciseSheet } from './AddExerciseSheet'
 import { ExerciseEditSheet } from './ExerciseEditSheet'
 import { loadCustom, loadTreino } from './queries'
@@ -81,7 +82,7 @@ export function TreinoDetail() {
             {ficha ? ` · ${ficha.name}` : ''}
           </span>
         </div>
-        <button type="button" className="icb" aria-label="Editar nome e cor" onClick={() => setOpen('treino')}>
+        <button type="button" className="icb" data-tip="editar" aria-label="Editar nome e cor" onClick={() => setOpen('treino')}>
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M4 20h4L19 9l-4-4L4 16z" />
             <path d="M14 6l4 4" />
@@ -113,10 +114,11 @@ export function TreinoDetail() {
           </p>
         )}
       </div>
-      <Button variant="ghost" onClick={() => setOpen('add')}>
+      <Button variant="ghost" data-tip="add" onClick={() => setOpen('add')}>
         + Adicionar exercício
       </Button>
       <p className="mu note">Toque num exercício para editar ou remover.</p>
+      {!open && <Coach screen="fdet" />}
 
       {open === 'treino' && (
         <TreinoSheet
