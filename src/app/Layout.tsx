@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { CraneHost } from '../ui/Crane'
 import { LeavesHost } from '../ui/Leaves'
 import { ToastHost } from '../ui/Toast'
 import { WaveCoverHost } from '../ui/WaveCover'
@@ -89,6 +90,7 @@ export function Layout() {
       <ToastHost />
       <WaveCoverHost />
       <LeavesHost />
+      <CraneHost />
     </div>
   )
 }
