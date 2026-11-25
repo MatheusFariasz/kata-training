@@ -197,17 +197,17 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 
 ### Tests for User Story 3 ⚠️
 
-- [ ] T076 [P] [US3] Escrever testes do resumo (volume, variação contra o último treino da mesma letra, recordes e surpresas do dia, variação por exercício, "pulado"; treino completo ou não) em `src/core/summary.test.ts`
-- [ ] T077 [P] [US3] Escrever testes de componente de finalizar e do questionário (sem série avisa; com séries abertas lista e confirma; esforço avança sozinho; dor com várias escolhas e "Continuar"; "Nenhuma" avança; voltar, pular, refazer; nota no fim) e o estado de erro (FR-056: falha ao salvar o treino mantém as séries e as respostas do questionário e mostra "Não foi possível salvar. Tentar novamente") em `src/features/treino/Summary.test.tsx`
+- [X] T076 [P] [US3] Escrever testes do resumo (volume, variação contra o último treino da mesma letra, recordes e surpresas do dia, variação por exercício, "pulado"; treino completo ou não) em `src/core/summary.test.ts`
+- [X] T077 [P] [US3] Escrever testes de componente de finalizar e do questionário (sem série avisa; com séries abertas lista e confirma; esforço avança sozinho; dor com várias escolhas e "Continuar"; "Nenhuma" avança; voltar, pular, refazer; nota no fim) e o estado de erro (FR-056: falha ao salvar o treino mantém as séries e as respostas do questionário e mostra "Não foi possível salvar. Tentar novamente") em `src/features/treino/Summary.test.tsx`
 
 ### Implementation for User Story 3
 
-- [ ] T078 [US3] Implementar `src/core/summary.ts`; passar T076
-- [ ] T079 [US3] Implementar a confirmação de finalizar em `src/features/treino/FinishSheet.tsx` e o resumo em `src/features/treino/SummaryPage.tsx`
-- [ ] T080 [US3] Implementar o questionário em passos em `src/features/treino/Quiz.tsx` (data-model.md › sessions.effort, sessions.energy, sessions.pain, sessions.note); passar T077
-- [ ] T081 [US3] Implementar salvar em `src/data/repos/sessions.ts`: status `done`, `finished_at`, `complete` e `counts_in_queue` (data-model.md › sessions.complete, sessions.counts_in_queue), voltando ao Início
-- [ ] T082 [US3] Implementar a onda que cobre a tela ao salvar e as folhas de bordo caindo depois em `src/ui/WaveCover.tsx` e `src/ui/Leaves.tsx`
-- [ ] T083 [US3] Escrever e passar o fluxo "concluir" do quickstart em `e2e/concluir.spec.ts`
+- [X] T078 [US3] Implementar `src/core/summary.ts`; passar T076
+- [X] T079 [US3] Implementar a confirmação de finalizar em `src/features/treino/FinishSheet.tsx` e o resumo em `src/features/treino/SummaryPage.tsx`
+- [X] T080 [US3] Implementar o questionário em passos em `src/features/treino/Quiz.tsx` (data-model.md › sessions.effort, sessions.energy, sessions.pain, sessions.note); passar T077
+- [X] T081 [US3] Implementar salvar em `src/data/repos/sessions.ts`: status `done`, `finished_at`, `complete` e `counts_in_queue` (data-model.md › sessions.complete, sessions.counts_in_queue), voltando ao Início
+- [X] T082 [US3] Implementar a onda que cobre a tela ao salvar e as folhas de bordo caindo depois em `src/ui/WaveCover.tsx` e `src/ui/Leaves.tsx`
+- [X] T083 [US3] Escrever e passar o fluxo "concluir" do quickstart em `e2e/concluir.spec.ts`
 
 **Checkpoint**: as quatro histórias P1 completas: dá para montar a ficha, treinar, bater recorde e concluir
 
