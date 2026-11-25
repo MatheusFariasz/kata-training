@@ -1,5 +1,7 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { LeavesHost } from '../ui/Leaves'
 import { ToastHost } from '../ui/Toast'
+import { WaveCoverHost } from '../ui/WaveCover'
 import { showsTabs } from './guards'
 import './layout.css'
 
@@ -83,6 +85,8 @@ export function Layout() {
         </nav>
       )}
       <ToastHost />
+      <WaveCoverHost />
+      <LeavesHost />
     </div>
   )
 }

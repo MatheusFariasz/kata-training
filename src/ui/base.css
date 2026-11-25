@@ -466,3 +466,103 @@
   background: var(--gd);
   color: var(--gdo);
 }
+
+/* Onda que cobre a tela ao concluir o treino */
+.tsu {
+  position: fixed;
+  left: -10%;
+  right: -10%;
+  top: 0;
+  height: 230%;
+  z-index: 70;
+  pointer-events: none;
+  background: var(--ac) var(--pat-btn);
+  background-size: 36px 18px;
+  animation: tsu 1.5s cubic-bezier(0.5, 0, 0.4, 1) forwards;
+}
+.tsu::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -38px;
+  height: 40px;
+  background: var(--crest) 0 0/120px 40px repeat-x;
+  animation: crest 0.9s linear infinite;
+}
+@keyframes tsu {
+  0% {
+    transform: translateY(100%);
+  }
+  45% {
+    transform: translateY(0);
+  }
+  55% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-110%);
+  }
+}
+@keyframes crest {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 120px 0;
+  }
+}
+
+/* Folhas de bordo */
+.leaf {
+  position: fixed;
+  top: -24px;
+  width: 22px;
+  height: 22px;
+  z-index: 44;
+  pointer-events: none;
+  animation: lfall var(--d, 4.2s) ease-in-out forwards;
+}
+.leaf svg {
+  width: 100%;
+  height: 100%;
+  animation: lsway var(--s, 0.9s) ease-in-out infinite alternate;
+}
+@keyframes lfall {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  25% {
+    transform: translate(calc(var(--dx, 20px) + 40px), 22vh);
+  }
+  45% {
+    transform: translate(calc(var(--dx, 20px) - 50px), 40vh);
+  }
+  65% {
+    transform: translate(calc(var(--dx, 20px) + 45px), 62vh);
+  }
+  85% {
+    opacity: 1;
+    transform: translate(calc(var(--dx, 20px) - 25px), 80vh);
+  }
+  100% {
+    transform: translate(var(--dx, 20px), 95vh);
+    opacity: 0;
+  }
+}
+@keyframes lsway {
+  from {
+    transform: rotate(-60deg) translateX(-10px) scaleX(0.7);
+  }
+  to {
+    transform: rotate(60deg) translateX(10px) scaleX(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaf {
+    display: none;
+  }
+}
