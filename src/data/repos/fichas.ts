@@ -2,6 +2,7 @@
 // Trocar, copiar ou criar ficha é bloqueado com treino em andamento (data-model.md › sessions.status).
 import { RuleError } from '../../core/errors'
 import { copyFicha, localDate, validName } from '../../core/ficha'
+import type { FichaPronta } from '../../core/fichaPronta'
 import type { Ficha } from '../../core/types'
 import type { KataDb, Local } from '../db'
 import { newRow, saveRow } from './base'
@@ -83,13 +84,35 @@ export async function copyActiveFicha(db: KataDb, userId: string, name?: string)
 }
 
 /** Ficha nova em uso, com um treino A vazio (toda ficha tem de 1 a 6 treinos). */
-export async function createFicha(db: KataDb, userId: string, name = 'Nova ficha'): Promise<Ficha> {
+export async function createFicha(db: KataDb, userId: string, name = 'Nova ficha', firstTreino = 'Novo treino'): Promise<Ficha> {
   return db.transaction('rw', TABLES(db), async () => {
     await assertNoWorkout(db)
     const ficha: Ficha = { ...newRow(userId), name: cleanName(name), startedOn: localDate(), isActive: true }
     await deactivateCurrent(db)
     await saveRow(db, 'fichas', ficha)
-    await saveRow(db, 'treinos', { ...newRow(userId), fichaId: ficha.id, position: 0, name: 'Novo treino', color: 'anil' })
+    await saveRow(db, 'treinos', { ...newRow(userId), fichaId: ficha.id, position: 0, name: firstTreino, color: 'anil' })
     return ficha
+  })
+}
+
+/** "Ficha pronta" (FR-003): a ficha, os treinos e os exercícios de uma vez, já em uso. */
+export async function createFichaPronta(db: KataDb, userId: string, pronta: FichaPronta): Promise<{ ficha: Ficha; treinoIds: string[] }> {
+  return db.transaction('rw', TABLES(db), async () => {
+    await assertNoWorkout(db)
+    const ficha: Ficha = { ...newRow(userId), name: cleanName(pronta.name), startedOn: localDate(), isActive: true }
+    await deactivateCurrent(db)
+    await saveRow(db, 'fichas', ficha)
+    const treinoIds: string[] = []
+    for (const [position, t] of pronta.treinos.entries()) {
+      const treino = { ...newRow(userId), fichaId: ficha.id, position, name: t.name, color: t.color }
+      await saveRow(db, 'treinos', treino)
+      treinoIds.push(treino.id)
+      for (const [i, e] of t.exercises.entries())
+        await saveRow(db, 'fichaExercises', {
+          ...newRow(userId), treinoId: treino.id, exerciseRef: e.ref, name: e.name, position: i,
+          sets: e.sets, repMin: e.repMin, repMax: e.repMax, loadStep: e.loadStep, note: null,
+        })
+    }
+    return { ficha, treinoIds }
   })
 }

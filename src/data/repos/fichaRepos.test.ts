@@ -5,7 +5,8 @@ import { closeAccountDb, openAccountDb, type KataDb } from '../db'
 import { saveRow } from './base'
 import { createCustom, listCustom } from './customExercises'
 import { addExercise, listExercises, removeExercise, updateExercise } from './fichaExercises'
-import { activateFicha, activeFicha, BLOCKED_BY_WORKOUT, copyActiveFicha, createFicha, listFichas, renameFicha } from './fichas'
+import { activateFicha, activeFicha, BLOCKED_BY_WORKOUT, copyActiveFicha, createFicha, createFichaPronta, listFichas, renameFicha } from './fichas'
+import { fichaPronta } from '../../core/fichaPronta'
 import { addTreino, deleteTreino, listTreinos, updateTreino } from './treinos'
 
 let db: KataDb
@@ -55,6 +56,15 @@ describe('fichas', () => {
     await expect(activateFicha(db, f1.id)).rejects.toThrow(BLOCKED_BY_WORKOUT)
     await expect(copyActiveFicha(db, USER_A)).rejects.toThrow(BLOCKED_BY_WORKOUT)
     await expect(createFicha(db, USER_A)).rejects.toThrow(BLOCKED_BY_WORKOUT)
+  })
+
+  it('ficha pronta grava treinos e exercícios em uso', async () => {
+    const { ficha, treinoIds } = await createFichaPronta(db, USER_A, fichaPronta({ dias: 3, objetivo: 'Hipertrofia', experiencia: 'Começando agora' }))
+    expect(ficha).toMatchObject({ name: 'Hipertrofia', isActive: true })
+    expect((await listTreinos(db, ficha.id)).map((t) => [t.position, t.name, t.color])).toEqual([
+      [0, 'Peito, ombro e tríceps', 'anil'], [1, 'Costas e bíceps', 'vermelhao'], [2, 'Pernas', 'pinheiro'],
+    ])
+    for (const id of treinoIds) expect(await listExercises(db, id)).toHaveLength(3)
   })
 
   it('renomear valida 1–40 caracteres', async () => {
