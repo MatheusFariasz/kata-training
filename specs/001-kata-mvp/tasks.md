@@ -319,13 +319,13 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 
 ### Tests for User Story 9 ⚠️
 
-- [ ] T118 [P] [US9] Escrever o teste do CSV contra um arquivo esperado, byte a byte, conforme [contracts/csv-export.md](./contracts/csv-export.md) em `src/core/csv.test.ts`
+- [X] T118 [P] [US9] Escrever o teste do CSV contra um arquivo esperado, byte a byte, conforme [contracts/csv-export.md](./contracts/csv-export.md) em `src/core/csv.test.ts`
 - [ ] T119 [P] [US9] Escrever testes Deno da função `delete-account` (sem JWT 401, confirmação errada 400, sucesso apaga o usuário) em `supabase/functions/delete-account/index.test.ts`
 - [ ] T120 [P] [US9] Escrever testes de componente do Pessoal (conta com inicial, nome, e-mail, faixa e treinos; editar perfil; ajustes de descanso de 15 em 15 s nos limites; vibração, sons, frases, tema aplicados na hora; rever dicas; exportar; sair com confirmação; excluir em vermelho com "Excluir para sempre") e o estado de erro (FR-056: falha ao salvar mostra "Não foi possível salvar. Tentar novamente" sem perder o que foi ajustado; falha ao carregar mostra a mensagem com "Tentar novamente") em `src/features/pessoal/PessoalPage.test.tsx`
 
 ### Implementation for User Story 9
 
-- [ ] T121 [US9] Implementar `src/core/csv.ts`; passar T118
+- [X] T121 [US9] Implementar `src/core/csv.ts`; passar T118
 - [ ] T122 [US9] Implementar a Edge Function em `supabase/functions/delete-account/index.ts` ([contracts/edge-functions.md](./contracts/edge-functions.md)); passar T119
 - [ ] T123 [US9] Implementar o repositório do perfil em `src/data/repos/profile.ts` (data-model.md › profiles.name, profiles.body_weight_kg, profiles.rest_s, profiles.rest_warm_s, profiles.vibration, profiles.sound, profiles.quotes, profiles.theme, profiles.tips_seen)
 - [ ] T124 [US9] Implementar `src/features/pessoal/PessoalPage.tsx` e `src/features/pessoal/ProfileSheet.tsx` (exportar baixa antes o que faltar; excluir chama a função e apaga o banco local da conta); passar T120
