@@ -33,17 +33,21 @@ export interface Account {
   session: Session
 }
 
-const admin = () => createClient(url!, secret!, { auth: { persistSession: false, autoRefreshToken: false } })
+const ALL_TIPS = ['ficha', 'fdet', 'home', 'prog', 'hist', 'me', 'ex']
 
-async function createAccount(name: string): Promise<Account> {
+export const admin = () => createClient(url!, secret!, { auth: { persistSession: false, autoRefreshToken: false } })
+
+/** Cria a pessoa pela API de admin (e-mail já confirmado) e entra com ela fora do navegador. */
+export async function createAccount(name: string, password = `Senha-${crypto.randomUUID()}`): Promise<Account & { password: string }> {
   const email = `e2e-${crypto.randomUUID()}@kata.test`
-  const password = `Senha-${crypto.randomUUID()}`
   const { data, error } = await admin().auth.admin.createUser({ email, password, email_confirm: true, user_metadata: { name } })
   if (error || !data.user) throw error ?? new Error('Usuário não criado')
   const db = createClient(url!, publishable!, { auth: { persistSession: false, autoRefreshToken: false } })
   const signIn = await db.auth.signInWithPassword({ email, password })
   if (signIn.error || !signIn.data.session) throw signIn.error ?? new Error('Sem sessão')
-  return { userId: data.user.id, email, name, db, session: signIn.data.session }
+  // Os fluxos testam as telas, não as dicas: a conta de teste já viu todas.
+  await db.from('profiles').update({ tips_seen: ALL_TIPS }).eq('id', data.user.id).throwOnError()
+  return { userId: data.user.id, email, name, db, session: signIn.data.session, password }
 }
 
 /** Ficha "Hipertrofia" em uso com A (Supino reto, Tríceps corda), B (Puxada frente) e C (vazio). */
@@ -87,7 +91,25 @@ export async function signInBrowser(page: Page, acc: Account): Promise<void> {
   )
 }
 
-export const test = base.extend<{ account: Account; seeded: Seeded }>({
+/** Apaga as contas de teste com este e-mail (as criadas pela tela, sem id conhecido). */
+export async function deleteByEmail(email: string): Promise<void> {
+  const { data } = await admin().auth.admin.listUsers({ perPage: 1000 })
+  for (const u of data.users.filter((x) => x.email === email)) await admin().auth.admin.deleteUser(u.id)
+}
+
+/** Simula o app aberto pelo ícone da tela inicial (sem o aviso de instalar). */
+const STANDALONE = () => {
+  const real = window.matchMedia.bind(window)
+  window.matchMedia = (q: string) =>
+    q.includes('display-mode: standalone') ? ({ ...real(q), matches: true, media: q } as MediaQueryList) : real(q)
+}
+
+export const test = base.extend<{ account: Account; seeded: Seeded; installed: boolean }>({
+  installed: [true, { option: true }],
+  page: async ({ page, installed }, provide) => {
+    if (installed) await page.addInitScript(STANDALONE)
+    await provide(page)
+  },
   account: async ({ page }, provide) => {
     const acc = await createAccount('Ana Teste')
     await signInBrowser(page, acc)
