@@ -174,16 +174,16 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 
 ### Tests for User Story 2 ⚠️
 
-- [ ] T069 [P] [US2] Revisar `src/core/records.test.ts` contra FR-023, FR-034–FR-037: Epley, empate não é recorde (tolerância 0,05), teto anti-recorde fora do modo (igualar a última vez ou reduzir reps), sugestão do modo (meta se passa; senão +1 rep na faixa ou +1 passo), recorde como série ("recorde: 60 kg", "9 reps com 60 kg"), tipo `planned`/`surprise`, "recorde ao alcance"
-- [ ] T070 [P] [US2] Escrever testes de componente do modo recorde (botão só com recorde, fora do aquecimento e com séries abertas; cheio em vermelho "Recorde ao alcance"; mensagens "Passa do seu recorde…" e "Assim não passa…"; botões "Tentar recorde" e "Feito (sem recorde)"; aviso de surpresa fora do modo; sol no canto da lista) em `src/features/treino/RecordMode.test.tsx`
+- [X] T069 [P] [US2] Revisar `src/core/records.test.ts` contra FR-023, FR-034–FR-037: Epley, empate não é recorde (tolerância 0,05), teto anti-recorde fora do modo (igualar a última vez ou reduzir reps), sugestão do modo (meta se passa; senão +1 rep na faixa ou +1 passo), recorde como série ("recorde: 60 kg", "9 reps com 60 kg"), tipo `planned`/`surprise`, "recorde ao alcance"
+- [X] T070 [P] [US2] Escrever testes de componente do modo recorde (botão só com recorde, fora do aquecimento e com séries abertas; cheio em vermelho "Recorde ao alcance"; mensagens "Passa do seu recorde…" e "Assim não passa…"; botões "Tentar recorde" e "Feito (sem recorde)"; aviso de surpresa fora do modo; sol no canto da lista) em `src/features/treino/RecordMode.test.tsx`
 
 ### Implementation for User Story 2
 
-- [ ] T071 [US2] Implementar `src/core/records.ts` e integrar o teto anti-recorde em `src/core/progression.ts`; passar T069
-- [ ] T072 [US2] Implementar o modo recorde na tela do exercício (estilo da tela trocado, recorde embaixo dos números, mensagens) em `src/features/treino/RecordMode.tsx` e gravar o tipo de recorde ao registrar (data-model.md › set_logs.record_kind); passar T070
-- [ ] T073 [US2] Mostrar o sol vermelho no canto dos exercícios com recorde ao alcance na lista do treino em `src/features/treino/WorkoutList.tsx`
-- [ ] T074 [US2] Implementar a animação do sol nascendo (vermelho e dourado), com vibração e aviso "Recorde!" / "Recorde surpresa!", em `src/ui/Sunrise.tsx`
-- [ ] T075 [US2] Escrever e passar os fluxos "recorde programado" e "recorde surpresa" em `e2e/recorde.spec.ts`
+- [X] T071 [US2] Implementar `src/core/records.ts` e integrar o teto anti-recorde em `src/core/progression.ts`; passar T069
+- [X] T072 [US2] Implementar o modo recorde na tela do exercício (estilo da tela trocado, recorde embaixo dos números, mensagens) em `src/features/treino/RecordMode.tsx` e gravar o tipo de recorde ao registrar (data-model.md › set_logs.record_kind); passar T070
+- [X] T073 [US2] Mostrar o sol vermelho no canto dos exercícios com recorde ao alcance na lista do treino em `src/features/treino/WorkoutList.tsx`
+- [X] T074 [US2] Implementar a animação do sol nascendo (vermelho e dourado), com vibração e aviso "Recorde!" / "Recorde surpresa!", em `src/ui/Sunrise.tsx`
+- [X] T075 [US2] Escrever e passar os fluxos "recorde programado" e "recorde surpresa" em `e2e/recorde.spec.ts`
 
 **Checkpoint**: recordes funcionando
 
