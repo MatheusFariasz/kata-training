@@ -250,17 +250,17 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 
 ### Tests for User Story 6 ⚠️
 
-- [ ] T097 [P] [US6] Escrever testes da semana e da fila (semana de segunda a domingo por `localDate`; feitos com `counts_in_queue`; troca do de hoje por data-model.md › profiles.today_pick; semana completa; "Treinar mesmo assim" pega o próximo da ordem sem mexer na semana seguinte) em `src/core/week.test.ts`
-- [ ] T098 [P] [US6] Escrever testes da frase do dia (uma por dia, troca sozinha) e do tempo estimado (média das últimas sessões do treino; sem histórico, ~55 min) em `src/core/quotes.test.ts` e `src/core/estimate.test.ts`
-- [ ] T099 [P] [US6] Escrever testes de componente do Início (card Hoje com metas e ↑, "N recordes ao alcance hoje", Começar/Retomar, fila, aviso de treino em andamento, "Semana completa" com "Treinar mesmo assim", "Sem exercícios ainda" com "Ir para Fichas", frase desligável) e o estado de erro (FR-056: falha ao salvar mostra "Não foi possível salvar. Tentar novamente" sem perder o que foi ajustado; falha ao carregar mostra a mensagem com "Tentar novamente") em `src/features/inicio/InicioPage.test.tsx`
+- [X] T097 [P] [US6] Escrever testes da semana e da fila (semana de segunda a domingo por `localDate`; feitos com `counts_in_queue`; troca do de hoje por data-model.md › profiles.today_pick; semana completa; "Treinar mesmo assim" pega o próximo da ordem sem mexer na semana seguinte) em `src/core/week.test.ts`
+- [X] T098 [P] [US6] Escrever testes da frase do dia (uma por dia, troca sozinha) e do tempo estimado (média das últimas sessões do treino; sem histórico, ~55 min) em `src/core/quotes.test.ts` e `src/core/estimate.test.ts`
+- [X] T099 [P] [US6] Escrever testes de componente do Início (card Hoje com metas e ↑, "N recordes ao alcance hoje", Começar/Retomar, fila, aviso de treino em andamento, "Semana completa" com "Treinar mesmo assim", "Sem exercícios ainda" com "Ir para Fichas", frase desligável) e o estado de erro (FR-056: falha ao salvar mostra "Não foi possível salvar. Tentar novamente" sem perder o que foi ajustado; falha ao carregar mostra a mensagem com "Tentar novamente") em `src/features/inicio/InicioPage.test.tsx`
 
 ### Implementation for User Story 6
 
-- [ ] T100 [US6] Implementar `src/core/week.ts`; passar T097
-- [ ] T101 [P] [US6] Implementar `src/core/quotes.ts` (frases do protótipo) e `src/core/estimate.ts`; passar T098
-- [ ] T102 [US6] Implementar `src/features/inicio/InicioPage.tsx` (data-model.md › profiles.quotes ligado/desligado, profiles.today_pick); passar T099
-- [ ] T103 [US6] Implementar a folha de bordo que atravessa o Início uma vez por dia em `src/ui/LeafDrift.tsx`
-- [ ] T104 [US6] Escrever e passar o fluxo da fila e da troca do treino de hoje em `e2e/inicio.spec.ts`
+- [X] T100 [US6] Implementar `src/core/week.ts`; passar T097
+- [X] T101 [P] [US6] Implementar `src/core/quotes.ts` (frases do protótipo) e `src/core/estimate.ts`; passar T098
+- [X] T102 [US6] Implementar `src/features/inicio/InicioPage.tsx` (data-model.md › profiles.quotes ligado/desligado, profiles.today_pick); passar T099
+- [X] T103 [US6] Implementar a folha de bordo que atravessa o Início uma vez por dia em `src/ui/LeafDrift.tsx`
+- [X] T104 [US6] Escrever e passar o fluxo da fila e da troca do treino de hoje em `e2e/inicio.spec.ts`
 
 **Checkpoint**: o dia começa pelo Início
 
