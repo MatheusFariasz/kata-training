@@ -383,3 +383,86 @@
   background: var(--ac);
   color: var(--oa);
 }
+
+/* Sol nascendo: vermelho no recorde programado, dourado com raios no recorde surpresa */
+.sunrise {
+  position: fixed;
+  left: 50%;
+  top: 38%;
+  width: 220px;
+  height: 220px;
+  margin: -110px 0 0 -110px;
+  z-index: 45;
+  pointer-events: none;
+  animation: rise 2.1s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+.sunrise i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--pr);
+  overflow: hidden;
+}
+.sunrise i::before,
+.sunrise i::after {
+  content: '';
+  position: absolute;
+  left: -20%;
+  right: 25%;
+  height: 16px;
+  border-radius: 16px;
+  background: var(--bg);
+}
+.sunrise i::before {
+  top: 60%;
+}
+.sunrise i::after {
+  top: 78%;
+  left: 10%;
+  right: 5%;
+}
+.sunrise.gold i {
+  background: radial-gradient(circle at 40% 35%, #ffe9a8, var(--gd) 60%, #9a6a12);
+}
+.sunrise.gold::before {
+  content: '';
+  position: absolute;
+  inset: -70px;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--gd) 70%, transparent) 0 6deg, transparent 6deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 40%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 40%, transparent 70%);
+  animation: spin 2.1s linear;
+}
+@keyframes rise {
+  0% {
+    transform: translateY(70vh) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+  55% {
+    transform: translateY(0) scale(1);
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-6vh) scale(1.05);
+    opacity: 0;
+  }
+}
+@keyframes spin {
+  to {
+    transform: rotate(40deg);
+  }
+}
+.toast.pr {
+  background: var(--pr);
+  color: var(--po);
+}
+.toast.rare {
+  background: var(--gd);
+  color: var(--gdo);
+}

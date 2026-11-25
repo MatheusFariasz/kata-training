@@ -6,7 +6,8 @@ export interface ToastData {
   action?: { label: string; onClick: () => void }
   /** Some depois deste tempo; sem valor, fica até ser fechado ou trocado. */
   durationMs?: number
-  kind?: 'info' | 'error'
+  /** pr: recorde programado (vermelho); rare: recorde surpresa (dourado). */
+  kind?: 'info' | 'error' | 'pr' | 'rare'
 }
 
 interface ToastState {
@@ -45,7 +46,7 @@ export function ToastHost() {
   if (!t) return null
   const err = t.kind === 'error'
   return (
-    <div className={`toast${err ? ' err' : ''}`} role={err ? 'alert' : 'status'} aria-live={err ? 'assertive' : 'polite'}>
+    <div className={`toast${err ? ' err' : t.kind === 'pr' ? ' pr' : t.kind === 'rare' ? ' rare' : ''}`} role={err ? 'alert' : 'status'} aria-live={err ? 'assertive' : 'polite'}>
       <span>{t.text}</span>
       {t.action && (
         <button
