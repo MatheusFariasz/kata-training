@@ -1,0 +1,559 @@
+/* Telas do treino (protótipo: #wo, .hd, .prog, .exl, .ex, .stabs, .target, .tune, .rest, .go, .log) */
+.wo {
+  gap: clamp(6px, 1.2vh, 10px);
+}
+.hd {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+}
+.hd .ttl {
+  flex: 1;
+  min-width: 0;
+}
+.hd h2 {
+  font: 800 22px/1.1 var(--disp);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hd .ttl span {
+  font-size: 13px;
+  color: var(--mu);
+}
+.hd .count {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* Barra do treino com a superfície da água se mexendo */
+.prog {
+  height: 12px;
+  background: var(--sf2);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 2px 0 4px;
+}
+.prog i {
+  display: block;
+  position: relative;
+  height: 100%;
+  background: var(--ac);
+  width: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: width 0.9s cubic-bezier(0.3, 1.2, 0.5, 1);
+}
+.prog i::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  background: radial-gradient(9px 5px at 9px 0, rgba(255, 255, 255, 0.35) 98%, transparent) 0 0/18px 12px repeat-x;
+  animation: pmove 1.8s linear infinite;
+}
+@keyframes pmove {
+  to {
+    transform: translateX(-18px);
+  }
+}
+
+.exl {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: auto;
+}
+.ex {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  text-align: left;
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: clamp(52px, 8.4vh, 68px);
+  flex: none;
+}
+.ex .tx {
+  flex: 1;
+  min-width: 0;
+}
+.ex b {
+  font: 800 17px/1.15 var(--disp);
+  display: block;
+}
+.ex .meta {
+  color: var(--mu);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+.ex .pg {
+  font: 700 24px/1 var(--num);
+}
+.ex .pg small {
+  font-size: 14px;
+  color: var(--mu);
+  font-weight: 600;
+}
+.ex.done {
+  border-color: var(--ok);
+}
+.ex.done .pg {
+  color: var(--ok);
+}
+.foot {
+  padding: 4px 0 max(6px, env(safe-area-inset-bottom, 0px));
+}
+
+/* Abas: aquecimento + uma por série */
+.stabs {
+  display: flex;
+  gap: 5px;
+}
+.stabs button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 12px;
+  background: var(--sf2);
+  font: 700 18px/1 var(--num);
+  color: var(--mu);
+}
+.stabs button.aq {
+  flex: 1.5;
+  background: transparent;
+  border: 2px dashed var(--mu);
+  font: 700 13px/1 var(--body);
+}
+.stabs button.aq[aria-pressed='true'] {
+  background: var(--fg);
+  color: var(--bg);
+  border-style: solid;
+  border-color: var(--fg);
+}
+.stabs button.dn {
+  background: var(--ok);
+  color: var(--oko);
+}
+.stabs button.on {
+  background: var(--ac);
+  color: var(--oa);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--ac) 25%, transparent);
+}
+.stabs button:disabled {
+  cursor: default;
+}
+
+/* Meta da série */
+.target {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 1vh, 10px);
+  text-align: center;
+  transition: background 0.2s;
+}
+.target .tl {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--mu);
+}
+.target .tbody {
+  display: grid;
+  gap: clamp(6px, 1.4vh, 14px);
+  width: 100%;
+}
+.target .tn {
+  font: 700 clamp(46px, 10vh, 90px) / 0.95 var(--num);
+}
+.target .tn small {
+  font-size: 0.36em;
+  color: var(--mu);
+  margin-left: 4px;
+}
+.target.warm {
+  background: var(--bg);
+  border: 2px dashed var(--mu);
+}
+.target.warm .tb {
+  background: var(--sf);
+}
+.tune {
+  display: grid;
+  grid-template-columns: clamp(52px, 7.4vh, 64px) 1fr clamp(52px, 7.4vh, 64px);
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.tune .tb {
+  height: clamp(52px, 7.4vh, 64px);
+  border-radius: 14px;
+  background: var(--sf2);
+  font: 600 34px/1 var(--num);
+  color: var(--fg);
+  box-shadow: 0 4px 0 var(--line);
+  transition: transform 0.18s cubic-bezier(0.3, 1.7, 0.5, 1), box-shadow 0.18s;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.tune .tb:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--line);
+  transition-duration: 0.05s;
+}
+.tune .tv {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 4px;
+  min-height: 52px;
+  color: var(--fg);
+}
+.tune .tv .n {
+  font: 700 clamp(44px, 9vh, 84px) / 0.95 var(--num);
+}
+.tune.r .tv .n {
+  font-size: clamp(34px, 6.4vh, 58px);
+}
+.tune .tv small {
+  font: 600 16px/1 var(--num);
+  color: var(--mu);
+}
+.under {
+  font-size: 12.5px;
+  color: var(--mu);
+  text-align: center;
+  margin-top: 2px;
+}
+.under b {
+  color: var(--fg);
+  font-family: var(--num);
+  font-size: 15px;
+}
+.rng {
+  position: relative;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--sf2);
+  margin: 6px auto 0;
+  width: 58%;
+}
+.rng i {
+  position: absolute;
+  top: -3px;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--ac);
+}
+
+/* Descanso */
+.bar2 {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+}
+.rest {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--sf2);
+  border-radius: 999px;
+  padding: 0 6px 0 14px;
+  min-height: 44px;
+}
+.rest .rl {
+  font-size: 13px;
+}
+.rest .n {
+  font-size: 24px;
+  font-weight: 700;
+}
+.rdrop {
+  position: relative;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sf);
+  overflow: hidden;
+  flex: none;
+  margin-left: -8px;
+}
+.rdrop i {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 100%;
+  background: var(--ac);
+  transition: height 0.25s linear;
+}
+.rest button {
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--sf);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+/* Feito: enche de água a cada série */
+.go {
+  position: relative;
+  width: 100%;
+  min-height: clamp(70px, 11vh, 92px);
+  border-radius: 20px;
+  background-color: var(--ac);
+  background-image: var(--pat-btn);
+  background-size: 36px 18px;
+  color: var(--oa);
+  box-shadow: 0 6px 0 var(--acd), 0 12px 18px -10px rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.22s cubic-bezier(0.3, 1.7, 0.5, 1), box-shadow 0.22s;
+  margin-bottom: 6px;
+}
+.go.down {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--acd);
+  transition-duration: 0.05s;
+}
+.go .gt {
+  position: relative;
+  z-index: 2;
+  font: 800 30px/1 var(--disp);
+  letter-spacing: 0.06em;
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
+}
+.go .wv {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 130%;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(var(--wv), var(--wv)) 0 13px/100% 100% no-repeat, var(--wave) 0 0/60px 14px repeat-x;
+  animation: drift 1.6s linear infinite;
+  transform: translateY(calc((1 - var(--lv, 0)) * 77%));
+  transition: transform 0.8s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+@keyframes drift {
+  from {
+    background-position: 0 13px, 0 0;
+  }
+  to {
+    background-position: 0 13px, 60px 0;
+  }
+}
+.go .rip {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border-radius: 50%;
+  border: 2px solid var(--oa);
+  opacity: 0.6;
+  transform: scale(0);
+  animation: rip 0.6s ease-out forwards;
+  z-index: 1;
+  pointer-events: none;
+}
+@keyframes rip {
+  to {
+    transform: scale(12);
+    opacity: 0;
+  }
+}
+.go.okb {
+  background-color: var(--ok);
+  background-image: none;
+  color: var(--oko);
+  box-shadow: 0 6px 0 var(--okd);
+}
+.go.okb .gt {
+  font-size: 24px;
+  text-shadow: none;
+}
+.go.okb .wv {
+  display: none;
+}
+.go.warm {
+  background-color: var(--bg);
+  background-image: none;
+  color: var(--ac);
+  border: 2.5px solid var(--ac);
+  box-shadow: 0 6px 0 var(--ac);
+}
+.go.warm .gt {
+  text-shadow: none;
+}
+.go.wait {
+  background-color: var(--flat);
+  background-image: none;
+  color: #1a1405;
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--flat) 60%, #000);
+}
+.go.prgo {
+  background-color: var(--pr);
+  background-image: var(--pat-red);
+  color: var(--po);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--pr) 55%, #000);
+}
+.cue {
+  text-align: center;
+  color: var(--mu);
+  font-size: 12px;
+  margin-top: 2px;
+}
+
+/* Edição de carga e reps */
+.st {
+  display: grid;
+  grid-template-columns: 60px 1fr 60px;
+  gap: 8px;
+  align-items: stretch;
+}
+.st > button {
+  min-height: 60px;
+  border-radius: 14px;
+  background: var(--sf2);
+  font: 700 32px/1 var(--num);
+}
+.st label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  min-width: 0;
+}
+.st label small {
+  font: 700 11px/1 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mu);
+}
+.st input {
+  width: 100%;
+  background: none;
+  border: 0;
+  text-align: center;
+  font: 700 38px/1.1 var(--num);
+  color: var(--fg);
+  padding: 0;
+}
+.warnmsg {
+  background: var(--sf2);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+.menu button.red {
+  color: var(--pr);
+  font-weight: 800;
+}
+textarea.f {
+  min-height: 90px;
+  padding: 12px;
+}
+
+/* Tabela de séries, no espírito da ficha de papel */
+.log {
+  background: var(--sf);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 var(--line);
+}
+.log table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.log th {
+  font: 700 10px/1 var(--body);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--mu);
+  padding: 7px 6px;
+  text-align: center;
+  border-bottom: 1.5px solid var(--ink);
+}
+.log th:first-child,
+.log td:first-child {
+  text-align: left;
+  padding-left: 10px;
+  width: 44px;
+}
+.log td {
+  font: 600 17px/1 var(--num);
+  text-align: center;
+  padding: 0 6px;
+  height: clamp(28px, 4.4vh, 36px);
+  border-bottom: 1px solid var(--line);
+}
+.log td + td,
+.log th + th {
+  border-left: 1px solid var(--line);
+}
+.log tr.cur td {
+  background: var(--sf2);
+  font-weight: 700;
+}
+.log tr.cur td:first-child {
+  color: var(--ac);
+}
+.log tr.click {
+  cursor: pointer;
+}
+.log td .upm {
+  color: var(--ac);
+  font-size: 12px;
+  margin-left: 2px;
+}
+.log td.dn,
+.log td.dn .cellfix {
+  color: var(--ok);
+  font-weight: 700;
+}
+.log .cellfix {
+  font: inherit;
+  min-height: 32px;
+}
+
+/* No treino, o aviso fica no alto para não cobrir o Feito */
+.app:has(.wo) .toast {
+  top: calc(env(safe-area-inset-top, 0px) + 10px);
+  bottom: auto;
+}

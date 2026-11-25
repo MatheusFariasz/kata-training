@@ -1,0 +1,95 @@
+// Estado de tela do treino (data-model.md › Só no aparelho): não vai para o banco.
+// O descanso guarda o horário de término (endsAt); o fim dispara um aviso mesmo fora da tela do exercício.
+import { createStore } from 'zustand/vanilla'
+import { useStore } from 'zustand'
+import { restEndsAt } from '../../core/rest'
+import type { SetValue } from '../../core/types'
+
+export interface Rest {
+  endsAt: number
+  /** Duração total em segundos (para a água que esvazia). */
+  total: number
+  warm: boolean
+}
+
+export interface WorkoutUi {
+  /** Exercício aberto (fichaExerciseId). */
+  exerciseId: string | null
+  warm: boolean
+  /** Valores ajustados com − e + ou digitados, antes do Feito. */
+  override: SetValue | null
+  /** Exercícios em que a pessoa pediu série extra. */
+  extra: Record<string, boolean>
+  rest: Rest | null
+  /** Tocou em Feito durante o descanso: o próximo toque registra. */
+  restWarn: boolean
+  /** Último registro, para o Desfazer. */
+  undo: { logId: string; exerciseId: string } | null
+}
+
+const initial: WorkoutUi = { exerciseId: null, warm: false, override: null, extra: {}, rest: null, restWarn: false, undo: null }
+
+export const workoutStore = createStore<WorkoutUi>(() => ({ ...initial }))
+export const useWorkoutUi = <T,>(pick: (s: WorkoutUi) => T): T => useStore(workoutStore, pick)
+
+let restTimer: ReturnType<typeof setTimeout> | undefined
+let onRestEnd: ((r: Rest) => void) | null = null
+
+/** A tela registra o que fazer no fim do descanso (aviso, vibração, sino). */
+export function setRestEndHandler(fn: ((r: Rest) => void) | null): void {
+  onRestEnd = fn
+}
+
+export const workout = {
+  /** Abre um exercício: começa sem aquecimento e sem ajustes. O descanso continua. */
+  open(exerciseId: string) {
+    const s = workoutStore.getState()
+    if (s.exerciseId === exerciseId) return
+    workoutStore.setState({ exerciseId, warm: false, override: null, restWarn: false })
+  },
+  toggleWarm() {
+    workoutStore.setState((s) => ({ warm: !s.warm, override: null }))
+  },
+  setOverride(v: SetValue | null) {
+    workoutStore.setState({ override: v })
+  },
+  setExtra(exerciseId: string, on: boolean) {
+    workoutStore.setState((s) => ({ extra: { ...s.extra, [exerciseId]: on } }))
+  },
+  warnRest() {
+    workoutStore.setState({ restWarn: true })
+  },
+  /** Depois de registrar: limpa ajustes e guarda o desfazer. */
+  logged(undo: WorkoutUi['undo']) {
+    workoutStore.setState((s) => ({
+      override: null,
+      warm: false,
+      restWarn: false,
+      undo,
+      extra: undo ? { ...s.extra, [undo.exerciseId]: false } : s.extra,
+    }))
+  },
+  clearUndo() {
+    workoutStore.setState({ undo: null })
+  },
+  startRest(seconds: number, warm: boolean, now = Date.now()) {
+    clearTimeout(restTimer)
+    if (seconds <= 0) return workout.stopRest()
+    const rest: Rest = { endsAt: restEndsAt(now, seconds), total: seconds, warm }
+    workoutStore.setState({ rest, restWarn: false })
+    restTimer = setTimeout(() => {
+      if (workoutStore.getState().rest !== rest) return
+      workoutStore.setState({ rest: null, restWarn: false })
+      onRestEnd?.(rest)
+    }, rest.endsAt - now)
+  },
+  stopRest() {
+    clearTimeout(restTimer)
+    workoutStore.setState({ rest: null, restWarn: false })
+  },
+  /** Treino salvo ou trocado: zera tudo. */
+  reset() {
+    clearTimeout(restTimer)
+    workoutStore.setState({ ...initial, extra: {} })
+  },
+}
