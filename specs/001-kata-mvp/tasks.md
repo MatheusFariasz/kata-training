@@ -224,14 +224,14 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 - [X] T084 [P] [US5] Escrever testes da ficha pronta (2–5 dias, divisões, séries e faixas por objetivo, 3/4/5 exercícios por experiência, exercícios marcados "primeira vez") em `src/core/fichaPronta.test.ts`
 - [X] T085 [P] [US5] Escrever testes de componente da entrada (validação de nome, e-mail e senha de 8+; Google; "Já tem conta? Entrar"; "Esqueci a senha" envia link; nova senha; sem internet avisa e oferece tentar de novo) em `src/features/entrada/Entrada.test.tsx`
 - [X] T086 [P] [US5] Escrever testes de componente da primeira ficha e das 3 perguntas (com voltar) e o estado de erro (FR-056: falha ao salvar mostra "Não foi possível salvar. Tentar novamente" sem perder o que foi ajustado; falha ao carregar mostra a mensagem com "Tentar novamente") em `src/features/entrada/PrimeiraFicha.test.tsx`
-- [ ] T087 [P] [US5] Escrever testes de componente das dicas (uma vez por tela, destaque no elemento, "Próxima", "Pular", "Entendi", marca em data-model.md › profiles.tips_seen; Progresso mostra dados de exemplo e volta ao real) em `src/features/dicas/Coach.test.tsx`
+- [X] T087 [P] [US5] Escrever testes de componente das dicas (uma vez por tela, destaque no elemento, "Próxima", "Pular", "Entendi", marca em data-model.md › profiles.tips_seen; Progresso mostra dados de exemplo e volta ao real) em `src/features/dicas/Coach.test.tsx`
 
 ### Implementation for User Story 5
 
 - [X] T088 [US5] Implementar `src/core/fichaPronta.ts`; passar T084
 - [X] T089 [US5] Implementar as telas `src/features/entrada/ContaPage.tsx` (logo "Mar raso", Google, e-mail, entrar, esqueci a senha) e `src/features/entrada/NovaSenhaPage.tsx` usando `src/data/auth.ts` (data-model.md › profiles.name); passar T085
 - [X] T090 [US5] Implementar `src/features/entrada/PrimeiraFichaPage.tsx` e `src/features/entrada/PerguntasPage.tsx` (do zero cria o treino A vazio e abre o detalhe com a dica); passar T086
-- [ ] T091 [US5] Implementar o mecanismo de dicas em `src/features/dicas/Coach.tsx`, os textos do protótipo por tela em `src/features/dicas/tips.ts` e os dados de exemplo em `src/features/dicas/demoData.ts`; passar T087
+- [X] T091 [US5] Implementar o mecanismo de dicas em `src/features/dicas/Coach.tsx`, os textos do protótipo por tela em `src/features/dicas/tips.ts` e os dados de exemplo em `src/features/dicas/demoData.ts`; passar T087
 - [ ] T092 [P] [US5] [Dono] Criar no Google Cloud o projeto, a tela de consentimento e as credenciais OAuth (Web) com o retorno do Supabase, e colar ID e segredo no Supabase em Authentication → Google (tarefa 5)
 - [ ] T093 [P] [US5] [Dono] No Supabase real, ligar o login por e-mail com confirmação e cadastrar as URLs permitidas (tarefa 4)
 - [X] T094 [P] [US5] Escrever testes de componente do aviso de instalar (aparece a cada carregamento da página no navegador sem o app instalado e não reaparece ao voltar de outra aba sem recarregar; não aparece em `display-mode: standalone` nem em `/treino*`; Android usa `beforeinstallprompt`; iPhone mostra o passo a passo e, fora do Safari, orienta abrir no Safari; outros navegadores mostram o caminho pelo menu; "Agora não" fecha só até a próxima abertura) em `src/app/InstallPrompt.test.tsx`
@@ -295,17 +295,17 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 
 ### Tests for User Story 8 ⚠️
 
-- [ ] T110 [P] [US8] Revisar `src/core/belts.test.ts` contra FR-047 e FR-048 e a clarificação: qualquer treino salvo incompleto vale 0,5; ×1,5 com 4+ semanas seguidas de ficha completa (pelo `ficha_size` da sessão); pular semana zera a sequência; a faixa nunca cai; 7 faixas, 4 graus; depois da preta, graus a cada 50 pontos (o bônus vale a partir da semana seguinte à 4ª semana completa; a semana em andamento não conta)
-- [ ] T111 [P] [US8] Escrever testes das tendências (1RM das últimas 8 sessões, variação das últimas 4; ≥ +2% subindo, > −1% igual, abaixo caiu; parado há 3+; frase do mês por média; dicas de destrave) em `src/core/trends.test.ts`
-- [ ] T112 [P] [US8] Escrever testes de componente do Progresso (frase do mês, card da faixa com "Faltam N treinos completos" e bônus, "Como a faixa funciona", grupos com "Ver os outros N" e "Igual" abre e fecha, folha do exercício com curva, estado "Ainda sem treinos para comparar…") e o estado de erro (FR-056: falha ao salvar mostra "Não foi possível salvar. Tentar novamente" sem perder o que foi ajustado; falha ao carregar mostra a mensagem com "Tentar novamente") em `src/features/progresso/ProgressoPage.test.tsx`
+- [X] T110 [P] [US8] Revisar `src/core/belts.test.ts` contra FR-047 e FR-048 e a clarificação: qualquer treino salvo incompleto vale 0,5; ×1,5 com 4+ semanas seguidas de ficha completa (pelo `ficha_size` da sessão); pular semana zera a sequência; a faixa nunca cai; 7 faixas, 4 graus; depois da preta, graus a cada 50 pontos (o bônus vale a partir da semana seguinte à 4ª semana completa; a semana em andamento não conta)
+- [X] T111 [P] [US8] Escrever testes das tendências (1RM das últimas 8 sessões, variação das últimas 4; ≥ +2% subindo, > −1% igual, abaixo caiu; parado há 3+; frase do mês por média; dicas de destrave) em `src/core/trends.test.ts`
+- [X] T112 [P] [US8] Escrever testes de componente do Progresso (frase do mês, card da faixa com "Faltam N treinos completos" e bônus, "Como a faixa funciona", grupos com "Ver os outros N" e "Igual" abre e fecha, folha do exercício com curva, estado "Ainda sem treinos para comparar…") e o estado de erro (FR-056: falha ao salvar mostra "Não foi possível salvar. Tentar novamente" sem perder o que foi ajustado; falha ao carregar mostra a mensagem com "Tentar novamente") em `src/features/progresso/ProgressoPage.test.tsx`
 
 ### Implementation for User Story 8
 
-- [ ] T113 [US8] Implementar `src/core/belts.ts`; passar T110
-- [ ] T114 [P] [US8] Implementar `src/core/trends.ts`; passar T111
-- [ ] T115 [US8] Implementar o desenho da faixa com graus em `src/ui/Belt.tsx` e as curvas (mini e da folha) em `src/ui/Sparkline.tsx` e `src/ui/LineChart.tsx`, com rótulos acessíveis
-- [ ] T116 [US8] Implementar `src/features/progresso/ProgressoPage.tsx`, `src/features/progresso/BeltInfoSheet.tsx` e `src/features/progresso/ExerciseTrendSheet.tsx` (aba que rola); passar T112
-- [ ] T117 [US8] Implementar o grou de origami e o aviso "Novo grau…" / "Faixa …! Constância é tudo." ao salvar um treino que sobe de grau ou faixa, em `src/ui/Crane.tsx` e na conclusão (`src/features/treino/SummaryPage.tsx`)
+- [X] T113 [US8] Implementar `src/core/belts.ts`; passar T110
+- [X] T114 [P] [US8] Implementar `src/core/trends.ts`; passar T111
+- [X] T115 [US8] Implementar o desenho da faixa com graus em `src/ui/Belt.tsx` e as curvas (mini e da folha) em `src/ui/Sparkline.tsx` e `src/ui/LineChart.tsx`, com rótulos acessíveis
+- [X] T116 [US8] Implementar `src/features/progresso/ProgressoPage.tsx`, `src/features/progresso/BeltInfoSheet.tsx` e `src/features/progresso/ExerciseTrendSheet.tsx` (aba que rola); passar T112
+- [X] T117 [US8] Implementar o grou de origami e o aviso "Novo grau…" / "Faixa …! Constância é tudo." ao salvar um treino que sobe de grau ou faixa, em `src/ui/Crane.tsx` e na conclusão (`src/features/treino/SummaryPage.tsx`)
 
 **Checkpoint**: a evolução e a constância ficam visíveis
 
