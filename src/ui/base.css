@@ -1,0 +1,385 @@
+/* Componentes base (protótipo: .press, .btn, .shade/.sheet, .toast, .seal, sol do recorde) */
+
+/* Botões com profundidade: afundam ao apertar e voltam com mola */
+.btn {
+  position: relative;
+  width: 100%;
+  min-height: 58px;
+  border-radius: var(--r-btn);
+  font: 800 20px/1 var(--disp);
+  letter-spacing: 0.03em;
+  background-color: var(--ac);
+  background-image: var(--pat-btn);
+  background-size: 36px 18px;
+  color: var(--oa);
+  box-shadow: 0 6px 0 var(--acd), 0 12px 18px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  transform: translateY(0);
+  transition: transform 0.22s cubic-bezier(0.3, 1.7, 0.5, 1), box-shadow 0.22s;
+  margin-bottom: 6px;
+}
+.btn.down {
+  transform: translateY(5px);
+  box-shadow: 0 1px 0 var(--acd), 0 2px 4px -2px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition-duration: 0.05s;
+}
+.btn.ghost {
+  background: var(--sf);
+  color: var(--fg);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 0 var(--line);
+  min-height: 50px;
+  font-size: 17px;
+}
+.btn.ghost.down {
+  box-shadow: 0 0 0 var(--line);
+}
+.btn.ok {
+  background-color: var(--ok);
+  background-image: none;
+  color: var(--oko);
+  box-shadow: 0 6px 0 var(--okd), 0 12px 18px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+.btn.ok.down {
+  box-shadow: 0 1px 0 var(--okd);
+}
+.btn.danger {
+  background-color: var(--pr);
+  background-image: var(--pat-red);
+  color: var(--po);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--pr) 55%, #000), 0 12px 18px -10px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  min-height: 50px;
+  font-size: 17px;
+}
+.btn.danger.down {
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--pr) 55%, #000);
+}
+.btn.armed {
+  outline: 3px solid var(--pr);
+  outline-offset: 2px;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.link {
+  color: var(--ac);
+  font-weight: 700;
+  min-height: var(--tap);
+  padding: 0 4px;
+}
+
+/* Folha que sobe de baixo */
+.shade {
+  position: fixed;
+  inset: 0;
+  background: rgba(5, 10, 20, 0.55);
+  z-index: 35;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  background: var(--sf);
+  border-radius: 20px 20px 0 0;
+  padding: 16px 16px max(16px, env(safe-area-inset-bottom, 0px));
+  display: grid;
+  gap: 12px;
+  max-height: 92%;
+  overflow: auto;
+  animation: sheet-up 0.22s cubic-bezier(0.2, 0.8, 0.3, 1);
+}
+.sheet h3 {
+  font: 800 22px/1.1 var(--disp);
+}
+@keyframes sheet-up {
+  from {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+}
+
+/* Aviso na base da tela */
+.toast {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(96px + env(safe-area-inset-bottom, 0px));
+  margin: auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  background: var(--fg);
+  color: var(--bg);
+  padding: 6px 6px 6px 16px;
+  border-radius: 12px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 40;
+  min-height: 46px;
+}
+.toast.err {
+  background: var(--pr);
+  color: var(--po);
+}
+.toast button {
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  font-weight: 800;
+}
+
+/* Selo (hanko) com a letra do treino */
+.seal {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--tc, var(--ac));
+  color: #fff;
+  font: 700 18px/1 var(--num);
+  flex: none;
+  box-shadow: inset 0 0 0 2px var(--sf), inset 0 0 0 3px var(--tc, var(--ac));
+}
+.seal.sm {
+  width: 26px;
+  height: 26px;
+  font-size: 15px;
+  border-radius: 5px;
+}
+
+/* Sol do recorde: vermelho (planejado) ou dourado com raios (surpresa) */
+.sun {
+  position: relative;
+  display: inline-block;
+  width: var(--sun, 22px);
+  height: var(--sun, 22px);
+  flex: none;
+}
+.sun i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--pr);
+  overflow: hidden;
+}
+.sun i::before,
+.sun i::after {
+  content: '';
+  position: absolute;
+  left: -20%;
+  right: 25%;
+  height: 12%;
+  border-radius: 99px;
+  background: var(--sf);
+}
+.sun i::before {
+  top: 60%;
+}
+.sun i::after {
+  top: 78%;
+  left: 10%;
+  right: 5%;
+}
+.sun[data-kind='surprise'] i {
+  background: radial-gradient(circle at 40% 35%, #ffe9a8, var(--gd) 60%, #9a6a12);
+}
+.sun[data-kind='surprise']::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  border-radius: 50%;
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--gd) 70%, transparent) 0 6deg, transparent 6deg 18deg);
+  -webkit-mask-image: radial-gradient(circle, #000 40%, transparent 70%);
+  mask-image: radial-gradient(circle, #000 40%, transparent 70%);
+}
+
+/* Estado de erro no lugar do conteúdo */
+.errc {
+  display: grid;
+  gap: 12px;
+  align-content: center;
+  text-align: center;
+  padding: 24px 16px;
+}
+.errc h2 {
+  font: 800 22px/1.2 var(--disp);
+}
+
+/* Utilidades e peças comuns das telas (protótipo) */
+.row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.sp {
+  justify-content: space-between;
+}
+.grow {
+  flex: 1 1 auto !important;
+  min-height: 0;
+}
+.page > * {
+  flex-shrink: 0;
+}
+.note {
+  font-size: 12px;
+  text-align: center;
+}
+.back {
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 26px;
+  line-height: 1;
+  background: var(--sf);
+  border: 1px solid var(--line);
+}
+.icb {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--sf);
+  border: 1px solid var(--line);
+  flex: none;
+}
+.icb svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.icb.del {
+  color: var(--pr);
+  border-color: color-mix(in srgb, var(--pr) 45%, var(--line));
+}
+.li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  text-align: left;
+  padding: 0 2px;
+  min-height: clamp(44px, 6vh, 50px);
+  border-bottom: 1px solid var(--line);
+}
+.li:last-child {
+  border-bottom: 0;
+}
+.li > span:last-child {
+  color: var(--mu);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+}
+.li .pen {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--mu);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  margin-left: 8px;
+  vertical-align: -2px;
+}
+.rule {
+  background: var(--bg);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.rule b {
+  font-family: var(--num);
+  font-size: 16px;
+}
+.f {
+  width: 100%;
+  min-height: 50px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--fg);
+  padding: 0 14px;
+  font: inherit;
+}
+.menu {
+  display: grid;
+}
+.menu button {
+  text-align: left;
+  min-height: 52px;
+  border-bottom: 1px solid var(--line);
+  font-size: 16px;
+  font-weight: 500;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.menu button span {
+  color: var(--mu);
+  font-size: 13px;
+}
+.set {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  min-height: clamp(46px, 6.6vh, 54px);
+  border-bottom: 1px solid var(--line);
+}
+.set:last-child {
+  border-bottom: 0;
+}
+.set > span {
+  font-size: 15px;
+}
+.mini {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.mini button {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: var(--sf2);
+  font: 700 22px/1 var(--num);
+}
+.mini .n {
+  font-size: 22px;
+  font-weight: 700;
+  min-width: 46px;
+  text-align: center;
+}
+.quick {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.quick button {
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--sf2);
+  font: 700 16px/1 var(--num);
+}
+.quick button[aria-pressed='true'] {
+  background: var(--ac);
+  color: var(--oa);
+}

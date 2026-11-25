@@ -1,0 +1,163 @@
+/* Tokens do Kata, tirados do protótipo (docs/prototipo.html). Claro por padrão; escuro pelo sistema
+   ou pela escolha em Pessoal (data-theme). */
+:root {
+  --bg: #efe9dc;
+  --sf: #f9f6ee;
+  --sf2: #e6decd;
+  --fg: #1a2230;
+  --mu: #5e6672;
+  --line: #d3c9b4;
+  --ink: #2b2a28;
+  --ac: #1b4b7a;
+  --acd: #0e2f52;
+  --oa: #f9f6ee;
+  --pr: #d7322b;
+  --po: #ffffff;
+  --ok: #3f7d58;
+  --okd: #28543a;
+  --oko: #ffffff;
+  --gd: #b8862b;
+  --gdo: #1a1405;
+  --flat: #b07a1e;
+
+  /* Tintas das tags de treino (data-model.md › treinos.color) */
+  --t-anil: #2f5f8f;
+  --t-vermelhao: #c0432f;
+  --t-pinheiro: #3e7a55;
+  --t-ocre: #a8741f;
+  --t-ameixa: #7b4b80;
+  --t-sumi: #4a4f57;
+
+  --disp: 'Shippori Mincho', 'Noto Serif JP', Georgia, serif;
+  --body: 'Zen Kaku Gothic New', 'Noto Sans JP', system-ui, sans-serif;
+  --num: 'Barlow Condensed', 'Arial Narrow', Arial, sans-serif;
+
+  --r-card: 14px;
+  --r-btn: 16px;
+  --gap: clamp(8px, 1.4vh, 12px);
+  --tap: 44px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #0e1a2b;
+    --sf: #162840;
+    --sf2: #1d3350;
+    --fg: #ede6d6;
+    --mu: #9aa8ba;
+    --line: #2a4266;
+    --ink: #ede6d6;
+    --ac: #5fa0d6;
+    --acd: #2d6596;
+    --oa: #0a1626;
+    --pr: #ff5a4a;
+    --po: #1b0705;
+    --ok: #6ccb91;
+    --okd: #3a8a5e;
+    --oko: #0a1626;
+    --gd: #e8bc55;
+    --gdo: #1a1405;
+    --flat: #e0a848;
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #0e1a2b;
+  --sf: #162840;
+  --sf2: #1d3350;
+  --fg: #ede6d6;
+  --mu: #9aa8ba;
+  --line: #2a4266;
+  --ink: #ede6d6;
+  --ac: #5fa0d6;
+  --acd: #2d6596;
+  --oa: #0a1626;
+  --pr: #ff5a4a;
+  --po: #1b0705;
+  --ok: #6ccb91;
+  --okd: #3a8a5e;
+  --oko: #0a1626;
+  --gd: #e8bc55;
+  --gdo: #1a1405;
+  --flat: #e0a848;
+  color-scheme: dark;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 500 15px/1.35 var(--body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  overflow: hidden;
+}
+button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--ac);
+  outline-offset: 2px;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+.n {
+  font-family: var(--num);
+  font-variant-numeric: tabular-nums;
+}
+.mu {
+  color: var(--mu);
+}
+.lbl {
+  font: 700 11px/1 var(--body);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--mu);
+}
+.card {
+  background: var(--sf);
+  border: 1px solid var(--line);
+  border-radius: var(--r-card);
+  padding: 12px 14px;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
