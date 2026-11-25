@@ -1,5 +1,7 @@
 // Monta as telas do treino com um banco de teste: ficha com treino A (Supino reto 4 × 8–12 com
 // última vez 60×8 em todas, e Tríceps corda 3 × 10–15 sem histórico), treino já começado.
+// `oldRecord` (padrão) põe um treino mais antigo com 65×8 (1RM 82,3): a meta 60×9 não é recorde.
+// Sem ele, o recorde é a própria última vez (60×8, 1RM 76) e a meta 60×9 já passaria.
 import { render } from '@testing-library/react'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { DbContext } from '../../app/DbContext'
@@ -16,7 +18,7 @@ import { TreinoShell } from './TreinoShell'
 import { WorkoutList } from './WorkoutList'
 import { workout } from './workoutStore'
 
-export async function seedWorkout(db: KataDb, { start = true } = {}) {
+export async function seedWorkout(db: KataDb, { start = true, oldRecord = true } = {}) {
   const ficha = await createFicha(db, USER_A, 'Hipertrofia')
   const [a] = await listTreinos(db, ficha.id)
   await updateTreino(db, a.id, { name: 'Peito e tríceps' })
@@ -24,6 +26,14 @@ export async function seedWorkout(db: KataDb, { start = true } = {}) {
   await updateExercise(db, supino.id, { sets: 4 })
   const triceps = await addExercise(db, USER_A, a.id, { ref: 'lib:triceps-corda', name: 'Tríceps corda' })
   await updateExercise(db, triceps.id, { repMin: 10, repMax: 15 })
+  if (oldRecord) {
+    const older = makeSession({
+      fichaId: ficha.id, treinoId: a.id, userId: USER_A,
+      startedAt: '2026-10-01T18:00:00.000Z', finishedAt: '2026-10-01T19:00:00.000Z', localDate: '2026-10-01',
+    })
+    await saveRow(db, 'sessions', older)
+    await saveRow(db, 'setLogs', makeSetLog({ sessionId: older.id, fichaExerciseId: supino.id, position: 0, weightKg: 65, reps: 8 }))
+  }
   // Treino anterior concluído: supino 4 × 60×8
   const past = makeSession({ fichaId: ficha.id, treinoId: a.id, userId: USER_A })
   await saveRow(db, 'sessions', past)

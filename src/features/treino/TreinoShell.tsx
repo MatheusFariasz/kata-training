@@ -5,6 +5,7 @@ import { Outlet } from 'react-router-dom'
 import { useDb } from '../../app/DbContext'
 import { useLiveQuery } from '../../data/useLiveQuery'
 import { playSound, vibrate } from '../../ui/sound'
+import { SunriseHost } from '../../ui/Sunrise'
 import { toast } from '../../ui/Toast'
 import { DEFAULT_PREFS } from './queries'
 import { setRestEndHandler } from './workoutStore'
@@ -29,5 +30,10 @@ export function TreinoShell() {
     return () => setRestEndHandler(null)
   }, [])
 
-  return <Outlet />
+  return (
+    <>
+      <Outlet />
+      <SunriseHost />
+    </>
+  )
 }

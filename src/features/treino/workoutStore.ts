@@ -16,6 +16,8 @@ export interface WorkoutUi {
   /** Exercício aberto (fichaExerciseId). */
   exerciseId: string | null
   warm: boolean
+  /** Modo recorde (US2). */
+  prMode: boolean
   /** Valores ajustados com − e + ou digitados, antes do Feito. */
   override: SetValue | null
   /** Exercícios em que a pessoa pediu série extra. */
@@ -27,7 +29,7 @@ export interface WorkoutUi {
   undo: { logId: string; exerciseId: string } | null
 }
 
-const initial: WorkoutUi = { exerciseId: null, warm: false, override: null, extra: {}, rest: null, restWarn: false, undo: null }
+const initial: WorkoutUi = { exerciseId: null, warm: false, prMode: false, override: null, extra: {}, rest: null, restWarn: false, undo: null }
 
 export const workoutStore = createStore<WorkoutUi>(() => ({ ...initial }))
 export const useWorkoutUi = <T,>(pick: (s: WorkoutUi) => T): T => useStore(workoutStore, pick)
@@ -45,10 +47,13 @@ export const workout = {
   open(exerciseId: string) {
     const s = workoutStore.getState()
     if (s.exerciseId === exerciseId) return
-    workoutStore.setState({ exerciseId, warm: false, override: null, restWarn: false })
+    workoutStore.setState({ exerciseId, warm: false, prMode: false, override: null, restWarn: false })
   },
   toggleWarm() {
-    workoutStore.setState((s) => ({ warm: !s.warm, override: null }))
+    workoutStore.setState((s) => ({ warm: !s.warm, prMode: false, override: null }))
+  },
+  togglePrMode() {
+    workoutStore.setState((s) => ({ prMode: !s.prMode, override: null }))
   },
   setOverride(v: SetValue | null) {
     workoutStore.setState({ override: v })
@@ -64,6 +69,7 @@ export const workout = {
     workoutStore.setState((s) => ({
       override: null,
       warm: false,
+      prMode: false,
       restWarn: false,
       undo,
       extra: undo ? { ...s.extra, [undo.exerciseId]: false } : s.extra,

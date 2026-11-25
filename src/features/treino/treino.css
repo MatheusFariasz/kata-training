@@ -557,3 +557,152 @@ textarea.f {
   top: calc(env(safe-area-inset-top, 0px) + 10px);
   bottom: auto;
 }
+
+/* Recorde (US2): sol no canto da lista, mensagens, botão do modo e tela em modo recorde */
+.ex .rsun {
+  position: absolute;
+  right: -16px;
+  top: -16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--pr);
+  pointer-events: none;
+}
+.ex .rsun::before,
+.ex .rsun::after {
+  content: '';
+  position: absolute;
+  left: -20%;
+  right: 30%;
+  height: 4px;
+  border-radius: 4px;
+  background: var(--sf);
+}
+.ex .rsun::before {
+  top: 58%;
+}
+.ex .rsun::after {
+  top: 74%;
+  left: 5%;
+}
+.ex.sunny {
+  padding-right: 30px;
+}
+.target .sun {
+  position: absolute;
+  right: -34px;
+  top: -34px;
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  background: var(--pr);
+  pointer-events: none;
+}
+.target .sun.gold {
+  background: var(--gd);
+}
+.target .sun::before,
+.target .sun::after {
+  content: '';
+  position: absolute;
+  left: -30%;
+  right: 12%;
+  height: 10px;
+  border-radius: 10px;
+  background: var(--sf);
+}
+.target .sun::before {
+  top: 58%;
+}
+.target .sun::after {
+  top: 76%;
+  left: -10%;
+  right: 30%;
+}
+.target > *:not(.sun) {
+  position: relative;
+}
+.prmsg {
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: center;
+  max-width: 92%;
+}
+.prmsg.gold {
+  color: var(--gd);
+  font-weight: 700;
+}
+.prmsg.no {
+  color: var(--mu);
+}
+.prb {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+  border: 1.5px solid var(--pr);
+  color: var(--pr);
+  background: transparent;
+}
+.prb .ds {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--pr);
+}
+.prb.hot {
+  background: var(--pr);
+  color: var(--po);
+}
+.prb.hot .ds {
+  background: var(--po);
+}
+.prb.on {
+  background: var(--fg);
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.ex-screen {
+  position: relative;
+}
+.ex-screen > * {
+  position: relative;
+  z-index: 1;
+}
+.ex-screen > .bigsun {
+  position: absolute;
+  z-index: 0;
+  right: -90px;
+  top: 120px;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: var(--pr);
+  opacity: 0;
+  transform: translateY(40px) scale(0.8);
+  transition: opacity 0.5s, transform 0.7s cubic-bezier(0.2, 0.8, 0.3, 1);
+  pointer-events: none;
+}
+.app:has(.prm) {
+  background: color-mix(in srgb, var(--pr) 9%, var(--bg));
+}
+.prm > .bigsun {
+  opacity: 0.92;
+  transform: none;
+}
+.prm .target {
+  background: color-mix(in srgb, var(--sf) 72%, transparent);
+  backdrop-filter: blur(2px);
+  border-color: color-mix(in srgb, var(--pr) 45%, var(--line));
+}
+.prm .stabs button.on {
+  background: var(--pr);
+  color: var(--po);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--pr) 25%, transparent);
+}

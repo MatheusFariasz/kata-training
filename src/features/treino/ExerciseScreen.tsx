@@ -5,6 +5,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom'
 import { useDb } from '../../app/DbContext'
 import { fmtKg } from '../../core/ficha'
 import { fmtSet } from '../../core/progression'
+import { isRecord, recordKind, recordLabel, recordSuggestion } from '../../core/records'
 import { clock, restLeft } from '../../core/rest'
 import { LOAD_STEPS, type SetLog, type SetValue } from '../../core/types'
 import { updateExercise } from '../../data/repos/fichaExercises'
@@ -16,10 +17,24 @@ import { save } from '../../ui/save'
 import { Sheet } from '../../ui/Sheet'
 import { Button } from '../../ui/Button'
 import { playSound, vibrate } from '../../ui/sound'
+import { showSunrise } from '../../ui/Sunrise'
 import { toast } from '../../ui/Toast'
 import { EditSetSheet } from './EditSetSheet'
 import { ExerciseMenu } from './ExerciseMenu'
-import { isComplete, loadWorkout, targetOf, valueOf, type ExerciseState, type WorkoutView } from './queries'
+import {
+  bestNow,
+  bestSetNow,
+  hasRecord,
+  isComplete,
+  loadWorkout,
+  reachOf,
+  safeTargetOf,
+  targetOf,
+  valueOf,
+  type ExerciseState,
+  type WorkoutView,
+} from './queries'
+import { RecordButton, RecordMessage } from './RecordMode'
 import { RestTimer } from './RestTimer'
 import { SetTableSheet } from './SetTableSheet'
 import { SetTabs } from './SetTabs'
@@ -62,9 +77,20 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
 
   const n = work.length
   const complete = isComplete(state, ui.extra[ex.id])
-  const target = targetOf(state)
-  const warmValue: SetValue = { w: roundTo(target.w * 0.5, cfg.step), r: 10 }
-  const cur: SetValue = ui.override ?? (ui.warm ? warmValue : target)
+  const raw = targetOf(state)
+  const best = bestNow(state)
+  const bs = bestSetNow(state)
+  const rec = hasRecord(state)
+  const prMode = ui.prMode && rec && !complete && !ui.warm
+  const base: SetValue = ui.warm
+    ? { w: roundTo(raw.w * 0.5, cfg.step), r: 10 }
+    : prMode
+      ? recordSuggestion(raw, best, bs, cfg)
+      : safeTargetOf(state)
+  const cur: SetValue = ui.override ?? base
+  const isPR = !ui.warm && !complete && rec && isRecord(cur, best)
+  const reach = !ui.warm && reachOf(state, ui.extra[ex.id])
+  const recLabel = prMode && bs ? recordLabel(bs) : null
   const lastSet = last[Math.min(n, last.length - 1)]
   const lastMaxW = last.length ? Math.max(...last.map((s) => s.w)) : 0
   const hasWeight = cur.w > 0 || fresh || last.some((s) => s.w > 0)
@@ -75,7 +101,9 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
     ? 'Exercício completo'
     : ui.warm
       ? 'Aquecimento · não conta como série'
-      : n >= ex.sets
+      : prMode
+        ? 'Modo recorde'
+        : n >= ex.sets
         ? `Série extra ${n + 1}`
         : `Série ${n + 1} de ${ex.sets}`
 
@@ -96,18 +124,33 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
 
   const commit = async (v: SetValue) => {
     const warmup = ui.warm
+    const kind = rec ? recordKind(v, best, { mode: prMode, warmup }) : 'none'
     const ok = await save(async () => {
-      const row = await logSet(db, session.id, ex, { ...v, warmup })
+      const row = await logSet(db, session.id, ex, { ...v, warmup, recordKind: kind })
       workout.logged({ logId: row.id, exerciseId: ex.id })
       const works = n + (warmup ? 0 : 1)
       const doneNow = works >= ex.sets
-      vibrate(15, prefs.vibration)
-      playSound(warmup ? 'warm' : 'set', prefs.sound)
-      toast.show({
-        text: warmup ? 'Aquecimento registrado' : `Série ${works} registrada: ${fmtSet(v)}`,
-        durationMs: UNDO_MS,
-        action: { label: 'Desfazer', onClick: () => void undo(row.id) },
-      })
+      const undoAction = { label: 'Desfazer', onClick: () => void undo(row.id) }
+      if (kind !== 'none') {
+        const rm = fmtKg(Math.round(v.w * (1 + v.r / 30) * 10) / 10)
+        showSunrise(kind === 'surprise')
+        playSound(kind === 'surprise' ? 'rare' : 'pr', prefs.sound)
+        vibrate(kind === 'surprise' ? [30, 60, 30, 60, 60] : [30, 60, 30], prefs.vibration)
+        toast.show({
+          text: kind === 'surprise' ? `Recorde surpresa! 1RM est. ${rm} kg` : `Recorde! 1RM est. ${rm} kg`,
+          kind: kind === 'surprise' ? 'rare' : 'pr',
+          durationMs: UNDO_MS,
+          action: undoAction,
+        })
+      } else {
+        vibrate(15, prefs.vibration)
+        playSound(warmup ? 'warm' : 'set', prefs.sound)
+        toast.show({
+          text: warmup ? 'Aquecimento registrado' : `Série ${works} registrada: ${fmtSet(v)}`,
+          durationMs: UNDO_MS,
+          action: undoAction,
+        })
+      }
       if (doneNow && !warmup) workout.stopRest()
       else workout.startRest(warmup ? prefs.restWarmS : prefs.restS, warmup)
     })
@@ -144,8 +187,13 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
       ? 'Registrar agora'
       : ui.warm
         ? 'Feito · aquec.'
-        : 'Feito'
-  const variant = complete ? 'next' : ui.restWarn ? 'wait' : ui.warm ? 'warm' : 'normal'
+        : prMode
+          ? isPR
+            ? 'Tentar recorde'
+            : 'Feito (sem recorde)'
+          : 'Feito'
+  const variant = complete ? 'next' : ui.restWarn ? 'wait' : ui.warm ? 'warm' : prMode && isPR ? 'record' : 'normal'
+
   const cue = complete
     ? 'Todas as séries feitas. Série extra pelo menu ⋯'
     : ui.restWarn
@@ -153,7 +201,8 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
       : 'Fez diferente? Ajuste acima antes de tocar'
 
   return (
-    <div className="page wo ex-screen">
+    <div className={`page wo ex-screen${prMode ? ' prm' : ''}`}>
+      <span className="bigsun" aria-hidden="true" />
       <div className="hd">
         <button type="button" className="back" aria-label="Voltar à lista" onClick={() => navigate('/treino')}>
           ‹
@@ -172,6 +221,7 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
       <SetTabs sets={ex.sets} work={work} complete={complete} warm={ui.warm} onWarm={() => workout.toggleWarm()} onFix={(log, i) => setOpen({ edit: log, n: i })} />
 
       <section className={`target grow${ui.warm && !complete ? ' warm' : ''}`} aria-label="Meta da série">
+        {isPR && !prMode && <span className="sun gold" data-testid="surprise-sun" aria-hidden="true" />}
         <span className="tl">{label}</span>
         <div className="tbody">
           {complete ? (
@@ -186,6 +236,8 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
                   <div className="under">
                     {ui.warm ? (
                       'metade da carga da série'
+                    ) : recLabel ? (
+                      recLabel.weight
                     ) : lastSet && !fresh ? (
                       <>
                         última vez: <b>{fmtKg(lastSet.w)} kg</b>
@@ -197,7 +249,9 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
                 </TuneRow>
               )}
               <TuneRow kind="r" value={String(cur.r)} unit="reps" what="1 repetição" onStep={(d) => bump('r', d)} onEdit={() => setOpen({ edit: 'current' })}>
-                {!ui.warm && (
+                {recLabel ? (
+                  <div className="under">{recLabel.reps}</div>
+                ) : !ui.warm && (
                   <>
                     <div className="under">
                       {lastSet && !fresh ? (
@@ -216,9 +270,13 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
             </>
           )}
         </div>
+        {!complete && !ui.warm && <RecordMessage mode={prMode} passes={isPR} best={best} value={cur} />}
       </section>
 
-      <div className="bar2">{ui.rest && <RestTimer rest={ui.rest} />}</div>
+      <div className="bar2">
+        {rec && !complete && !ui.warm && <RecordButton on={prMode} reach={reach} onToggle={() => workout.togglePrMode()} />}
+        {ui.rest && <RestTimer rest={ui.rest} />}
+      </div>
 
       <div className="foot">
         <DoneButton label={doneLabel} level={n / ex.sets} variant={variant} onTap={tap} />

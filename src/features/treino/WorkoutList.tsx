@@ -6,7 +6,7 @@ import { fmtSet } from '../../core/progression'
 import { useLiveQuery } from '../../data/useLiveQuery'
 import { Button } from '../../ui/Button'
 import { ErrorState } from '../../ui/ErrorState'
-import { doneCount, isComplete, loadWorkout, plannedTargets } from './queries'
+import { doneCount, isComplete, loadWorkout, plannedTargets, reachOf } from './queries'
 import { useWorkoutUi } from './workoutStore'
 import './treino.css'
 
@@ -51,9 +51,17 @@ export function WorkoutList() {
       <div className="exl grow">
         {exercises.map((s) => {
           const ok = isComplete(s, extra[s.ex.id])
+          const sunny = reachOf(s, extra[s.ex.id])
           const meta = s.fresh && !s.work.length ? 'primeira vez' : plannedTargets(s).map(fmtSet).join(' · ')
           return (
-            <button key={s.ex.id} type="button" className={`ex${ok ? ' done' : ''}`} onClick={() => navigate(`/treino/${s.ex.id}`)}>
+            <button
+              key={s.ex.id}
+              type="button"
+              className={`ex${ok ? ' done' : ''}${sunny ? ' sunny' : ''}`}
+              aria-description={sunny ? 'Recorde ao alcance' : undefined}
+              onClick={() => navigate(`/treino/${s.ex.id}`)}
+            >
+              {sunny && <span className="rsun" data-testid="reach-sun" aria-hidden="true" />}
               <span className="tx">
                 <b>{s.ex.name}</b>
                 <span className="meta">meta: {meta}</span>
