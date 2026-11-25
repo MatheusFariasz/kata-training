@@ -7,6 +7,7 @@ import { PerguntasPage } from '../features/entrada/PerguntasPage'
 import { PrimeiraFichaPage } from '../features/entrada/PrimeiraFichaPage'
 import { FichasPage } from '../features/fichas/FichasPage'
 import { TreinoDetail } from '../features/fichas/TreinoDetail'
+import { HistoricoPage } from '../features/historico/HistoricoPage'
 import { InicioPage } from '../features/inicio/InicioPage'
 import { ExerciseScreen } from '../features/treino/ExerciseScreen'
 import { SummaryPage } from '../features/treino/SummaryPage'
@@ -61,8 +62,8 @@ export const routes: RouteObject[] = [
           { path: '/fichas', element: <FichasPage /> },
           { path: '/fichas/:treinoId', element: <TreinoDetail /> },
           { path: '/progresso', element: <Placeholder title="Progresso" /> },
-          { path: '/historico', element: <Placeholder title="Histórico" /> },
-          { path: '/historico/:mes', element: <Placeholder title="Histórico" /> },
+          { path: '/historico', element: <HistoricoPage /> },
+          { path: '/historico/:mes', element: <HistoricoPage /> },
           { path: '/pessoal', element: <Placeholder title="Pessoal" /> },
           {
             element: <TreinoShell />,
