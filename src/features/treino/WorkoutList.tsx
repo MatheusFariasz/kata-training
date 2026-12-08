@@ -1,7 +1,7 @@
 // Lista do treino em andamento (FR-019): título, contador, barra em onda e a meta de todas as séries.
 // Sair mantém o treino para retomar (FR-020).
 import { useState } from 'react'
-import { Navigate, useNavigate } from 'react-router-dom'
+import { Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { useDb } from '../../app/DbContext'
 import { fmtSet } from '../../core/progression'
 import { useLiveQuery } from '../../data/useLiveQuery'
@@ -10,7 +10,7 @@ import { ErrorState } from '../../ui/ErrorState'
 import { toast } from '../../ui/Toast'
 import { FinishSheet } from './FinishSheet'
 import { doneCount, isComplete, loadWorkout, plannedTargets, reachOf } from './queries'
-import { useWorkoutUi } from './workoutStore'
+import { lastExercise, useWorkoutUi } from './workoutStore'
 import './treino.css'
 
 export function WorkoutList() {
@@ -19,6 +19,7 @@ export function WorkoutList() {
   const live = useLiveQuery(() => loadWorkout(db), [db])
   const extra = useWorkoutUi((s) => s.extra)
   const [confirm, setConfirm] = useState<string[] | null>(null)
+  const [params] = useSearchParams()
 
   if (live.status === 'loading') return <div className="page wo" aria-busy="true" />
   if (live.status === 'error')
@@ -30,6 +31,9 @@ export function WorkoutList() {
   if (!live.data) return <Navigate to="/" replace />
 
   const { session, exercises } = live.data
+  // Aberto pelo aviso do descanso: volta ao exercício em que a pessoa estava (contracts/routes.md).
+  const last = params.get('from') === 'aviso' ? lastExercise() : null
+  if (last && exercises.some((s) => s.ex.id === last)) return <Navigate to={`/treino/${last}`} replace />
   const completed = exercises.filter((s) => isComplete(s, extra[s.ex.id])).length
   const totalSets = exercises.reduce((t, s) => t + s.ex.sets, 0)
   const doneSets = exercises.reduce((t, s) => t + doneCount(s), 0)

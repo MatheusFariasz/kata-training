@@ -35,6 +35,26 @@ export const workoutStore = createStore<WorkoutUi>(() => ({ ...initial }))
 export const useWorkoutUi = <T,>(pick: (s: WorkoutUi) => T): T => useStore(workoutStore, pick)
 
 let restTimer: ReturnType<typeof setTimeout> | undefined
+
+// Último exercício aberto, para o toque no aviso do descanso voltar a ele mesmo com o app fechado.
+const LAST = 'kata-last-exercise'
+function rememberLast(id: string | null) {
+  try {
+    if (id) localStorage.setItem(LAST, id)
+    else localStorage.removeItem(LAST)
+  } catch {
+    // Sem armazenamento: o aviso abre a lista do treino.
+  }
+}
+
+/** O exercício aberto por último no treino em andamento. */
+export function lastExercise(): string | null {
+  try {
+    return localStorage.getItem(LAST)
+  } catch {
+    return null
+  }
+}
 let onRestEnd: ((r: Rest) => void) | null = null
 
 /** A tela registra o que fazer no fim do descanso (aviso, vibração, sino). */
@@ -47,6 +67,7 @@ export const workout = {
   open(exerciseId: string) {
     const s = workoutStore.getState()
     if (s.exerciseId === exerciseId) return
+    rememberLast(exerciseId)
     workoutStore.setState({ exerciseId, warm: false, prMode: false, override: null, restWarn: false })
   },
   toggleWarm() {
@@ -96,6 +117,7 @@ export const workout = {
   /** Treino salvo ou trocado: zera tudo. */
   reset() {
     clearTimeout(restTimer)
+    rememberLast(null)
     workoutStore.setState({ ...initial, extra: {} })
   },
 }

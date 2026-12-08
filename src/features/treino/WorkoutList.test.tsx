@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import type { KataDb } from '../../data/db'
@@ -85,5 +85,17 @@ describe('lista do treino', () => {
     expect(screen.getByRole('button', { name: /Digitar reps: 10/ })).toBeInTheDocument()
     await userEvent.click(within(alert).getByRole('button', { name: 'Tentar novamente' }))
     expect(await screen.findByText('Série 1 registrada: 60×10')).toBeInTheDocument()
+  })
+})
+
+describe('aberto pelo aviso do descanso', () => {
+  it('volta ao último exercício aberto; sem o aviso, mostra a lista', async () => {
+    const { triceps } = await seedWorkout(db)
+    const router = renderWorkout(db, `/treino/${triceps.id}`)
+    expect(await screen.findByRole('heading', { name: 'Tríceps corda' })).toBeInTheDocument()
+    await act(() => router.navigate('/treino'))
+    expect(await screen.findByRole('heading', { name: 'Treino A' })).toBeInTheDocument()
+    await act(() => router.navigate('/treino?from=aviso'))
+    await waitFor(() => expect(router.state.location.pathname).toBe(`/treino/${triceps.id}`))
   })
 })

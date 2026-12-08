@@ -39,7 +39,7 @@ self.addEventListener('push', (event) => {
       icon: '/icons/icon-192.png',
       badge: '/icons/icon-192.png',
       tag: 'rest-end',
-      data: { url: data?.url ?? '/treino' },
+      data: { url: `${data?.url ?? '/treino'}?from=aviso` },
     }),
   )
 })
@@ -47,13 +47,14 @@ self.addEventListener('push', (event) => {
 // Tocar no aviso volta ao app aberto (no exercício em que a pessoa estava) ou abre o treino.
 self.addEventListener('notificationclick', (event) => {
   event.notification.close()
-  const url = (event.notification.data as { url?: string } | null)?.url ?? '/treino'
+  const url = (event.notification.data as { url?: string } | null)?.url ?? '/treino?from=aviso'
   event.waitUntil(
     (async () => {
       const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true })
       const app = open.find((c) => new URL(c.url).origin === self.location.origin)
       if (app) {
         await app.focus()
+        // Já no treino, a tela continua onde estava; fora dele, vai ao último exercício.
         if (!new URL(app.url).pathname.startsWith('/treino')) await app.navigate(url).catch(() => undefined)
         return
       }
