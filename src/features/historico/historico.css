@@ -30,6 +30,8 @@
 }
 .cal button {
   aspect-ratio: 1/0.86;
+  /* Alvo de toque de 44 px (T137) */
+  min-height: 44px;
   border-radius: 9px;
   display: flex;
   flex-direction: column;
@@ -39,7 +41,6 @@
   color: var(--mu);
   position: relative;
   max-width: 100%;
-  min-height: 40px;
 }
 .cal button.has {
   background: var(--tc, var(--ac));

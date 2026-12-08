@@ -126,7 +126,7 @@
   color: var(--po);
 }
 .toast button {
-  min-height: 36px;
+  min-height: 44px;
   padding: 0 12px;
   border-radius: 9px;
   background: color-mix(in srgb, currentColor 16%, transparent);

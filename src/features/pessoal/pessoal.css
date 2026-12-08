@@ -42,19 +42,28 @@
 .mini button:disabled {
   opacity: 0.35;
 }
+/* Alvo de 44 px de altura; o trilho de 32 px é desenhado no ::before. */
 .sw {
   width: 52px;
+  height: 44px;
+  position: relative;
+  flex: none;
+}
+.sw::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
   height: 32px;
   border-radius: 16px;
   background: var(--sf2);
-  position: relative;
-  flex: none;
   transition: background 0.2s;
 }
 .sw::after {
   content: '';
   position: absolute;
-  top: 3px;
+  top: 9px;
   left: 3px;
   width: 26px;
   height: 26px;
@@ -63,7 +72,7 @@
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
   transition: transform 0.2s;
 }
-.sw[aria-checked='true'] {
+.sw[aria-checked='true']::before {
   background: var(--ac);
 }
 .sw[aria-checked='true']::after {
@@ -77,7 +86,7 @@
   padding: 3px;
 }
 .tseg button {
-  min-height: 38px;
+  min-height: 44px;
   padding: 0 10px;
   border-radius: 8px;
   font-size: 13px;
@@ -110,7 +119,7 @@
   font-weight: 700;
 }
 @media (prefers-reduced-motion: reduce) {
-  .sw,
+  .sw::before,
   .sw::after {
     transition: none;
   }
