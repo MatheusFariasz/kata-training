@@ -1,7 +1,7 @@
 import Dexie from 'dexie'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { createAuth, type AuthClient } from './auth'
-import { closeAccountDb, currentDb } from './db'
+import { closeAccountDb, currentDb, knownAccounts } from './db'
 
 const A = '11111111-1111-1111-1111-111111111111'
 const session = (id = A) => ({ user: { id, email: 'ana@teste.local' } })
@@ -133,5 +133,31 @@ describe('ações de conta', () => {
     await auth.signIn('ana@teste.local', 'segredo123')
     await auth.signOut()
     expect(auth.store.getState().status).toBe('signedOut')
+  })
+
+  it('trocar o e-mail pede confirmação no endereço novo', async () => {
+    const c = fakeAuthClient()
+    await createAuth(c).changeEmail('nova@teste.local')
+    expect(c.updateUser).toHaveBeenCalledWith({ email: 'nova@teste.local' }, { emailRedirectTo: `${location.origin}/pessoal` })
+  })
+
+  it('excluir a conta: chama a função, sai e apaga o banco deste aparelho', async () => {
+    const remote = vi.fn(async () => undefined)
+    const auth = createAuth(fakeAuthClient(), remote)
+    await auth.signIn('ana@teste.local', 'segredo123')
+    await auth.deleteAccount()
+    expect(remote).toHaveBeenCalledOnce()
+    expect(auth.store.getState().status).toBe('signedOut')
+    expect(currentDb()).toBeNull()
+    expect(await Dexie.exists(`kata-${A}`)).toBe(false)
+    expect(await knownAccounts()).toEqual([])
+  })
+
+  it('excluir sem conseguir falar com a nuvem: continua na conta e com os dados', async () => {
+    const auth = createAuth(fakeAuthClient(), vi.fn(async () => Promise.reject(new Error('Failed to fetch'))))
+    await auth.signIn('ana@teste.local', 'segredo123')
+    await expect(auth.deleteAccount()).rejects.toThrow()
+    expect(auth.store.getState().status).toBe('signedIn')
+    expect(await Dexie.exists(`kata-${A}`)).toBe(true)
   })
 })

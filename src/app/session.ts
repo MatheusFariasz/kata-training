@@ -28,7 +28,10 @@ async function markAttempted(db: KataDb) {
 const LOCAL_WRITE_DELAY_MS = 800
 
 export function getAuth(): Auth {
-  auth ??= createAuth(supabase().auth)
+  auth ??= createAuth(supabase().auth, async () => {
+    const { error } = await supabase().functions.invoke('delete-account', { body: { confirm: 'EXCLUIR' } })
+    if (error) throw error
+  })
   return auth
 }
 

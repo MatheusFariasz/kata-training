@@ -2,7 +2,7 @@
 // Com sessão salva, o app entra mesmo sem rede. Se o token venceu e não há rede, segue offline com a
 // última conta que entrou neste aparelho e só pede login de novo quando houver rede.
 import { createStore, type StoreApi } from 'zustand/vanilla'
-import { closeAccountDb, openAccountDb } from './db'
+import { closeAccountDb, deleteAccountDb, openAccountDb } from './db'
 
 type Err = { message: string } | null
 interface SessionLike {
@@ -17,7 +17,7 @@ export interface AuthClient {
   signInWithPassword(args: { email: string; password: string }): Promise<{ data: { session: SessionLike | null }; error: Err }>
   signInWithOAuth(args: { provider: 'google'; options?: { redirectTo?: string } }): Promise<{ error: Err }>
   resetPasswordForEmail(email: string, options?: { redirectTo?: string }): Promise<{ error: Err }>
-  updateUser(attrs: { password: string }): Promise<{ error: Err }>
+  updateUser(attrs: { password?: string; email?: string }, options?: { emailRedirectTo?: string }): Promise<{ error: Err }>
   signOut(): Promise<{ error: Err }>
 }
 
@@ -46,7 +46,11 @@ const writeLast = (id: string | null) => {
   }
 }
 
-export function createAuth(client: AuthClient) {
+/**
+ * `deleteRemote` chama a função delete-account (contracts/edge-functions.md). Fica fora do AuthClient
+ * porque não é do `supabase.auth`.
+ */
+export function createAuth(client: AuthClient, deleteRemote: () => Promise<void> = () => Promise.reject(new Error('sem função'))) {
   const store: StoreApi<AuthState> = createStore<AuthState>(() => ({ status: 'loading', userId: null, email: null, offline: false }))
 
   async function enter(userId: string, email: string | null, offline = false) {
@@ -117,6 +121,27 @@ export function createAuth(client: AuthClient) {
     if (error) throw error
   }
 
+  /** Troca o e-mail: o Supabase manda um link de confirmação para o endereço novo. */
+  async function changeEmail(email: string) {
+    const { error } = await client.updateUser({ email }, { emailRedirectTo: `${location.origin}/pessoal` })
+    if (error) throw error
+  }
+
+  /** Exclui a conta na nuvem e, só depois que deu certo, apaga o banco deste aparelho e sai. */
+  async function deleteAccount() {
+    const id = store.getState().userId
+    if (!id) return
+    await deleteRemote()
+    try {
+      await client.signOut()
+    } catch {
+      // O usuário já não existe; a sessão local é apagada assim mesmo.
+    }
+    writeLast(null)
+    leave()
+    await deleteAccountDb(id)
+  }
+
   /** Sai mesmo sem rede; os dados ficam no aparelho. */
   async function signOut() {
     try {
@@ -128,7 +153,7 @@ export function createAuth(client: AuthClient) {
     leave()
   }
 
-  return { store, init, listen, signUp, signIn, signInWithGoogle, forgotPassword, setNewPassword, signOut }
+  return { store, init, listen, signUp, signIn, signInWithGoogle, forgotPassword, setNewPassword, changeEmail, signOut, deleteAccount }
 }
 
 export type Auth = ReturnType<typeof createAuth>

@@ -101,6 +101,18 @@ export function closeAccountDb(): void {
 
 export const currentDb = (): KataDb | null => current
 
+/** Excluir a conta: apaga o banco `kata-<userId>` do aparelho e tira o id de `kata-accounts`. */
+export async function deleteAccountDb(userId: string): Promise<void> {
+  if (current?.userId === userId) closeAccountDb()
+  await Dexie.delete(`kata-${userId}`)
+  const accounts = new AccountsDb()
+  try {
+    await accounts.accounts.delete(userId)
+  } finally {
+    accounts.close()
+  }
+}
+
 /** Ids das contas que já entraram neste aparelho. */
 export async function knownAccounts(): Promise<string[]> {
   const accounts = new AccountsDb()
