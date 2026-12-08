@@ -1,3 +1,4 @@
+/// <reference types="node" />
 // FR-054 e movimento reduzido: toda animação termina antes de 3 s e, com movimento reduzido, nada se mexe.
 import { act, render } from '@testing-library/react'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
@@ -11,7 +12,7 @@ import { showWave, WaveCoverHost } from './WaveCover'
 const MAX_S = 3
 
 function cssFiles(dir: string): string[] {
-  return readdirSync(dir).flatMap((f) => {
+  return readdirSync(dir).flatMap((f: string) => {
     const p = join(dir, f)
     return statSync(p).isDirectory() ? cssFiles(p) : p.endsWith('.css') ? [p] : []
   })
@@ -22,6 +23,7 @@ const seconds = (v: string) => (v.endsWith('ms') ? parseFloat(v) / 1000 : parseF
 
 describe('CSS', () => {
   it('animações que terminam duram menos de 3 s (as em loop são ondas contínuas)', () => {
+    expect(css.length).toBeGreaterThan(5)
     const long: string[] = []
     for (const [file, text] of css)
       for (const m of text.matchAll(/animation:\s*([^;]+);/g)) {
