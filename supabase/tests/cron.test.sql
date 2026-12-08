@@ -19,7 +19,9 @@ insert into public.rest_alarms (id, user_id, subscription_id, fire_at, status, e
   ('d0000000-0000-0000-0000-000000000012', '55555555-5555-5555-5555-555555555555', 'd0000000-0000-0000-0000-000000000001', now() - interval '2 seconds', 'canceled', 'Cancelado'),
   ('d0000000-0000-0000-0000-000000000013', '55555555-5555-5555-5555-555555555555', 'd0000000-0000-0000-0000-000000000001', now() - interval '2 seconds', 'sent', 'Enviado');
 
--- Sem alarme vencido: não chama nada, mesmo com os segredos no Vault.
+-- Sem alarme vencido: não chama nada, mesmo com os segredos no Vault. Os segredos do teste
+-- substituem os que já existirem (tudo volta no rollback do fim).
+delete from vault.secrets where name in ('rest_alarms_url', 'cron_secret');
 select vault.create_secret('http://funcao.teste/send-rest-alarms', 'rest_alarms_url');
 select vault.create_secret('segredo-teste', 'cron_secret');
 create temp table before_calls as select count(*) as n from net.http_request_queue;
