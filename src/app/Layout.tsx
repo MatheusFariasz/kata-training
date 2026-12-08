@@ -5,6 +5,7 @@ import { ToastHost } from '../ui/Toast'
 import { WaveCoverHost } from '../ui/WaveCover'
 import { showsTabs } from './guards'
 import { InstallPrompt } from './InstallPrompt'
+import { ThemeSync } from './ThemeSync'
 import './layout.css'
 
 const TABS = [
@@ -86,6 +87,7 @@ export function Layout() {
           ))}
         </nav>
       )}
+      <ThemeSync />
       <InstallPrompt />
       <ToastHost />
       <WaveCoverHost />

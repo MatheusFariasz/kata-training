@@ -15,7 +15,9 @@ import { startApp, useAuthState, useGuardState } from './app/session'
 import { currentDb } from './data/db'
 import { watchInstall } from './app/installState'
 import { watchPatterns } from './ui/patterns'
+import { applyTheme, savedTheme } from './ui/theme'
 
+applyTheme(savedTheme())
 watchPatterns()
 watchInstall()
 const router = createAppRouter()
