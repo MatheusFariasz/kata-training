@@ -356,17 +356,17 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 
 **Purpose**: sons, animações, acessibilidade, desempenho, publicação e conferência final
 
-- [ ] T134 [P] Portar os sons sintetizados do protótipo (madeira ao registrar, taiko no recorde, som da surpresa, sino no fim do descanso e ao concluir), só tocando com data-model.md › profiles.sound ligado e criando o áudio no primeiro toque, em `src/ui/sound.ts`, e ligar nos pontos de US1, US2, US3
-- [ ] T135 [P] Implementar a água que enche o botão Feito, a barra do treino em onda e o círculo de água do descanso em `src/ui/DoneButton.tsx`, `src/ui/WaveBar.tsx` e `src/features/treino/RestTimer.tsx`
-- [ ] T136 Garantir `prefers-reduced-motion` em todas as animações (onda, folhas, sol, grou, água) e duração abaixo de 3 s, com teste de componente em `src/ui/motion.test.tsx`
-- [ ] T137 [P] Escrever o teste Playwright de layout que confere que nenhuma tela principal rola em 360×640 e que os alvos têm 44 px, em `e2e/layout.spec.ts`; e que cada tela da lista de [contracts/routes.md](./contracts/routes.md) é alcançada em até 3 toques a partir de uma aba, que registrar uma série prevista custa 1 toque e que do Início à primeira série são 3 toques (SC-001, SC-002)
-- [ ] T138 [P] Rodar a checagem de acessibilidade (axe no Playwright) nos temas claro e escuro, em `e2e/a11y.spec.ts`, e corrigir os contrastes abaixo de AA em `src/ui/tokens.css`
-- [ ] T139 Aviso de atualização do app ("Nova versão: toque para atualizar"), nunca durante um treino, em `src/app/UpdatePrompt.tsx`
-- [ ] T140 Medir o pacote (JavaScript inicial abaixo de 250 KB comprimido) e a abertura offline abaixo de 2 s; dividir rotas pesadas (Progresso, Pessoal) com `React.lazy` em `src/app/router.tsx`
-- [ ] T141 Atualizar `docs/ARQUITETURA.md` com o que mudou na implementação (banco por conta, cálculo de recorde e faixa, agendador) e o `README.md`
+- [X] T134 [P] Portar os sons sintetizados do protótipo (madeira ao registrar, taiko no recorde, som da surpresa, sino no fim do descanso e ao concluir), só tocando com data-model.md › profiles.sound ligado e criando o áudio no primeiro toque, em `src/ui/sound.ts`, e ligar nos pontos de US1, US2, US3
+- [X] T135 [P] Implementar a água que enche o botão Feito, a barra do treino em onda e o círculo de água do descanso em `src/ui/DoneButton.tsx`, `src/ui/WaveBar.tsx` e `src/features/treino/RestTimer.tsx`
+- [X] T136 Garantir `prefers-reduced-motion` em todas as animações (onda, folhas, sol, grou, água) e duração abaixo de 3 s, com teste de componente em `src/ui/motion.test.tsx`
+- [X] T137 [P] Escrever o teste Playwright de layout que confere que nenhuma tela principal rola em 360×640 e que os alvos têm 44 px, em `e2e/layout.spec.ts`; e que cada tela da lista de [contracts/routes.md](./contracts/routes.md) é alcançada em até 3 toques a partir de uma aba, que registrar uma série prevista custa 1 toque e que do Início à primeira série são 3 toques (SC-001, SC-002)
+- [X] T138 [P] Rodar a checagem de acessibilidade (axe no Playwright) nos temas claro e escuro, em `e2e/a11y.spec.ts`, e corrigir os contrastes abaixo de AA em `src/ui/tokens.css`
+- [X] T139 Aviso de atualização do app ("Nova versão: toque para atualizar"), nunca durante um treino, em `src/app/UpdatePrompt.tsx`
+- [X] T140 Medir o pacote (JavaScript inicial abaixo de 250 KB comprimido) e a abertura offline abaixo de 2 s; dividir rotas pesadas (Progresso, Pessoal) com `React.lazy` em `src/app/router.tsx`
+- [X] T141 Atualizar `docs/ARQUITETURA.md` com o que mudou na implementação (banco por conta, cálculo de recorde e faixa, agendador) e o `README.md`
 - [ ] T142 [Dono] Criar a conta na Vercel com o GitHub, importar `kata-training` com o nome `kata-training` e cadastrar `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (tarefa 6)
 - [ ] T143 Aplicar as migrações e as funções no Supabase real (`supabase db push`, `supabase functions deploy`) e conferir a primeira publicação em `https://kata-training.vercel.app`
-- [ ] T144 Rodar o quickstart inteiro (portões, fluxos de ponta a ponta, conferência no Chrome lado a lado com `docs/prototipo.html`) conforme [quickstart.md](./quickstart.md); medir 20 alarmes de descanso no Supabase local e registrar o atraso (meta SC-008: 95% em até 10 s); conferir que todos os textos estão em português do Brasil com palavras de academia (FR-055)
+- [X] T144 Rodar o quickstart inteiro (portões, fluxos de ponta a ponta, conferência no Chrome lado a lado com `docs/prototipo.html`) conforme [quickstart.md](./quickstart.md); medir 20 alarmes de descanso no Supabase local e registrar o atraso (meta SC-008: 95% em até 10 s); conferir que todos os textos estão em português do Brasil com palavras de academia (FR-055)
 - [ ] T145 [Dono] Testar no próprio celular: instalar, entrar com Google, permitir notificações, treinar com o celular bloqueado e em modo avião (tarefa 11)
 - [ ] T146 [Dono] Teste com 5 pessoas que treinam, cronometrando criar conta e ficha pronta (menos de 2 min) e concluir com o questionário (menos de 30 s), sem ajuda (SC-004, SC-005, SC-009; tarefa 13 da spec)
 
