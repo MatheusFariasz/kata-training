@@ -20,7 +20,7 @@ test('fila da semana e troca do treino de hoje', async ({ page, account, seeded 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/(Bom dia|Boa tarde|Boa noite), Ana/)
   await expect(page.getByText('1 de 3 na semana')).toBeVisible()
   const semana = page.getByRole('list', { name: 'Semana' })
-  await expect(semana.getByRole('listitem')).toHaveText(['Bfeito', 'Ahoje', 'Cpróximo'])
+  await expect(semana.getByRole('listitem')).toHaveText(['Bfeito', 'Ahoje', 'C próximo'])
   await expect(page.getByRole('region', { name: 'Hoje' })).toContainText('A · Peito e tríceps')
 
   await semana.getByRole('button', { name: /treinar C hoje/i }).click()

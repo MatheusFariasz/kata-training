@@ -109,7 +109,7 @@ describe('Início', () => {
     renderHome()
     const semana = await screen.findByRole('list', { name: 'Semana' })
     const items = within(semana).getAllByRole('listitem')
-    expect(items.map((i) => i.textContent)).toEqual(['Bfeito', 'Ahoje', 'Cpróximo'])
+    expect(items.map((i) => i.textContent)).toEqual(['Bfeito', 'Ahoje', 'C próximo'])
     expect(screen.getByText('Quer outro treino hoje? Toque nele.')).toBeInTheDocument()
     await userEvent.click(within(semana).getByRole('button', { name: /treinar C hoje/i }))
     expect(await screen.findByText('Hoje: C · Pernas')).toBeInTheDocument()
