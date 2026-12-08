@@ -14,12 +14,15 @@ import { createAppRouter, GuardContext } from './app/router'
 import { startApp, useAuthState, useGuardState } from './app/session'
 import { currentDb } from './data/db'
 import { watchInstall } from './app/installState'
+import { startUpdates } from './app/updateState'
+import { registerSW } from 'virtual:pwa-register'
 import { watchPatterns } from './ui/patterns'
 import { applyTheme, savedTheme } from './ui/theme'
 
 applyTheme(savedTheme())
 watchPatterns()
 watchInstall()
+startUpdates(registerSW)
 const router = createAppRouter()
 
 function App() {

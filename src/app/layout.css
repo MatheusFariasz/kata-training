@@ -104,3 +104,22 @@
   display: grid;
   place-items: center;
 }
+
+/* Aviso de nova versão (T139): no topo, para não brigar com o aviso de baixo. */
+.upd {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: calc(18px + env(safe-area-inset-top, 0px));
+  margin: auto;
+  width: max-content;
+  max-width: calc(100% - 32px);
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--ac);
+  color: var(--oa);
+  font-weight: 700;
+  box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.45);
+  z-index: 39;
+}
