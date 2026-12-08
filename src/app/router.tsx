@@ -1,5 +1,5 @@
-// Rotas e guardas (contracts/routes.md). As telas de cada história entram no lugar dos marcadores.
-import { useContext, type ReactNode } from 'react'
+// Rotas e guardas (contracts/routes.md).
+import { useContext } from 'react'
 import { createBrowserRouter, Navigate, Outlet, useLocation, type RouteObject } from 'react-router-dom'
 import { ContaPage } from '../features/entrada/ContaPage'
 import { NovaSenhaPage } from '../features/entrada/NovaSenhaPage'
@@ -33,17 +33,6 @@ export function Guarded() {
   if ('wait' in g) return <Splash />
   if ('to' in g) return <Navigate to={g.to} replace />
   return <Outlet />
-}
-
-/** Marcador de tela ainda não construída (cada história substitui o seu). */
-export function Placeholder({ title }: { title: string }): ReactNode {
-  return (
-    <div className="page">
-      <div className="ptop">
-        <h1>{title}</h1>
-      </div>
-    </div>
-  )
 }
 
 const historico = () => import('../features/historico/HistoricoPage').then((m) => ({ Component: m.HistoricoPage }))
