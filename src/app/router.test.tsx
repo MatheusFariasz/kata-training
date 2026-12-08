@@ -65,9 +65,10 @@ describe('guardas das rotas', () => {
     expect(screen.queryByRole('navigation', { name: 'Seções' })).toBeNull()
   })
 
-  it('fora do treino mostra as 5 abas com texto', () => {
+  it('fora do treino mostra as 5 abas com texto', async () => {
     renderAt('/historico', signedIn())
-    const nav = screen.getByRole('navigation', { name: 'Seções' })
+    // Histórico vem num arquivo à parte (T140): a tela aparece quando ele carrega.
+    const nav = await screen.findByRole('navigation', { name: 'Seções' })
     expect(nav).toHaveTextContent('InícioFichasProgressoHistóricoPessoal')
     expect(screen.getByRole('link', { name: 'Histórico' })).toHaveAttribute('aria-current', 'page')
   })

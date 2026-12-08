@@ -7,10 +7,7 @@ import { PerguntasPage } from '../features/entrada/PerguntasPage'
 import { PrimeiraFichaPage } from '../features/entrada/PrimeiraFichaPage'
 import { FichasPage } from '../features/fichas/FichasPage'
 import { TreinoDetail } from '../features/fichas/TreinoDetail'
-import { HistoricoPage } from '../features/historico/HistoricoPage'
 import { InicioPage } from '../features/inicio/InicioPage'
-import { PessoalPage } from '../features/pessoal/PessoalPage'
-import { ProgressoPage } from '../features/progresso/ProgressoPage'
 import { ExerciseScreen } from '../features/treino/ExerciseScreen'
 import { SummaryPage } from '../features/treino/SummaryPage'
 import { TreinoShell } from '../features/treino/TreinoShell'
@@ -49,6 +46,8 @@ export function Placeholder({ title }: { title: string }): ReactNode {
   )
 }
 
+const historico = () => import('../features/historico/HistoricoPage').then((m) => ({ Component: m.HistoricoPage }))
+
 export const routes: RouteObject[] = [
   {
     element: <Layout />,
@@ -63,10 +62,11 @@ export const routes: RouteObject[] = [
           { path: '/', element: <InicioPage /> },
           { path: '/fichas', element: <FichasPage /> },
           { path: '/fichas/:treinoId', element: <TreinoDetail /> },
-          { path: '/progresso', element: <ProgressoPage /> },
-          { path: '/historico', element: <HistoricoPage /> },
-          { path: '/historico/:mes', element: <HistoricoPage /> },
-          { path: '/pessoal', element: <PessoalPage /> },
+          // Telas fora do caminho do treino vêm em arquivos à parte (T140); o service worker guarda todas.
+          { path: '/progresso', lazy: () => import('../features/progresso/ProgressoPage').then((m) => ({ Component: m.ProgressoPage })) },
+          { path: '/historico', lazy: historico },
+          { path: '/historico/:mes', lazy: historico },
+          { path: '/pessoal', lazy: () => import('../features/pessoal/PessoalPage').then((m) => ({ Component: m.PessoalPage })) },
           {
             element: <TreinoShell />,
             children: [
