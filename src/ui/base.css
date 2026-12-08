@@ -521,7 +521,7 @@
   height: 22px;
   z-index: 44;
   pointer-events: none;
-  animation: lfall var(--d, 4.2s) ease-in-out forwards;
+  animation: lfall var(--d, 1.8s) ease-in-out forwards;
 }
 .leaf svg {
   width: 100%;
@@ -593,7 +593,7 @@
   top: 90px;
   left: -24px;
   opacity: 0;
-  animation: ldrift var(--d, 6.5s) ease-in-out forwards;
+  animation: ldrift var(--d, 2.2s) ease-in-out forwards;
 }
 @keyframes ldrift {
   0% {
