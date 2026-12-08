@@ -26,9 +26,18 @@ npm run dev
 ```bash
 npm run check        # tipos + lint + testes (Vitest)
 supabase start       # Supabase local (precisa do Docker Desktop)
-npm run test:db      # RLS, gatilhos e restrições (pgTAP)
-npm run e2e          # ponta a ponta (Pixel 7 e iPhone 14 emulados)
+npm run test:db      # RLS, gatilhos, restrições e agendador (pgTAP)
+npm run test:functions  # Edge Functions (Deno)
+npm run e2e          # ponta a ponta (Pixel 7 e iPhone 14 emulados), inclui layout e acessibilidade
 ```
+
+Os testes de ponta a ponta usam só o Supabase local: crie `.env.test.local` com `VITE_SUPABASE_URL`,
+`VITE_SUPABASE_PUBLISHABLE_KEY` e `SUPABASE_SECRET_KEY` mostrados por `supabase start`.
+
+## Aviso do fim do descanso
+
+Web Push com chaves VAPID e um job do `pg_cron`. Como gerar as chaves, guardar os segredos e ligar o
+agendador: `supabase/README.md`. No app, `VITE_VAPID_PUBLIC_KEY` (sem ela, o aviso fica desligado).
 
 ## Segurança
 
