@@ -341,14 +341,14 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 
 **Independent Test**: no Supabase local, agendar um alarme vencido e ver o push enviado; no celular, o fluxo da tarefa 11 do dono
 
-- [ ] T126 [US1] Escrever testes Deno da função `send-rest-alarms` (segredo errado 401, envia só alarmes `pending` vencidos, marca `sent`, apaga inscrição com 404/410) em `supabase/functions/send-rest-alarms/index.test.ts`
-- [ ] T127 [US1] Implementar `supabase/functions/send-rest-alarms/index.ts` com `npm:web-push` (data-model.md › rest_alarms.status, push_subscriptions.endpoint); passar T126
-- [ ] T128 [US1] Criar `supabase/migrations/0004_rest_alarms_cron.sql`: ligar `pg_cron` e `pg_net`, guardar `CRON_SECRET` no Vault e o job `rest-alarms` a cada 5 s que só chama a função com alarme vencido ([contracts/database.md](./contracts/database.md), Agendador), com teste pgTAP em `supabase/tests/cron.test.sql`
-- [ ] T129 [US1] Gerar as chaves VAPID e documentar em `supabase/README.md` como guardá-las com `supabase secrets set` (sem gravar valores no repositório)
+- [X] T126 [US1] Escrever testes Deno da função `send-rest-alarms` (segredo errado 401, envia só alarmes `pending` vencidos, marca `sent`, apaga inscrição com 404/410) em `supabase/functions/send-rest-alarms/index.test.ts`
+- [X] T127 [US1] Implementar `supabase/functions/send-rest-alarms/index.ts` com `npm:web-push` (data-model.md › rest_alarms.status, push_subscriptions.endpoint); passar T126
+- [X] T128 [US1] Criar `supabase/migrations/0004_rest_alarms_cron.sql`: ligar `pg_cron` e `pg_net`, guardar `CRON_SECRET` no Vault e o job `rest-alarms` a cada 5 s que só chama a função com alarme vencido ([contracts/database.md](./contracts/database.md), Agendador), com teste pgTAP em `supabase/tests/cron.test.sql`
+- [X] T129 [US1] Gerar as chaves VAPID e documentar em `supabase/README.md` como guardá-las com `supabase secrets set` (sem gravar valores no repositório)
 - [ ] T130 [US1] [Dono] Guardar no Supabase real os segredos `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` e `CRON_SECRET` e ligar `pg_cron` e `pg_net` em Database → Extensions (tarefas 7 e 8)
-- [ ] T131 [US1] Escrever testes de `src/data/push.ts` (pede permissão no primeiro treino com explicação; salva a inscrição; agenda ao começar o descanso; cancela ao registrar ou pular; sem permissão ou sem rede não faz nada) em `src/data/push.test.ts`
-- [ ] T132 [US1] Implementar `src/data/push.ts` e ligar ao descanso em `src/features/treino/RestTimer.tsx`; passar T131
-- [ ] T133 [US1] Tratar `push` ("Descanso acabou · Próxima série de …") e `notificationclick` (abre `/treino` e volta ao último exercício) em `src/sw.ts`
+- [X] T131 [US1] Escrever testes de `src/data/push.ts` (pede permissão no primeiro treino com explicação; salva a inscrição; agenda ao começar o descanso; cancela ao registrar ou pular; sem permissão ou sem rede não faz nada) em `src/data/push.test.ts`
+- [X] T132 [US1] Implementar `src/data/push.ts` e ligar ao descanso em `src/features/treino/RestTimer.tsx`; passar T131
+- [X] T133 [US1] Tratar `push` ("Descanso acabou · Próxima série de …") e `notificationclick` (abre `/treino` e volta ao último exercício) em `src/sw.ts`
 
 ---
 
