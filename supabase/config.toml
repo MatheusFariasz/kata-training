@@ -400,6 +400,10 @@ deno_version = 2
 # [edge_runtime.secrets]
 # secret_key = "env(SECRET_VALUE)"
 
+[functions.send-rest-alarms]
+# Chamada só pelo pg_cron com o CRON_SECRET (não é o JWT de um usuário).
+verify_jwt = false
+
 [analytics]
 enabled = true
 port = 54327
