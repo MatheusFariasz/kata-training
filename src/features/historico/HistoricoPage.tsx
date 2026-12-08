@@ -102,7 +102,7 @@ export function HistoricoPage() {
   return (
     <div className="page">
       {header(monthSummary(days))}
-      <div className="cal" data-tip="calendario" role="grid" aria-label={`Calendário de ${monthTitle(year, month)}`}>
+      <div className="cal" data-tip="calendario" role="group" aria-label={`Calendário de ${monthTitle(year, month)}`}>
         {WEEKDAYS.map((d, i) => (
           <span key={i} className="wd" aria-hidden="true">
             {d}

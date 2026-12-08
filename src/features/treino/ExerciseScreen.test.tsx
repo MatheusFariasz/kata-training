@@ -26,8 +26,8 @@ describe('tela do exercício', () => {
     renderWorkout(db, `/treino/${supino.id}`)
     expect(await screen.findByText('Série 1 de 4')).toBeInTheDocument()
     expect(screen.getByText('Ficha: 4 séries · 8 a 12 reps')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Digitar kg: 60' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Digitar reps: 9' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Digitar 60 kg' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Digitar 9 reps' })).toBeInTheDocument()
     const target = screen.getByRole('region', { name: 'Meta da série' })
     expect(target).toHaveTextContent('última vez: 60 kg')
     expect(target).toHaveTextContent('última vez: 8 · faixa 8 a 12')
@@ -37,8 +37,8 @@ describe('tela do exercício', () => {
     const { triceps } = await seedWorkout(db)
     renderWorkout(db, `/treino/${triceps.id}`)
     expect(await screen.findByText('primeira vez: ajuste a carga')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Digitar kg: 0' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Digitar reps: 10' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Digitar 0 kg' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Digitar 10 reps' })).toBeInTheDocument()
   })
 
   it('− e + mudam a carga em um passo e as reps em 1', async () => {
@@ -46,8 +46,8 @@ describe('tela do exercício', () => {
     renderWorkout(db, `/treino/${supino.id}`)
     await userEvent.click(await screen.findByRole('button', { name: 'Mais 2,5 kg' }))
     await userEvent.click(screen.getByRole('button', { name: 'Menos 1 repetição' }))
-    expect(screen.getByRole('button', { name: 'Digitar kg: 62,5' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Digitar reps: 8' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Digitar 62,5 kg' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Digitar 8 reps' })).toBeInTheDocument()
   })
 
   it('Feito registra com um toque, avisa com Desfazer e começa o descanso de 1:30', async () => {
@@ -88,8 +88,8 @@ describe('tela do exercício', () => {
     renderWorkout(db, `/treino/${supino.id}`)
     await userEvent.click(await screen.findByRole('button', { name: 'Aquec.' }))
     expect(screen.getByText('Aquecimento · não conta como série')).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Digitar kg: 30' })).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: 'Digitar reps: 10' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Digitar 30 kg' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Digitar 10 reps' })).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Feito · aquec.' }))
     expect(await screen.findByRole('status')).toHaveTextContent('Aquecimento registrado')
     expect(await logsOf(session!.id)).toEqual([[30, 10, true]])
@@ -123,7 +123,7 @@ describe('tela do exercício', () => {
   it('avisa quando a carga digitada passa 25% da maior carga da última vez', async () => {
     const { supino } = await seedWorkout(db)
     renderWorkout(db, `/treino/${supino.id}`)
-    await userEvent.click(await screen.findByRole('button', { name: 'Digitar kg: 60' }))
+    await userEvent.click(await screen.findByRole('button', { name: 'Digitar 60 kg' }))
     const sheet = screen.getByRole('dialog', { name: 'Corrigir a meta' })
     const kg = within(sheet).getByRole('textbox', { name: 'Carga em kg' })
     await userEvent.clear(kg)
@@ -131,7 +131,7 @@ describe('tela do exercício', () => {
     await userEvent.click(within(sheet).getByRole('button', { name: 'Salvar' }))
     expect(within(sheet).getByRole('alert')).toHaveTextContent('mais de 25% acima da sua maior carga da última vez (60 kg)')
     await userEvent.click(within(sheet).getByRole('button', { name: 'Salvar mesmo assim' }))
-    expect(screen.getByRole('button', { name: 'Digitar kg: 80' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Digitar 80 kg' })).toBeInTheDocument()
   })
 
   it('exercício completo mostra "Exercício completo" e "Próximo exercício ›"', async () => {

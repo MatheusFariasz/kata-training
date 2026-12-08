@@ -186,8 +186,8 @@ export function InicioPage() {
         )}
         {next.map((t) => (
           <div key={t.id} className="dli" role="listitem">
-            <button type="button" className="d" aria-label={`Treinar ${letterOf(t.position)} hoje`} onClick={() => pick(t)}>
-              <TagSeal letter={letterOf(t.position)} color={t.color} small />
+            <button type="button" className="d" aria-label={`${letterOf(t.position)} próximo, treinar ${letterOf(t.position)} hoje`} onClick={() => pick(t)}>
+              <TagSeal letter={letterOf(t.position)} color={t.color} small />{' '}
               <small>próximo</small>
             </button>
           </div>

@@ -22,7 +22,7 @@ test('recorde programado e recorde surpresa', async ({ page, account, seeded }) 
   await supinoRow.click()
 
   // A meta normal não vem pronta para recorde: iguala a última vez
-  await expect(page.getByRole('button', { name: 'Digitar reps: 8' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Digitar 8 reps' })).toBeVisible()
 
   // Recorde programado
   await page.getByRole('button', { name: 'Recorde ao alcance' }).click()

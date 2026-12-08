@@ -64,7 +64,7 @@ describe('Histórico', () => {
     renderAt('/historico/2026-11')
     expect(await screen.findByText('3 treinos · 2,3 t · 2 recordes')).toBeInTheDocument()
     expect(screen.getByText('novembro 2026')).toBeInTheDocument()
-    const cal = screen.getByRole('grid', { name: 'Calendário de novembro 2026' })
+    const cal = screen.getByRole('group', { name: 'Calendário de novembro 2026' })
     expect(within(cal).getByRole('button', { name: '3, treino A' })).toHaveTextContent('A3')
     expect(within(cal).getByRole('button', { name: '10, treino B e C, recorde surpresa' })).toBeInTheDocument()
     expect(within(cal).getByRole('button', { name: '4' })).toBeDisabled()

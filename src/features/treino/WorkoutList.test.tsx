@@ -82,7 +82,7 @@ describe('lista do treino', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Feito' }))
     const alert = await screen.findByRole('alert')
     expect(alert).toHaveTextContent('Não foi possível salvar.')
-    expect(screen.getByRole('button', { name: /Digitar reps: 10/ })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Digitar 10 reps/ })).toBeInTheDocument()
     await userEvent.click(within(alert).getByRole('button', { name: 'Tentar novamente' }))
     expect(await screen.findByText('Série 1 registrada: 60×10')).toBeInTheDocument()
   })

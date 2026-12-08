@@ -41,6 +41,19 @@
 .tcard .mu {
   font-size: 12px;
 }
+/* Selo e contagem na primeira linha; nome e exercícios embaixo (a ordem no HTML segue o rótulo). */
+.tcard:not(.add) {
+  grid-template-columns: auto 1fr;
+}
+.tcard:not(.add) > :not(.seal, .cnt) {
+  grid-column: 1 / -1;
+}
+.tcard .cnt {
+  grid-row: 1;
+  grid-column: 2;
+  justify-self: end;
+  align-self: center;
+}
 .tcard.add {
   border-style: dashed;
   place-items: center;

@@ -64,6 +64,7 @@ export function FichasPage() {
         {cards.map(({ treino, exercises }, idx) => {
           const letter = letterOf(treino.position)
           const names = exercises.slice(0, 2).map((e) => e.name).join(', ') + (exercises.length > 2 ? '…' : '')
+          const count = `${exercises.length} ${exercises.length === 1 ? 'exercício' : 'exercícios'}`
           return (
             <button
               key={treino.id}
@@ -71,14 +72,13 @@ export function FichasPage() {
               className="tcard"
               data-tip={idx === 0 ? 'treino' : undefined}
               style={{ '--tc': treinoColorVar(treino.color) } as CSSProperties}
-              aria-label={`Treino ${letter}: ${treino.name}, ${exercises.length} ${exercises.length === 1 ? 'exercício' : 'exercícios'}`}
+              aria-label={`Treino ${letter}: ${treino.name}, ${count}${names ? `, ${names}` : ''}`}
               onClick={() => navigate(`/fichas/${treino.id}`)}
             >
-              <span className="row sp">
-                <TagSeal letter={letter} color={treino.color} small />
-                <span className="mu">{exercises.length} exerc.</span>
-              </span>
-              <b>{treino.name}</b>
+              {/* Na ordem de leitura do rótulo (WCAG 2.5.3); o CSS põe a contagem no canto. */}
+              <TagSeal letter={letter} color={treino.color} small />{' '}
+              <b>{treino.name}</b>{' '}
+              <span className="mu cnt">{count}</span>{' '}
               <span className="mu">{names}</span>
             </button>
           )

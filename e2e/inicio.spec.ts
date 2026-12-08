@@ -23,7 +23,7 @@ test('fila da semana e troca do treino de hoje', async ({ page, account, seeded 
   await expect(semana.getByRole('listitem')).toHaveText(['Bfeito', 'Ahoje', 'Cpróximo'])
   await expect(page.getByRole('region', { name: 'Hoje' })).toContainText('A · Peito e tríceps')
 
-  await semana.getByRole('button', { name: 'Treinar C hoje' }).click()
+  await semana.getByRole('button', { name: /treinar C hoje/i }).click()
   await expect(page.getByText('Hoje: C · Pernas')).toBeVisible()
   await expect(page.getByRole('region', { name: 'Hoje' })).toContainText('C · Pernas')
   await expect(page.getByRole('region', { name: 'Hoje' })).toContainText('Sem exercícios ainda')
@@ -37,7 +37,7 @@ test('fila da semana e troca do treino de hoje', async ({ page, account, seeded 
 test('"Começar treino" abre o treino escolhido', async ({ page, seeded }) => {
   void seeded
   await page.goto('/')
-  await page.getByRole('list', { name: 'Semana' }).getByRole('button', { name: 'Treinar B hoje' }).click()
+  await page.getByRole('list', { name: 'Semana' }).getByRole('button', { name: /treinar B hoje/i }).click()
   await expect(page.getByRole('region', { name: 'Hoje' })).toContainText('B · Costas e bíceps')
   await page.getByRole('button', { name: 'Começar treino' }).click()
   await expect(page.getByRole('heading', { name: 'Treino B' })).toBeVisible()

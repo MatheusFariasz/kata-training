@@ -42,7 +42,7 @@ test('telas principais cabem em 360×640 e os alvos têm 44 px', async ({ page, 
   // Agosto de 2026 começa num sábado: calendário com 6 semanas, o pior caso.
   for (const mes of ['/historico', '/historico/2026-08']) {
     await page.goto(mes)
-    await expect(page.getByRole('grid')).toBeVisible()
+    await expect(page.getByRole('group', { name: /^Calendário/ })).toBeVisible()
     await noScrollAndBigTargets(page, `Histórico ${mes}`)
   }
 

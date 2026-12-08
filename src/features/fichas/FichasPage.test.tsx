@@ -30,11 +30,11 @@ describe('aba Fichas', () => {
   it('grade com letra, nome, número de exercícios e os dois primeiros', async () => {
     await seedFicha(db)
     renderFichas(db)
-    const b = await screen.findByRole('button', { name: 'Treino B: Costas e bíceps, 3 exercícios' })
+    const b = await screen.findByRole('button', { name: /^Treino B: Costas e bíceps, 3 exercícios/ })
     expect(within(b).getByRole('img', { name: 'Treino B' })).toHaveTextContent('B')
-    expect(b).toHaveTextContent('3 exerc.')
+    expect(b).toHaveTextContent('3 exercícios')
     expect(b).toHaveTextContent('Puxada frente, Remada curvada…')
-    expect(screen.getByRole('button', { name: 'Treino A: Peito e tríceps, 2 exercícios' })).toHaveTextContent('Supino reto, Tríceps corda')
+    expect(screen.getByRole('button', { name: /^Treino A: Peito e tríceps, 2 exercícios/ })).toHaveTextContent('Supino reto, Tríceps corda')
   })
 
   it('"+ Novo treino" cria a próxima letra e abre a folha de nome e cor', async () => {

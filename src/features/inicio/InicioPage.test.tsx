@@ -111,7 +111,7 @@ describe('Início', () => {
     const items = within(semana).getAllByRole('listitem')
     expect(items.map((i) => i.textContent)).toEqual(['Bfeito', 'Ahoje', 'Cpróximo'])
     expect(screen.getByText('Quer outro treino hoje? Toque nele.')).toBeInTheDocument()
-    await userEvent.click(within(semana).getByRole('button', { name: 'Treinar C hoje' }))
+    await userEvent.click(within(semana).getByRole('button', { name: /treinar C hoje/i }))
     expect(await screen.findByText('Hoje: C · Pernas')).toBeInTheDocument()
     await waitFor(() => expect(screen.getByRole('region', { name: 'Hoje' })).toHaveTextContent('C · Pernas'))
   })
@@ -132,7 +132,7 @@ describe('Início', () => {
     for (let i = 0; i < 3; i++) await saveRow(db, 'setLogs', makeSetLog({ sessionId: run.id, fichaExerciseId: supino.id, position: i }))
     renderHome(true)
     expect(await screen.findByRole('button', { name: 'Retomar treino · 1/3' })).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: 'Treinar B hoje' }))
+    await userEvent.click(screen.getByRole('button', { name: /treinar B hoje/i }))
     expect(await screen.findByText('Termine o treino atual antes de trocar')).toBeInTheDocument()
   })
 
@@ -165,7 +165,7 @@ describe('Início', () => {
     renderHome()
     await screen.findByRole('region', { name: 'Hoje' })
     failNextPut(db, 'profiles')
-    await userEvent.click(screen.getByRole('button', { name: 'Treinar B hoje' }))
+    await userEvent.click(screen.getByRole('button', { name: /treinar B hoje/i }))
     expect(await screen.findByRole('alert')).toHaveTextContent('Não foi possível salvar.')
   })
 

@@ -63,8 +63,8 @@ export function TuneRow({
     <div>
       <div className={`tune ${kind}`}>
         {btn(-1, 'Menos', '−')}
-        <button type="button" className="tv" aria-label={`Digitar ${unit}: ${value}`} onClick={onEdit}>
-          <span className="n">{value}</span>
+        <button type="button" className="tv" aria-label={`Digitar ${value} ${unit}`} onClick={onEdit}>
+          <span className="n">{value}</span>{' '}
           <small>{unit}</small>
         </button>
         {btn(1, 'Mais', '+')}

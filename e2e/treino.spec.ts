@@ -11,7 +11,7 @@ test('treino com um toque e Feito no descanso', async ({ page, seeded }) => {
   await expect(page.getByText('Série 1 de 3')).toBeVisible()
   await expect(page.getByText('primeira vez: ajuste a carga')).toBeVisible()
   for (let i = 0; i < 8; i++) await page.getByRole('button', { name: 'Mais 2,5 kg' }).click()
-  await expect(page.getByRole('button', { name: 'Digitar kg: 20' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Digitar 20 kg' })).toBeVisible()
 
   await page.getByRole('button', { name: 'Feito' }).click()
   await expect(page.getByText('Série 1 registrada: 20×8')).toBeVisible()
