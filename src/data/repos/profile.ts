@@ -51,3 +51,8 @@ export async function markTipsSeen(db: KataDb, key: string): Promise<void> {
   if (!p || p.tipsSeen.includes(key)) return
   await updateProfile(db, { tipsSeen: [...p.tipsSeen, key] })
 }
+
+/** "Rever as dicas do app": cada tela volta a mostrar as dicas uma vez. */
+export async function resetTips(db: KataDb): Promise<void> {
+  await updateProfile(db, { tipsSeen: [] })
+}
