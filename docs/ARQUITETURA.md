@@ -10,7 +10,7 @@ Kata é uma ficha de treino. O app é muito simples de usar no meio da série e 
 | Dados | Local primeiro (IndexedDB via Dexie), um banco por conta (`kata-<userId>`), com sincronização para o Supabase | A academia costuma ter sinal ruim. O treino nunca espera a rede. Duas contas no mesmo celular não se veem. |
 | Nuvem | Supabase na região São Paulo: Auth (Google e e-mail com "Esqueci a senha"; Apple depois), Postgres com RLS, Edge Functions | Conta, backup e troca de celular. Cada linha tem `user_id` e só o dono lê. Dados no Brasil ajudam na LGPD. |
 | Agendador | `pg_cron` + `pg_net` no Supabase, com Web Push (VAPID) | Dispara a notificação push do fim do descanso com o celular bloqueado. |
-| Hospedagem | Vercel, plano grátis, `kata-training.vercel.app`, publicada a cada envio ao GitHub | Simples e com link de teste por mudança. O plano grátis não permite uso comercial: rever antes de cobrar. |
+| Hospedagem | Vercel, plano grátis, `kata-treino.vercel.app`, publicada a cada envio ao GitHub | Simples e com link de teste por mudança. O plano grátis não permite uso comercial: rever antes de cobrar. |
 | Código | Repositório público no GitHub | Nenhuma chave secreta no código: só a URL e a chave pública do Supabase vão para o app. |
 | Offline e instalação | `vite-plugin-pwa` (Workbox, modo `injectManifest`) | Cache do app, manifest, ícone na tela inicial e o service worker próprio que mostra o push. |
 | Estado de tela | Zustand | Pouco código. Os dados persistentes ficam no Dexie, não no estado. |

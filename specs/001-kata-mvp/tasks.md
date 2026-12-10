@@ -41,7 +41,7 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 - [X] T004 [Dono] Passar a URL e a chave pública do projeto Supabase para criar `.env.local` (tarefa 3); a chave secreta nunca vai para o código
 - [X] T005 [Dono] Instalar o Docker Desktop (tarefa 10)
 - [X] T006 [Dono] Instalar a Supabase CLI e rodar `! supabase login` (tarefa 9)
-- [X] T007 Rodar `supabase init` e `supabase link --project-ref <ref>`, ajustando `supabase/config.toml` (Auth: e-mail com confirmação, Google ligado, `site_url` e `additional_redirect_urls` com `http://localhost:5173` e `https://kata-training.vercel.app`)
+- [X] T007 Rodar `supabase init` e `supabase link --project-ref <ref>`, ajustando `supabase/config.toml` (Auth: e-mail com confirmação, Google ligado, `site_url` e `additional_redirect_urls` com `http://localhost:5173` e `https://kata-treino.vercel.app`)
 - [X] T008 [P] Remover o esqueleto do Vite (`src/App.tsx`, `src/App.css`, `src/assets/`) e ajustar `index.html` (lang `pt-BR`, título "Kata", `theme-color`, viewport sem zoom)
 - [X] T009 [P] Instalar `@fontsource/shippori-mincho`, `@fontsource/zen-kaku-gothic-new` e `@fontsource/barlow-condensed` (research R9) e criar `.env.example` com `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY`
 - [X] T010 [P] Configurar `vite-plugin-pwa` em modo `injectManifest` em `vite.config.ts` (manifest: nome "Kata", subtítulo "ficha de treino", `lang: pt-BR`, `display: standalone`, ícones do logo "Mar raso" em `public/icons/`) com `src/sw.ts` inicial só com o precache (research R11)
@@ -345,7 +345,7 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 - [X] T127 [US1] Implementar `supabase/functions/send-rest-alarms/index.ts` com `npm:web-push` (data-model.md › rest_alarms.status, push_subscriptions.endpoint); passar T126
 - [X] T128 [US1] Criar `supabase/migrations/0004_rest_alarms_cron.sql`: ligar `pg_cron` e `pg_net`, guardar `CRON_SECRET` no Vault e o job `rest-alarms` a cada 5 s que só chama a função com alarme vencido ([contracts/database.md](./contracts/database.md), Agendador), com teste pgTAP em `supabase/tests/cron.test.sql`
 - [X] T129 [US1] Gerar as chaves VAPID e documentar em `supabase/README.md` como guardá-las com `supabase secrets set` (sem gravar valores no repositório)
-- [ ] T130 [US1] [Dono] Guardar no Supabase real os segredos `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` e `CRON_SECRET` e ligar `pg_cron` e `pg_net` em Database → Extensions (tarefas 7 e 8)
+- [X] T130 [US1] [Dono] Guardar no Supabase real os segredos `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` e `CRON_SECRET` e ligar `pg_cron` e `pg_net` em Database → Extensions (tarefas 7 e 8)
 - [X] T131 [US1] Escrever testes de `src/data/push.ts` (pede permissão no primeiro treino com explicação; salva a inscrição; agenda ao começar o descanso; cancela ao registrar ou pular; sem permissão ou sem rede não faz nada) em `src/data/push.test.ts`
 - [X] T132 [US1] Implementar `src/data/push.ts` e ligar ao descanso em `src/features/treino/RestTimer.tsx`; passar T131
 - [X] T133 [US1] Tratar `push` ("Descanso acabou · Próxima série de …") e `notificationclick` (abre `/treino` e volta ao último exercício) em `src/sw.ts`
@@ -364,8 +364,8 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 - [X] T139 Aviso de atualização do app ("Nova versão: toque para atualizar"), nunca durante um treino, em `src/app/UpdatePrompt.tsx`
 - [X] T140 Medir o pacote (JavaScript inicial abaixo de 250 KB comprimido) e a abertura offline abaixo de 2 s; dividir rotas pesadas (Progresso, Pessoal) com `React.lazy` em `src/app/router.tsx`
 - [X] T141 Atualizar `docs/ARQUITETURA.md` com o que mudou na implementação (banco por conta, cálculo de recorde e faixa, agendador) e o `README.md`
-- [ ] T142 [Dono] Criar a conta na Vercel com o GitHub, importar `kata-training` com o nome `kata-training` e cadastrar `VITE_SUPABASE_URL` e `VITE_SUPABASE_PUBLISHABLE_KEY` (tarefa 6)
-- [ ] T143 Aplicar as migrações e as funções no Supabase real (`supabase db push`, `supabase functions deploy`) e conferir a primeira publicação em `https://kata-training.vercel.app`
+- [X] T142 [Dono] Criar a conta na Vercel com o GitHub, importar `kata-training` com o nome `kata-treino` (`kata-training` já estava em uso) e cadastrar `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` e `VITE_VAPID_PUBLIC_KEY` (tarefa 6)
+- [X] T143 Aplicar as migrações e as funções no Supabase real (`supabase db push`, `supabase functions deploy`) e conferir a primeira publicação em `https://kata-treino.vercel.app`
 - [X] T144 Rodar o quickstart inteiro (portões, fluxos de ponta a ponta, conferência no Chrome lado a lado com `docs/prototipo.html`) conforme [quickstart.md](./quickstart.md); medir 20 alarmes de descanso no Supabase local e registrar o atraso (meta SC-008: 95% em até 10 s); conferir que todos os textos estão em português do Brasil com palavras de academia (FR-055)
 - [ ] T145 [Dono] Testar no próprio celular: instalar, entrar com Google, permitir notificações, treinar com o celular bloqueado e em modo avião (tarefa 11)
 - [ ] T146 [Dono] Teste com 5 pessoas que treinam, cronometrando criar conta e ficha pronta (menos de 2 min) e concluir com o questionário (menos de 30 s), sem ajuda (SC-004, SC-005, SC-009; tarefa 13 da spec)

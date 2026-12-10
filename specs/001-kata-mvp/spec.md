@@ -22,7 +22,7 @@
 - Q: Como a pessoa recupera a senha do login por e-mail? → A: "Esqueci a senha" na tela de entrar manda um link por e-mail para criar uma senha nova.
 - Q: O login com Apple fica na Feature 1? → A: Não. A Feature 1 tem Google e e-mail; Apple entra quando o app abrir ao público ou virar app de loja (exige conta de desenvolvedor Apple, US$ 99/ano).
 - Q: Com o celular bloqueado no descanso, o app avisa o fim por notificação? → A: Sim. Com internet, o app agenda o aviso na nuvem e uma notificação chega no fim do descanso (Android e iPhone com o app instalado, iOS 16.4 ou mais novo).
-- Q: Onde o app fica hospedado, com que endereço, repositório e região? → A: Vercel, no endereço grátis (ex.: `kata-training.vercel.app`), sem domínio próprio por enquanto; repositório público no GitHub; banco do Supabase em São Paulo.
+- Q: Onde o app fica hospedado, com que endereço, repositório e região? → A: Vercel, no endereço grátis (ex.: `kata-treino.vercel.app`), sem domínio próprio por enquanto; repositório público no GitHub; banco do Supabase em São Paulo.
 - Q: Como confirmar "Remover esta série" e "Remover a última série"? → A: Botão vermelho com segundo toque ("Toque de novo para remover"), igual a "Remover da ficha".
 - Q: O que a pessoa vê quando algo dá errado numa tela? → A: Um aviso "Não foi possível salvar. Tentar novamente", sem perder o que foi digitado ou ajustado; se a tela não carrega, a mensagem aparece no lugar do conteúdo com "Tentar novamente".
 - Q: Quando o bônus ×1,5 da faixa começa? → A: Na semana seguinte à 4ª semana seguida com a ficha completa; a semana em andamento só conta quando termina.
@@ -393,7 +393,7 @@ As telas e os avisos novos desta tabela são prototipados em `docs/prototipo.htm
 ## Dependências e pendências
 
 - **Constituição**: emendada para a v2.0.0 em 2026-11-22. O princípio II agora exige conta antes do primeiro uso, como no protótipo.
-- **Infraestrutura decidida**: hospedagem na Vercel (plano grátis, endereço `kata-training.vercel.app` ou o nome livre mais próximo), repositório público no GitHub, Supabase na região São Paulo, agendador na nuvem para a notificação do descanso, sem domínio próprio na Feature 1.
+- **Infraestrutura decidida**: hospedagem na Vercel (plano grátis, endereço `kata-treino.vercel.app` ou o nome livre mais próximo), repositório público no GitHub, Supabase na região São Paulo, agendador na nuvem para a notificação do descanso, sem domínio próprio na Feature 1.
 - **Atenção, repositório público**: nenhuma chave secreta pode entrar no código. Só a URL e a chave pública do Supabase ficam no app; chaves secretas ficam nos cofres da Vercel e do Supabase.
 - **Atenção, Vercel grátis**: o plano Hobby não permite uso comercial. Se o Kata passar a cobrar ou ter anúncio, a hospedagem precisa do plano Pro ou de uma troca de hospedagem.
 - **E-mails da conta** (confirmação e "Esqueci a senha"): na Feature 1 usam o envio padrão do Supabase, que tem limite baixo de e-mails por hora e serve para uso pessoal. Antes de abrir ao público, configurar um envio próprio com domínio.

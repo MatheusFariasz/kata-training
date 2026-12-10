@@ -50,7 +50,7 @@ Resultado esperado: tudo verde. Uma tarefa só termina assim (constituição, pr
 
 ## 4. Teste no celular real (tarefa 11 do dono)
 
-1. Abrir `https://kata-training.vercel.app` no celular, instalar na tela inicial.
+1. Abrir `https://kata-treino.vercel.app` no celular, instalar na tela inicial.
 2. Entrar com Google; permitir notificações no primeiro treino.
 3. Registrar uma série, bloquear o celular.
 4. Esperado: notificação "Descanso acabou" em até 10 s depois do fim; ao abrir, o tempo está certo.

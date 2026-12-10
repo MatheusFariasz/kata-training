@@ -10,7 +10,7 @@ Transformar o protótipo `docs/prototipo.html` no app real: PWA instalável em R
 conta obrigatória (Supabase Auth: e-mail e Google), banco local primeiro (Dexie, um por conta) que
 sincroniza com o Postgres do Supabase em segundo plano, e as regras de domínio (progressão dupla,
 recorde por Epley, faixa) como funções puras em `src/core`. O fim do descanso com o celular bloqueado
-usa Web Push disparado por um job `pg_cron`. Hospedagem na Vercel (`kata-training.vercel.app`), código
+usa Web Push disparado por um job `pg_cron`. Hospedagem na Vercel (`kata-treino.vercel.app`), código
 no repositório público `kata-training`. Decisões detalhadas em [research.md](./research.md).
 
 ## Technical Context
