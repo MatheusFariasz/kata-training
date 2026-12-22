@@ -55,6 +55,7 @@ export const routes: RouteObject[] = [
           { path: '/progresso', lazy: () => import('../features/progresso/ProgressoPage').then((m) => ({ Component: m.ProgressoPage })) },
           { path: '/historico', lazy: historico },
           { path: '/historico/:mes', lazy: historico },
+          { path: '/historico/editar/:sessionId', lazy: () => import('../features/historico/EditSessionPage').then((m) => ({ Component: m.EditSessionPage })) },
           { path: '/pessoal', lazy: () => import('../features/pessoal/PessoalPage').then((m) => ({ Component: m.PessoalPage })) },
           {
             element: <TreinoShell />,

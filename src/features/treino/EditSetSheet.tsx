@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { fmtKg } from '../../core/ficha'
 import type { SetValue } from '../../core/types'
+import { say } from '../../ui/announce'
 import { Button } from '../../ui/Button'
 import { Sheet } from '../../ui/Sheet'
 
@@ -16,6 +17,7 @@ export function EditSetSheet({
   lastMaxW,
   onSave,
   onRemove,
+  removeConfirm = 'Toque de novo para remover',
   onClose,
 }: {
   title: string
@@ -23,7 +25,9 @@ export function EditSetSheet({
   /** Maior carga da última vez (0 = sem última vez). */
   lastMaxW: number
   onSave: (v: SetValue) => Promise<boolean> | boolean
-  onRemove?: () => Promise<boolean>
+  onRemove?: () => Promise<boolean> | boolean
+  /** Texto do segundo toque ao remover. */
+  removeConfirm?: string
   onClose: () => void
 }) {
   const [w, setW] = useState(fmtKg(value.w))
@@ -35,6 +39,11 @@ export function EditSetSheet({
   const setWeight = (n: number) => {
     setW(fmtKg(Math.max(0, Math.round(n * 100) / 100)))
     setWarn(false)
+    say(`${fmtKg(Math.max(0, Math.round(n * 100) / 100))} kg`)
+  }
+  const setReps = (n: number) => {
+    setR(String(n))
+    say(`${n} reps`)
   }
 
   const save = async () => {
@@ -77,14 +86,14 @@ export function EditSetSheet({
         </button>
       </div>
       <div className="st">
-        <button type="button" aria-label="Menos repetições" onClick={() => setR(String(Math.max(1, rNum() - 1)))}>
+        <button type="button" aria-label="Menos repetições" onClick={() => setReps(Math.max(1, rNum() - 1))}>
           −
         </button>
         <label>
           <small>Repetições</small>
           <input inputMode="numeric" aria-label="Repetições" value={r} onFocus={(e) => e.target.select()} onChange={(e) => setR(e.target.value)} />
         </label>
-        <button type="button" aria-label="Mais repetições" onClick={() => setR(String(rNum() + 1))}>
+        <button type="button" aria-label="Mais repetições" onClick={() => setReps(rNum() + 1)}>
           +
         </button>
       </div>
@@ -95,7 +104,7 @@ export function EditSetSheet({
       )}
       <Button onClick={() => void save()}>{warn ? 'Salvar mesmo assim' : 'Salvar'}</Button>
       {onRemove && (
-        <Button variant="danger" confirmLabel="Toque de novo para remover" onClick={async () => (await onRemove()) && onClose()}>
+        <Button variant="danger" confirmLabel={removeConfirm} onClick={async () => (await onRemove()) && onClose()}>
           Remover esta série
         </Button>
       )}

@@ -8,28 +8,29 @@
   min-width: 44px;
   min-height: 44px;
   border-radius: 10px;
-  font-size: 22px;
+  font-size: calc(22px * var(--ts));
   background: var(--sf);
-  border: 1px solid var(--line);
+  border: 1px solid var(--bd);
 }
 .mhead b {
-  font: 800 20px/1 var(--disp);
+  font: 800 calc(20px * var(--ts))/1 var(--disp);
   text-transform: capitalize;
 }
 .cal {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
+  /* minmax(0): a célula nunca alarga a tela; 3 px deixam 44 px por dia em 360 px */
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
 }
 .cal .wd {
   text-align: center;
-  font-size: 11px;
+  font-size: calc(12px * var(--ts));
   font-weight: 700;
   color: var(--mu);
   padding-bottom: 2px;
 }
 .cal button {
-  aspect-ratio: 1/0.86;
+  width: 100%;
   /* Alvo de toque de 44 px (T137) */
   min-height: 44px;
   border-radius: 9px;
@@ -37,7 +38,7 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font: 600 14px/1 var(--num);
+  font: 600 calc(14px * var(--ts))/1 var(--num);
   color: var(--mu);
   position: relative;
   max-width: 100%;
@@ -45,11 +46,10 @@
 .cal button.has {
   background: var(--tc, var(--ac));
   color: #fff;
-  font: 700 19px/1 var(--num);
+  font: 700 calc(19px * var(--ts))/1 var(--num);
 }
 .cal button.has small {
-  font: 600 10px/1 var(--num);
-  opacity: 0.8;
+  font: 600 calc(12px * var(--ts))/1 var(--num);
   margin-top: 2px;
 }
 .cal button.pr::after {
@@ -92,11 +92,11 @@
   min-width: 0;
 }
 .sess .top b {
-  font: 800 17px/1.15 var(--disp);
+  font: 800 calc(17px * var(--ts))/1.15 var(--disp);
   display: block;
 }
 .sess .top .mu {
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 .sess .nums {
   display: grid;
@@ -109,12 +109,12 @@
   padding: 6px 8px;
 }
 .sess .nums .n {
-  font-size: 20px;
+  font-size: calc(20px * var(--ts));
   font-weight: 700;
   display: block;
 }
 .sess .nums small {
-  font-size: 11px;
+  font-size: calc(12px * var(--ts));
   color: var(--mu);
 }
 .sess .tags {
@@ -129,7 +129,7 @@
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--sf2);
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
   font-weight: 700;
 }
 .chip.pain {
@@ -140,7 +140,7 @@
   color: var(--gdo);
 }
 .sess .snote {
-  font: 700 14px/1.35 var(--disp);
+  font: 700 calc(14px * var(--ts))/1.35 var(--disp);
   border-left: 3px solid var(--line);
   padding-left: 8px;
 }
@@ -157,7 +157,7 @@
   border-radius: 999px;
   background: var(--sf2);
   font-weight: 700;
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 .sswitch button[aria-pressed='true'] {
   background: var(--ac);
@@ -176,4 +176,53 @@
 }
 .rseal.gold {
   background: var(--gd);
+}
+
+/* Editar treino (Feature 2) */
+.edits .hd h1 {
+  font: 800 calc(22px * var(--ts)) / 1.1 var(--disp);
+}
+.elist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow: auto;
+}
+.elist > * {
+  flex: none;
+}
+.eday {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+}
+.eday .f {
+  width: auto;
+  min-width: 0;
+}
+.eex h2 {
+  font: 800 calc(17px * var(--ts)) / 1.15 var(--disp);
+  margin-bottom: 8px;
+}
+.esets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.esets button {
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--bd);
+  background: var(--sf2);
+  font: 700 calc(18px * var(--ts)) / 1 var(--num);
+}
+.esets .add {
+  background: transparent;
+  border-style: dashed;
+  color: var(--ac);
+  font: 700 calc(14px * var(--ts)) / 1 var(--body);
 }

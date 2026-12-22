@@ -5,8 +5,10 @@
   --sf: #f9f6ee;
   --sf2: #e6decd;
   --fg: #1a2230;
-  --mu: #5e6672;
+  --mu: #565e69;
   --line: #d3c9b4;
+  /* Contorno de campo, botão e chave: 3:1 com qualquer fundo. --line é só divisória. */
+  --bd: #7c745f;
   --ink: #2b2a28;
   --ac: #1b4b7a;
   --acd: #0e2f52;
@@ -19,12 +21,16 @@
   --gd: #b8862b;
   --gdo: #1a1405;
   --flat: #b07a1e;
+  /* As mesmas cores quando são texto: 4,5:1 com qualquer fundo */
+  --prt: #b3261f;
+  --okt: #2f6a47;
+  --gdt: #7d5710;
 
   /* Tintas das tags de treino (data-model.md › treinos.color) */
   --t-anil: #2f5f8f;
   --t-vermelhao: #c0432f;
   --t-pinheiro: #3e7a55;
-  --t-ocre: #a8741f;
+  --t-ocre: #966617;
   --t-ameixa: #7b4b80;
   --t-sumi: #4a4f57;
 
@@ -36,6 +42,9 @@
   --r-btn: 16px;
   --gap: clamp(8px, 1.4vh, 12px);
   --tap: 44px;
+  /* Tamanho do texto (Feature 2): --ts no texto, --tsb nos números e títulos que já são grandes */
+  --ts: 1;
+  --tsb: 1;
   color-scheme: light;
 }
 
@@ -47,6 +56,7 @@
     --fg: #ede6d6;
     --mu: #9aa8ba;
     --line: #2a4266;
+    --bd: #7189a8;
     --ink: #ede6d6;
     --ac: #5fa0d6;
     --acd: #2d6596;
@@ -59,6 +69,9 @@
     --gd: #e8bc55;
     --gdo: #1a1405;
     --flat: #e0a848;
+    --prt: #ff7a6c;
+    --okt: #6ccb91;
+    --gdt: #e8bc55;
     color-scheme: dark;
   }
 }
@@ -70,6 +83,7 @@
   --fg: #ede6d6;
   --mu: #9aa8ba;
   --line: #2a4266;
+  --bd: #7189a8;
   --ink: #ede6d6;
   --ac: #5fa0d6;
   --acd: #2d6596;
@@ -82,7 +96,19 @@
   --gd: #e8bc55;
   --gdo: #1a1405;
   --flat: #e0a848;
+  --prt: #ff7a6c;
+  --okt: #6ccb91;
+  --gdt: #e8bc55;
   color-scheme: dark;
+}
+
+:root[data-text='lg'] {
+  --ts: 1.15;
+  --tsb: 1.05;
+}
+:root[data-text='xl'] {
+  --ts: 1.3;
+  --tsb: 1.1;
 }
 
 *,
@@ -100,7 +126,7 @@ body,
 body {
   background: var(--bg);
   color: var(--fg);
-  font: 500 15px/1.35 var(--body);
+  font: 500 calc(15px * var(--ts))/1.35 var(--body);
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
   overflow: hidden;
@@ -134,7 +160,7 @@ p {
   color: var(--mu);
 }
 .lbl {
-  font: 700 11px/1 var(--body);
+  font: 700 calc(12px * var(--ts))/1 var(--body);
   letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--mu);
@@ -162,4 +188,11 @@ p {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+/* Foco dado pelo app para o leitor de tela, não pela pessoa */
+main:focus,
+.sheet:focus,
+h1:focus,
+h2:focus {
+  outline: none;
 }

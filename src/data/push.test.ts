@@ -10,6 +10,7 @@ function setup(over: Partial<PushEnv> = {}) {
     saveSubscription: vi.fn(async (row: { id: string }) => row.id),
     insertAlarm: vi.fn(async (_row: { id: string }) => undefined),
     cancelAlarm: vi.fn(async () => undefined),
+    cancelPending: vi.fn(async () => undefined),
   } satisfies PushBackend
   const env: PushEnv = {
     vapidKey: 'BPUBLICA',
@@ -19,6 +20,7 @@ function setup(over: Partial<PushEnv> = {}) {
     subscribe: vi.fn(async () => SUB),
     online: () => true,
     userAgent: () => 'teste',
+    needsInstall: () => false,
     ...over,
   }
   const push = createPush(backend, env, localStorage)
@@ -129,5 +131,60 @@ describe('alarme do descanso', () => {
     await expect(push.schedule(new Date(), 'Supino reto')).resolves.toBeUndefined()
     await push.cancel()
     expect(backend.cancelAlarm).not.toHaveBeenCalled()
+  })
+})
+
+describe('ajuste em Pessoal (Feature 2, US1)', () => {
+  it('estado: desligado, ligado, bloqueado, precisa instalar e sem suporte', () => {
+    const s = setup()
+    expect(s.push.status()).toBe('off')
+    s.setPermission('granted')
+    expect(s.push.status()).toBe('on')
+    s.setPermission('denied')
+    expect(s.push.status()).toBe('blocked')
+    expect(setup({ supported: () => false, needsInstall: () => true }).push.status()).toBe('install')
+    expect(setup({ supported: () => false }).push.status()).toBe('unsupported')
+  })
+
+  it('liga mesmo depois de "Agora não"', async () => {
+    const { push } = setup()
+    push.decline()
+    expect(await push.enable(USER)).toBe(true)
+    expect(push.status()).toBe('on')
+  })
+
+  it('desligar cancela o agendado e para os próximos só neste aparelho; ligar volta', async () => {
+    const { push, backend, setPermission } = setup()
+    setPermission('granted')
+    await push.ready(USER)
+    await push.schedule(new Date(), 'Supino reto')
+    await push.disable()
+    expect(push.status()).toBe('off')
+    expect(backend.cancelPending).toHaveBeenCalledWith(backend.saveSubscription.mock.calls[0][0].id)
+    await push.schedule(new Date(), 'Supino reto')
+    expect(backend.insertAlarm).toHaveBeenCalledTimes(1)
+    await push.enable(USER)
+    await push.schedule(new Date(), 'Supino reto')
+    expect(backend.insertAlarm).toHaveBeenCalledTimes(2)
+  })
+
+  it('aviso de teste vai pelo caminho real, em segundos, marcado como teste', async () => {
+    const { push, backend, setPermission } = setup()
+    setPermission('granted')
+    const before = Date.now()
+    expect(await push.sendTest(USER)).toBe('sent')
+    const row = backend.insertAlarm.mock.calls[0][0] as unknown as { kind: string; fireAt: string }
+    expect(row.kind).toBe('test')
+    expect(Date.parse(row.fireAt) - before).toBeLessThanOrEqual(5000)
+  })
+
+  it('aviso de teste: sem internet ou com falha, não promete o envio', async () => {
+    const off = setup({ online: () => false })
+    off.setPermission('granted')
+    expect(await off.push.sendTest(USER)).toBe('offline')
+    const bad = setup()
+    bad.setPermission('granted')
+    bad.backend.insertAlarm.mockRejectedValueOnce(new Error('x'))
+    expect(await bad.push.sendTest(USER)).toBe('failed')
   })
 })

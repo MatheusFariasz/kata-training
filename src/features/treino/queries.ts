@@ -1,7 +1,8 @@
 // Leituras do treino em andamento, num formato pronto para as telas.
+import { DEFAULT_SOUND, soundPrefsOf, type SoundPrefs } from '../../core/sound'
 import { planFor, targetFor, type RuleCfg, type Target } from '../../core/progression'
 import { bestSet, e1rm, recordReach, safeTarget } from '../../core/records'
-import type { FichaExercise, Session, SetLog, SetValue } from '../../core/types'
+import type { FichaExercise, Profile, Session, SetLog, SetValue } from '../../core/types'
 import type { KataDb, Local } from '../../data/db'
 import { listExercises } from '../../data/repos/fichaExercises'
 import { currentSession, historyFor } from '../../data/repos/sessions'
@@ -11,10 +12,12 @@ export interface Prefs {
   restS: number
   restWarmS: number
   vibration: boolean
-  sound: boolean
+  sound: SoundPrefs
 }
 
-export const DEFAULT_PREFS: Prefs = { restS: 90, restWarmS: 45, vibration: true, sound: true }
+export const DEFAULT_PREFS: Prefs = { restS: 90, restWarmS: 45, vibration: true, sound: DEFAULT_SOUND }
+
+export const prefsOf = (p: Profile): Prefs => ({ restS: p.restS, restWarmS: p.restWarmS, vibration: p.vibration, sound: soundPrefsOf(p) })
 
 export interface ExerciseState {
   ex: Local<FichaExercise>
@@ -63,9 +66,7 @@ export async function loadWorkout(db: KataDb): Promise<WorkoutView | null> {
   if (!session) return null
   const [fes, logs, profile] = await Promise.all([listExercises(db, session.treinoId), sessionLogs(db, session.id), db.profiles.get(db.userId)])
   const exercises = await exerciseStates(db, fes, logs)
-  const prefs = profile && !profile.deletedAt
-    ? { restS: profile.restS, restWarmS: profile.restWarmS, vibration: profile.vibration, sound: profile.sound }
-    : DEFAULT_PREFS
+  const prefs = profile && !profile.deletedAt ? prefsOf(profile) : DEFAULT_PREFS
   return { session, exercises, prefs }
 }
 

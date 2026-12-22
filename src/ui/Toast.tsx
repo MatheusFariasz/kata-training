@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { create } from 'zustand'
+import { say } from './announce'
 
 export interface ToastData {
   text: string
@@ -43,10 +44,15 @@ export function ToastHost() {
     return () => clearTimeout(timer)
   }, [t])
 
+  // Erro usa role=alert, que já é lido; o resto passa pela região única, que existe desde o começo.
+  useEffect(() => {
+    if (t && t.kind !== 'error') say(t.action ? `${t.text}. ${t.action.label} disponível.` : t.text)
+  }, [t])
+
   if (!t) return null
   const err = t.kind === 'error'
   return (
-    <div className={`toast${err ? ' err' : t.kind === 'pr' ? ' pr' : t.kind === 'rare' ? ' rare' : ''}`} role={err ? 'alert' : 'status'} aria-live={err ? 'assertive' : 'polite'}>
+    <div className={`toast${err ? ' err' : t.kind === 'pr' ? ' pr' : t.kind === 'rare' ? ' rare' : ''}`} role={err ? 'alert' : 'status'} aria-live={err ? 'assertive' : 'off'}>
       <span>{t.text}</span>
       {t.action && (
         <button

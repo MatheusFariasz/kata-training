@@ -17,6 +17,7 @@ import { save } from '../../ui/save'
 import { Sheet } from '../../ui/Sheet'
 import { Button } from '../../ui/Button'
 import { playSound, vibrate } from '../../ui/sound'
+import { usePageTitle } from '../../ui/usePageTitle'
 import { showSunrise } from '../../ui/Sunrise'
 import { toast } from '../../ui/Toast'
 import { Coach } from '../dicas/Coach'
@@ -43,7 +44,8 @@ import { TuneRow } from './TuneRow'
 import { useWorkoutUi, workout } from './workoutStore'
 import './treino.css'
 
-const UNDO_MS = 6000
+/** Tempo para quem usa leitor de tela achar o Desfazer (Feature 2, FR-024). */
+const UNDO_MS = 12_000
 const roundTo = (v: number, step: number) => Math.max(0, Math.round(v / step) * step)
 
 type Open = null | 'menu' | 'table' | 'note' | { edit: 'current' } | { edit: SetLog; n: number }
@@ -73,6 +75,7 @@ function Exercise({ view, state }: { view: WorkoutView; state: ExerciseState }) 
   const navigate = useNavigate()
   const { session, prefs, exercises } = view
   const { ex, cfg, last, fresh, work, logs } = state
+  usePageTitle(ex.name)
   const ui = useWorkoutUi((s) => s)
   const [open, setOpen] = useState<Open>(null)
 

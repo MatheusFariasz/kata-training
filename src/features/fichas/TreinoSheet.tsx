@@ -54,7 +54,7 @@ export function TreinoSheet({
           />
         ))}
       </div>
-      <p className="mu" style={{ fontSize: 12 }}>
+      <p className="mu" style={{ fontSize: 'calc(12px * var(--ts))' }}>
         A letra {letter} vem da ordem na ficha e aparece no calendário e na semana junto com a cor.
       </p>
       <Button onClick={async () => (await onSave({ name, color })) && onClose()}>Salvar</Button>

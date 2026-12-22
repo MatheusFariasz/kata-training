@@ -1,7 +1,7 @@
 // Histórico (US7, FR-043, FR-044): calendário do mês de segunda a domingo, resumo do mês,
 // card do treino do dia e as séries de cada exercício. Rota /historico/:ano-:mes.
 import { useState, type CSSProperties } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useDb } from '../../app/DbContext'
 import {
   byDay,
@@ -26,6 +26,7 @@ import { ErrorState } from '../../ui/ErrorState'
 import { TagSeal } from '../../ui/TagSeal'
 import { treinoColorVar } from '../../ui/theme'
 import { Coach } from '../dicas/Coach'
+import { DeleteSessionSheet } from './DeleteSessionSheet'
 import { SessionSetsSheet } from './SessionSetsSheet'
 import './historico.css'
 
@@ -44,9 +45,11 @@ export function HistoricoPage() {
   const navigate = useNavigate()
   const { mes } = useParams()
   const { year, month } = parseMonth(mes)
+  // Ao voltar da edição, abre o dia do treino corrigido.
+  const back = useLocation().state as { day?: number } | null
   const live = useLiveQuery(() => loadMonth(db, year, month), [db, year, month])
-  const [sel, setSel] = useState<{ key: string; day: number; i: number } | null>(null)
-  const [openSets, setOpenSets] = useState(false)
+  const [sel, setSel] = useState<{ key: string; day: number; i: number } | null>(() => (typeof back?.day === 'number' ? { key: monthKey(year, month), day: back.day, i: Infinity } : null))
+  const [open, setOpen] = useState<'sets' | 'delete' | null>(null)
 
   const go = (delta: number) => {
     const m = shiftMonth(year, month, delta)
@@ -155,23 +158,23 @@ export function HistoricoPage() {
               ))}
             </div>
           )}
-          <SessionCard d={current} />
-          <button type="button" className="link" onClick={() => setOpenSets(true)}>
-            Ver séries de cada exercício ›
-          </button>
+          <SessionCard d={current} onOpen={() => setOpen('sets')} />
         </div>
       ) : (
         <div className="card grow">
           <p className="mu">Nenhum treino neste mês.</p>
         </div>
       )}
-      {openSets && current && <SessionSetsSheet d={current} onClose={() => setOpenSets(false)} />}
+      {open === 'sets' && current && (
+        <SessionSetsSheet d={current} onClose={() => setOpen(null)} onEdit={() => navigate(`/historico/editar/${current.session.id}`)} onDelete={() => setOpen('delete')} />
+      )}
+      {open === 'delete' && current && <DeleteSessionSheet session={current.session} onClose={() => setOpen(null)} onDeleted={() => setOpen(null)} />}
       <Coach screen="hist" />
     </div>
   )
 }
 
-function SessionCard({ d }: { d: DaySession }) {
+function SessionCard({ d, onOpen }: { d: DaySession; onOpen: () => void }) {
   const s = d.session
   const ef = effortLabel(s.effort)
   const tags = sessionTags(d)
@@ -204,6 +207,10 @@ function SessionCard({ d }: { d: DaySession }) {
           <small>{ef ? ef.split(' ')[1] : 'esforço'}</small>
         </div>
       </div>
+      {/* Antes das etiquetas e da nota: num dia cheio, continua à vista sem rolar o card */}
+      <button type="button" className="link" onClick={onOpen}>
+        Ver séries, editar ou apagar ›
+      </button>
       {tags.length > 0 && (
         <div className="tags">
           {tags.map((t) => (

@@ -15,6 +15,7 @@ import { useLiveQuery } from '../../data/useLiveQuery'
 import { Button } from '../../ui/Button'
 import { ErrorState } from '../../ui/ErrorState'
 import { save } from '../../ui/save'
+import { vibrate } from '../../ui/sound'
 import { TagSeal } from '../../ui/TagSeal'
 import { treinoColorVar } from '../../ui/theme'
 import { toast } from '../../ui/Toast'
@@ -73,7 +74,7 @@ export function InicioPage() {
     void save(async () => {
       if (profile) await updateProfile(db, { todayPick: { weekStart: weekStart(localDate()), treinoId: t.id } })
       else setLocalPick(t.id)
-      navigator.vibrate?.(10)
+      vibrate(10, profile?.vibration ?? true)
       toast.show({ text: `Hoje: ${letterOf(t.position)} · ${t.name}` })
     })
   }
@@ -157,7 +158,7 @@ export function InicioPage() {
               return (
                 <div key={s.ex.id} className={`hx${ok ? ' ok' : ''}`}>
                   <span>
-                    {reachOf(s) && <i className="sd" aria-label="Recorde ao alcance" />}
+                    {reachOf(s) && <i className="sd" role="img" aria-label="Recorde ao alcance" />}
                     {s.ex.name}
                   </span>
                   <span className="n">{ok ? 'feito' : p ? `${fmtSet(p)}${p.up ? ' ↑' : ''}` : 'primeira vez'}</span>

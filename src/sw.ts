@@ -18,7 +18,7 @@ self.addEventListener('message', (event) => {
 })
 
 interface RestPush {
-  type: 'rest-end'
+  type: 'rest-end' | 'test'
   title: string
   body: string
   url: string
@@ -38,7 +38,7 @@ self.addEventListener('push', (event) => {
       body: data?.body ?? 'Hora da próxima série',
       icon: '/icons/icon-192.png',
       badge: '/icons/icon-192.png',
-      tag: 'rest-end',
+      tag: data?.type ?? 'rest-end',
       data: { url: `${data?.url ?? '/treino'}?from=aviso` },
     }),
   )
@@ -54,8 +54,10 @@ self.addEventListener('notificationclick', (event) => {
       const app = open.find((c) => new URL(c.url).origin === self.location.origin)
       if (app) {
         await app.focus()
-        // Já no treino, a tela continua onde estava; fora dele, vai ao último exercício.
-        if (!new URL(app.url).pathname.startsWith('/treino')) await app.navigate(url).catch(() => undefined)
+        // Já na tela do aviso, ela continua onde estava; fora do treino, vai ao último exercício.
+        const target = new URL(url, self.location.origin).pathname
+        const here = new URL(app.url).pathname
+        if (!here.startsWith(target) && !here.startsWith('/treino')) await app.navigate(url).catch(() => undefined)
         return
       }
       await self.clients.openWindow(url)

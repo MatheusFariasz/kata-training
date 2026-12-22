@@ -78,7 +78,7 @@ export function SummaryPage() {
         setFrozen(data)
         workout.reset()
         showWave()
-        playSound('rest', prefs.sound)
+        playSound('done', prefs.sound)
         setTimeout(() => navigate('/', { replace: true }), 700)
         setTimeout(() => dropLeaves(6), 900)
         // FR-042: novo grau ou faixa faz o grou voar, com o aviso correspondente

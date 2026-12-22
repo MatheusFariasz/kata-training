@@ -8,10 +8,15 @@ import { supabasePushBackend } from './supabase'
 export interface PushBackend {
   /** Salva a inscrição deste navegador na conta; devolve o id que ficou. */
   saveSubscription(row: { id: string; endpoint: string; p256dh: string; auth: string; userAgent: string | null }): Promise<string>
-  insertAlarm(row: { id: string; subscriptionId: string; fireAt: string; exerciseName: string }): Promise<void>
+  insertAlarm(row: { id: string; subscriptionId: string; fireAt: string; exerciseName: string; kind?: 'test' }): Promise<void>
   /** Cancela só se ainda estiver pendente. */
   cancelAlarm(id: string): Promise<void>
+  /** Cancela tudo o que estiver pendente para este navegador. */
+  cancelPending(subscriptionId: string): Promise<void>
 }
+
+/** Estado do aviso neste aparelho (Feature 2, FR-001). */
+export type PushStatus = 'on' | 'off' | 'blocked' | 'install' | 'unsupported'
 
 export interface PushEnv {
   vapidKey: string | undefined
@@ -22,11 +27,16 @@ export interface PushEnv {
   subscribe(vapidKey: string): Promise<{ endpoint: string; p256dh: string; auth: string }>
   online(): boolean
   userAgent(): string | null
+  /** iPhone com o Kata aberto no navegador: só avisa depois de ir para a Tela de Início. */
+  needsInstall(): boolean
 }
 
 const ASKED = 'kata-push-asked'
+const OFF = 'kata-push-off'
+/** Dá tempo de bloquear a tela; com o job de 5 s, o teste chega em menos de 15 s. */
+const TEST_DELAY_MS = 3000
 
-export function createPush(backend: PushBackend, env: PushEnv, storage: Pick<Storage, 'getItem' | 'setItem'> | null) {
+export function createPush(backend: PushBackend, env: PushEnv, storage: Pick<Storage, 'getItem' | 'setItem' | 'removeItem'> | null) {
   let subscriptionId: string | null = null
   let readyFor: string | null = null
   let alarmId: string | null = null
@@ -43,20 +53,28 @@ export function createPush(backend: PushBackend, env: PushEnv, storage: Pick<Sto
 
   const usable = () => !!env.vapidKey && env.supported()
   const granted = () => usable() && env.permission() === 'granted'
-  const asked = () => {
+  // Sem armazenamento, a marca vale só até fechar o app.
+  const memory = new Set<string>()
+  const flag = (key: string) => {
     try {
-      return storage?.getItem(ASKED) === '1'
+      return memory.has(key) || storage?.getItem(key) === '1'
     } catch {
-      return false
+      return memory.has(key)
     }
   }
-  const markAsked = () => {
+  const setFlag = (key: string, on: boolean) => {
+    if (on) memory.add(key)
+    else memory.delete(key)
     try {
-      storage?.setItem(ASKED, '1')
+      if (on) storage?.setItem(key, '1')
+      else storage?.removeItem(key)
     } catch {
-      // Sem armazenamento: pergunta de novo no próximo treino.
+      // fica só na memória
     }
   }
+  const asked = () => flag(ASKED)
+  const markAsked = () => setFlag(ASKED, true)
+  const wanted = () => granted() && !flag(OFF)
 
   /** Com permissão, garante a inscrição salva para esta conta (uma vez por conta aberta). */
   async function ready(userId: string): Promise<void> {
@@ -72,6 +90,36 @@ export function createPush(backend: PushBackend, env: PushEnv, storage: Pick<Sto
   }
 
   return {
+    status(): PushStatus {
+      if (!usable()) return env.needsInstall() ? 'install' : 'unsupported'
+      if (env.permission() === 'denied') return 'blocked'
+      return wanted() ? 'on' : 'off'
+    },
+
+    /** Desliga só neste aparelho e cancela o que estiver agendado nele (FR-005). */
+    disable(): Promise<void> {
+      setFlag(OFF, true)
+      return inOrder(async () => {
+        alarmId = null
+        if (!subscriptionId && readyFor) await ready(readyFor)
+        if (subscriptionId && env.online()) await backend.cancelPending(subscriptionId).catch(() => undefined)
+      })
+    },
+
+    /** Aviso de teste pelo mesmo caminho do descanso (FR-004). */
+    async sendTest(userId: string): Promise<'sent' | 'offline' | 'failed'> {
+      if (!env.online()) return 'offline'
+      await ready(userId)
+      if (!subscriptionId) return 'failed'
+      try {
+        const fireAt = new Date(Date.now() + TEST_DELAY_MS).toISOString()
+        await backend.insertAlarm({ id: crypto.randomUUID(), subscriptionId, fireAt, exerciseName: 'Teste', kind: 'test' })
+        return 'sent'
+      } catch {
+        return 'failed'
+      }
+    },
+
     /** Mostrar a explicação e o pedido? Só uma vez, e só onde o push funciona. */
     shouldAsk(): boolean {
       return usable() && env.permission() === 'default' && !asked()
@@ -90,6 +138,7 @@ export function createPush(backend: PushBackend, env: PushEnv, storage: Pick<Sto
       } catch {
         return false
       }
+      setFlag(OFF, false)
       await ready(userId)
       return true
     },
@@ -100,7 +149,7 @@ export function createPush(backend: PushBackend, env: PushEnv, storage: Pick<Sto
     schedule(fireAt: Date, exerciseName: string | Promise<string>): Promise<void> {
       return inOrder(async () => {
         await cancelNow()
-        if (!granted() || !env.online()) return
+        if (!wanted() || !env.online()) return
         if (!subscriptionId && readyFor) await ready(readyFor)
         if (!subscriptionId) return
         const id = crypto.randomUUID()
@@ -152,6 +201,9 @@ export const browserPushEnv: PushEnv = {
   },
   online: () => navigator.onLine,
   userAgent: () => navigator.userAgent || null,
+  needsInstall: () =>
+    (/iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) &&
+    (navigator as Navigator & { standalone?: boolean }).standalone !== true,
 }
 
 let instance: Push | null = null

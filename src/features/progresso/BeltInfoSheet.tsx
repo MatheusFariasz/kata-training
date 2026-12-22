@@ -31,7 +31,7 @@ export function BeltInfoSheet({ points, onClose }: { points: number; onClose: ()
           </div>
         ))}
       </div>
-      <p className="mu" style={{ fontSize: 12 }}>
+      <p className="mu" style={{ fontSize: 'calc(12px * var(--ts))' }}>
         Tempo estimado treinando 3 vezes por semana, sem bônus. Com o bônus de constância, chega antes. Depois da preta, um grau a cada 50 pontos.
       </p>
       <Button variant="ghost" onClick={onClose}>

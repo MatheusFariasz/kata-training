@@ -37,6 +37,30 @@ describe('perfil', () => {
     expect(await getProfile(db)).toMatchObject({ restS: 600, restWarmS: 300, bodyWeightKg: null })
   })
 
+  it('sons: grupos, volume de 10 em 10 e o campo antigo acompanhando (FR-008, FR-013)', async () => {
+    await saveRow(db, 'profiles', makeProfile())
+    await updateProfile(db, { soundSet: false, volume: 40 })
+    expect(await getProfile(db)).toMatchObject({ soundSet: false, soundRest: true, volume: 40, sound: true })
+    await updateProfile(db, { soundRest: false, soundRecord: false })
+    expect(await getProfile(db)).toMatchObject({ sound: false })
+    for (const volume of [-10, 110, 45]) await expect(updateProfile(db, { volume })).rejects.toBeInstanceOf(RuleError)
+  })
+
+  it('linha antiga com sons desligados: ligar um grupo não liga os outros', async () => {
+    const p = makeProfile({ sound: false }) as unknown as Record<string, unknown>
+    for (const k of ['soundSet', 'soundRest', 'soundRecord', 'volume']) delete p[k]
+    await saveRow(db, 'profiles', p as never)
+    await updateProfile(db, { soundRest: true })
+    expect(await getProfile(db)).toMatchObject({ soundSet: false, soundRest: true, soundRecord: false, volume: 100, sound: true })
+  })
+
+  it('tamanho do texto só aceita os três valores (FR-018)', async () => {
+    await saveRow(db, 'profiles', makeProfile())
+    await updateProfile(db, { textSize: 'xl' })
+    expect((await getProfile(db))?.textSize).toBe('xl')
+    await expect(updateProfile(db, { textSize: 'gigante' as never })).rejects.toBeInstanceOf(RuleError)
+  })
+
   it('rever as dicas limpa as telas vistas', async () => {
     await saveRow(db, 'profiles', makeProfile())
     await markTipsSeen(db, 'home')

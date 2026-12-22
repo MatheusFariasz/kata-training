@@ -76,7 +76,7 @@ export function SetTableSheet({
           </tbody>
         </table>
       </div>
-      <p className="mu" style={{ fontSize: 12 }}>
+      <p className="mu" style={{ fontSize: 'calc(12px * var(--ts))' }}>
         Toque numa série feita para corrigir.
       </p>
       <Button variant="ghost" onClick={onClose}>

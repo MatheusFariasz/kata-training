@@ -23,6 +23,11 @@ export const makeProfile = (o: Partial<Profile> = {}): Profile => ({
   restWarmS: 45,
   vibration: true,
   sound: true,
+  soundSet: true,
+  soundRest: true,
+  soundRecord: true,
+  volume: 100,
+  textSize: 'md',
   quotes: true,
   theme: 'system',
   tipsSeen: [],
@@ -73,6 +78,7 @@ export const makeSession = (o: Partial<Session> = {}): Session => ({
   energy: null,
   pain: null,
   note: null,
+  planned: null,
   ...o,
 })
 

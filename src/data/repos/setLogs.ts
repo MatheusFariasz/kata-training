@@ -7,7 +7,7 @@ import { newRow, removeRow, saveRow } from './base'
 
 const LOCKED = 'Esta série é de um treino já concluído.'
 
-function clean(v: SetValue): SetValue {
+export function cleanSet(v: SetValue): SetValue {
   if (!Number.isFinite(v.w) || v.w < 0) throw new RuleError('A carga não pode ser negativa.')
   if (!Number.isInteger(v.r) || v.r < 1) throw new RuleError('Informe ao menos 1 repetição.')
   return { w: Math.round(v.w * 100) / 100, r: v.r }
@@ -30,7 +30,7 @@ export async function logSet(
   ex: Pick<FichaExercise, 'id' | 'exerciseRef' | 'name'>,
   value: SetValue & { warmup?: boolean; recordKind?: RecordKind },
 ): Promise<SetLog> {
-  const v = clean(value)
+  const v = cleanSet(value)
   return db.transaction('rw', db.sessions, db.setLogs, db.outbox, async () => {
     await assertOpen(db, sessionId)
     const mine = (await sessionLogs(db, sessionId)).filter((l) => l.fichaExerciseId === ex.id)
@@ -55,7 +55,7 @@ export async function logSet(
 
 /** "Corrigir série N": muda carga e reps. */
 export async function correctSet(db: KataDb, id: string, value: SetValue): Promise<void> {
-  const v = clean(value)
+  const v = cleanSet(value)
   await db.transaction('rw', db.sessions, db.setLogs, db.outbox, async () => {
     const l = await db.setLogs.get(id)
     if (!l || l.deletedAt) return

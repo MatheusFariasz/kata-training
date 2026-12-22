@@ -17,9 +17,11 @@ import { watchInstall } from './app/installState'
 import { startUpdates } from './app/updateState'
 import { registerSW } from 'virtual:pwa-register'
 import { watchPatterns } from './ui/patterns'
+import { applyTextSize, savedTextSize } from './ui/textSize'
 import { applyTheme, savedTheme } from './ui/theme'
 
 applyTheme(savedTheme())
+applyTextSize(savedTextSize())
 watchPatterns()
 watchInstall()
 startUpdates(registerSW)

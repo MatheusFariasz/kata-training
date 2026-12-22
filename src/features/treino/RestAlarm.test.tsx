@@ -6,6 +6,7 @@ import type { KataDb } from '../../data/db'
 import type { Push } from '../../data/push'
 import { saveRow } from '../../data/repos/base'
 import { makeFichaExercise } from '../../test/factories'
+import { ToastHost } from '../../ui/Toast'
 import { openTestDb, resetTestDb } from '../fichas/testkit'
 import { RestAlarm } from './RestAlarm'
 import { workout } from './workoutStore'
@@ -27,6 +28,9 @@ function fakePush(shouldAsk = false) {
     ready: vi.fn(async () => undefined),
     schedule: vi.fn(async () => undefined),
     cancel: vi.fn(async () => undefined),
+    status: vi.fn(() => 'on' as const),
+    disable: vi.fn(async () => undefined),
+    sendTest: vi.fn(async () => 'sent' as const),
   } satisfies Push
 }
 
@@ -34,6 +38,7 @@ const renderAlarm = (push: Push | null) =>
   render(
     <DbContext.Provider value={db}>
       <RestAlarm push={push} />
+      <ToastHost />
     </DbContext.Provider>,
   )
 
@@ -53,6 +58,7 @@ describe('pedido de permissão', () => {
     renderAlarm(push)
     await userEvent.click(screen.getByRole('button', { name: 'Agora não' }))
     expect(push.decline).toHaveBeenCalled()
+    expect(await screen.findByText(/Para ligar depois: Pessoal/)).toBeInTheDocument()
     expect(screen.queryByRole('dialog')).toBeNull()
   })
 

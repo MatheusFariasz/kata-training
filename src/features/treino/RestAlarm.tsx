@@ -5,6 +5,7 @@ import { useDb } from '../../app/DbContext'
 import { appPush, browserPushEnv, type Push } from '../../data/push'
 import { Button } from '../../ui/Button'
 import { Sheet } from '../../ui/Sheet'
+import { toast } from '../../ui/Toast'
 import { workoutStore } from './workoutStore'
 
 /** Só existe onde o push funciona (no iPhone, com o app na tela inicial) e com a chave configurada. */
@@ -34,16 +35,18 @@ export function RestAlarm({ push = defaultPush() }: { push?: Push | null }) {
   }, [db, push])
 
   if (!push) return null
+  const decline = () => {
+    push.decline()
+    setAsk(false)
+    toast.show({ text: 'Tudo bem. Para ligar depois: Pessoal › Avisar no fim do descanso', durationMs: 6000 })
+  }
   return (
     <Sheet
       open={ask}
       title="Avisar quando o descanso acabar?"
-      onClose={() => {
-        push.decline()
-        setAsk(false)
-      }}
+      onClose={decline}
     >
-      <p className="mu">Com o celular bloqueado ou em outro app, o Kata avisa no fim de cada descanso. Você pode desligar quando quiser nos ajustes do celular.</p>
+      <p className="mu">Com o celular bloqueado ou em outro app, o Kata avisa no fim de cada descanso. Você pode desligar quando quiser em Pessoal.</p>
       <Button
         onClick={() => {
           setAsk(false)
@@ -54,10 +57,7 @@ export function RestAlarm({ push = defaultPush() }: { push?: Push | null }) {
       </Button>
       <Button
         variant="ghost"
-        onClick={() => {
-          push.decline()
-          setAsk(false)
-        }}
+        onClick={decline}
       >
         Agora não
       </Button>

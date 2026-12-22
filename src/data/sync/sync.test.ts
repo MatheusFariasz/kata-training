@@ -119,7 +119,7 @@ describe('pushOutbox', () => {
     cloud.table('profiles').set(A, { id: A, name: 'Ana', updated_at: '2026-11-22T09:00:00Z' })
     const p = {
       ...newRow(A), id: A, name: 'Ana Souza', bodyWeightKg: null, restS: 90, restWarmS: 45, vibration: true,
-      sound: true, quotes: true, theme: 'system' as const, tipsSeen: [], todayPick: null,
+      sound: true, soundSet: true, soundRest: true, soundRecord: true, volume: 100, textSize: 'md' as const, quotes: true, theme: 'system' as const, tipsSeen: [], todayPick: null,
     }
     await saveRow(db, 'profiles', p)
     await pushOutbox(db, cloud.client)

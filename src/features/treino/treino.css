@@ -13,17 +13,17 @@
   min-width: 0;
 }
 .hd h2 {
-  font: 800 22px/1.1 var(--disp);
+  font: 800 calc(22px * var(--ts))/1.1 var(--disp);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .hd .ttl span {
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
   color: var(--mu);
 }
 .hd .count {
-  font-size: 24px;
+  font-size: calc(24px * var(--ts));
   font-weight: 700;
 }
 
@@ -73,7 +73,7 @@
   width: 100%;
   text-align: left;
   background: var(--sf);
-  border: 1px solid var(--line);
+  border: 1px solid var(--bd);
   border-radius: 12px;
   padding: 0 12px;
   display: flex;
@@ -87,22 +87,22 @@
   min-width: 0;
 }
 .ex b {
-  font: 800 17px/1.15 var(--disp);
+  font: 800 calc(17px * var(--ts))/1.15 var(--disp);
   display: block;
 }
 .ex .meta {
   color: var(--mu);
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
   display: block;
 }
 .ex .pg {
-  font: 700 24px/1 var(--num);
+  font: 700 calc(24px * var(--ts))/1 var(--num);
 }
 .ex .pg small {
-  font-size: 14px;
+  font-size: calc(14px * var(--ts));
   color: var(--mu);
   font-weight: 600;
 }
@@ -110,7 +110,7 @@
   border-color: var(--ok);
 }
 .ex.done .pg {
-  color: var(--ok);
+  color: var(--okt);
 }
 .foot {
   padding: 4px 0 max(6px, env(safe-area-inset-bottom, 0px));
@@ -127,14 +127,14 @@
   min-height: 44px;
   border-radius: 12px;
   background: var(--sf2);
-  font: 700 18px/1 var(--num);
+  font: 700 calc(18px * var(--ts))/1 var(--num);
   color: var(--mu);
 }
 .stabs button.aq {
   flex: 1.5;
   background: transparent;
   border: 2px dashed var(--mu);
-  font: 700 13px/1 var(--body);
+  font: 700 calc(13px * var(--ts))/1 var(--body);
 }
 .stabs button.aq[aria-pressed='true'] {
   background: var(--fg);
@@ -173,7 +173,7 @@
   transition: background 0.2s;
 }
 .target .tl {
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
   font-weight: 700;
   color: var(--mu);
 }
@@ -183,7 +183,7 @@
   width: 100%;
 }
 .target .tn {
-  font: 700 clamp(46px, 10vh, 90px) / 0.95 var(--num);
+  font: 700 calc(clamp(46px, 10vh, 90px) * var(--tsb)) / 0.95 var(--num);
 }
 .target .tn small {
   font-size: 0.36em;
@@ -208,7 +208,7 @@
   height: clamp(52px, 7.4vh, 64px);
   border-radius: 14px;
   background: var(--sf2);
-  font: 600 34px/1 var(--num);
+  font: 600 calc(34px * var(--tsb))/1 var(--num);
   color: var(--fg);
   box-shadow: 0 4px 0 var(--line);
   transition: transform 0.18s cubic-bezier(0.3, 1.7, 0.5, 1), box-shadow 0.18s;
@@ -230,17 +230,17 @@
   color: var(--fg);
 }
 .tune .tv .n {
-  font: 700 clamp(44px, 9vh, 84px) / 0.95 var(--num);
+  font: 700 calc(clamp(44px, 9vh, 84px) * var(--tsb)) / 0.95 var(--num);
 }
 .tune.r .tv .n {
-  font-size: clamp(34px, 6.4vh, 58px);
+  font-size: calc(clamp(34px, 6.4vh, 58px) * var(--tsb));
 }
 .tune .tv small {
-  font: 600 16px/1 var(--num);
+  font: 600 calc(16px * var(--ts))/1 var(--num);
   color: var(--mu);
 }
 .under {
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--ts));
   color: var(--mu);
   text-align: center;
   margin-top: 2px;
@@ -248,7 +248,7 @@
 .under b {
   color: var(--fg);
   font-family: var(--num);
-  font-size: 15px;
+  font-size: calc(15px * var(--ts));
 }
 .rng {
   position: relative;
@@ -287,10 +287,10 @@
   min-height: 44px;
 }
 .rest .rl {
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 .rest .n {
-  font-size: 24px;
+  font-size: calc(24px * var(--ts));
   font-weight: 700;
 }
 .rdrop {
@@ -318,7 +318,7 @@
   border-radius: 999px;
   background: var(--sf);
   font-weight: 700;
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 
 /* Feito: enche de água a cada série */
@@ -350,7 +350,7 @@
 .go .gt {
   position: relative;
   z-index: 2;
-  font: 800 30px/1 var(--disp);
+  font: 800 calc(30px * var(--tsb))/1 var(--disp);
   letter-spacing: 0.06em;
   text-shadow: 0 1px 0 rgba(0, 0, 0, 0.15);
 }
@@ -401,7 +401,7 @@
   box-shadow: 0 6px 0 var(--okd);
 }
 .go.okb .gt {
-  font-size: 24px;
+  font-size: calc(24px * var(--ts));
   text-shadow: none;
 }
 .go.okb .wv {
@@ -432,7 +432,7 @@
 .cue {
   text-align: center;
   color: var(--mu);
-  font-size: 12px;
+  font-size: calc(12px * var(--ts));
   margin-top: 2px;
 }
 
@@ -447,7 +447,7 @@
   min-height: 60px;
   border-radius: 14px;
   background: var(--sf2);
-  font: 700 32px/1 var(--num);
+  font: 700 calc(32px * var(--tsb))/1 var(--num);
 }
 .st label {
   display: flex;
@@ -455,12 +455,12 @@
   align-items: center;
   justify-content: center;
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--bd);
   border-radius: 14px;
   min-width: 0;
 }
 .st label small {
-  font: 700 11px/1 var(--body);
+  font: 700 calc(12px * var(--ts))/1 var(--body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mu);
@@ -470,7 +470,7 @@
   background: none;
   border: 0;
   text-align: center;
-  font: 700 38px/1.1 var(--num);
+  font: 700 calc(38px * var(--tsb))/1.1 var(--num);
   color: var(--fg);
   padding: 0;
 }
@@ -478,10 +478,10 @@
   background: var(--sf2);
   border-radius: 10px;
   padding: 10px 12px;
-  font-size: 14px;
+  font-size: calc(14px * var(--ts));
 }
 .menu button.red {
-  color: var(--pr);
+  color: var(--prt);
   font-weight: 800;
 }
 textarea.f {
@@ -502,7 +502,7 @@ textarea.f {
   font-variant-numeric: tabular-nums;
 }
 .log th {
-  font: 700 10px/1 var(--body);
+  font: 700 calc(12px * var(--ts))/1 var(--body);
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--mu);
@@ -517,7 +517,7 @@ textarea.f {
   width: 44px;
 }
 .log td {
-  font: 600 17px/1 var(--num);
+  font: 600 calc(17px * var(--ts))/1 var(--num);
   text-align: center;
   padding: 0 6px;
   height: clamp(28px, 4.4vh, 36px);
@@ -539,12 +539,12 @@ textarea.f {
 }
 .log td .upm {
   color: var(--ac);
-  font-size: 12px;
+  font-size: calc(12px * var(--ts));
   margin-left: 2px;
 }
 .log td.dn,
 .log td.dn .cellfix {
-  color: var(--ok);
+  color: var(--okt);
   font-weight: 700;
 }
 .log .cellfix {
@@ -624,13 +624,13 @@ textarea.f {
   position: relative;
 }
 .prmsg {
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
   line-height: 1.35;
   text-align: center;
   max-width: 92%;
 }
 .prmsg.gold {
-  color: var(--gd);
+  color: var(--gdt);
   font-weight: 700;
 }
 .prmsg.no {
@@ -641,13 +641,13 @@ textarea.f {
   padding: 0 14px;
   border-radius: 999px;
   font-weight: 700;
-  font-size: 14px;
+  font-size: calc(14px * var(--ts));
   display: inline-flex;
   align-items: center;
   gap: 7px;
   white-space: nowrap;
   border: 1.5px solid var(--pr);
-  color: var(--pr);
+  color: var(--prt);
   background: transparent;
 }
 .prb .ds {
@@ -697,7 +697,7 @@ textarea.f {
   transform: none;
 }
 .prm .target {
-  background: color-mix(in srgb, var(--sf) 72%, transparent);
+  background: color-mix(in srgb, var(--sf) 92%, transparent);
   backdrop-filter: blur(2px);
   border-color: color-mix(in srgb, var(--pr) 45%, var(--line));
 }
@@ -717,20 +717,20 @@ textarea.f {
   gap: 8px;
 }
 .sum2 .n {
-  font-size: 34px;
+  font-size: calc(34px * var(--tsb));
   font-weight: 700;
   line-height: 1;
   display: block;
   margin-top: 6px;
 }
 .sum .small {
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 .up {
-  color: var(--ok);
+  color: var(--okt);
 }
 .down {
-  color: var(--pr);
+  color: var(--prt);
 }
 .rseal {
   width: 26px;
@@ -760,7 +760,7 @@ textarea.f {
   border-bottom: 0;
 }
 .var .n {
-  font-size: 20px;
+  font-size: calc(20px * var(--ts));
   font-weight: 700;
 }
 .quiz {
@@ -780,7 +780,7 @@ textarea.f {
   border-radius: 10px;
   background: var(--sf2);
   font-weight: 700;
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 .qdots {
   display: flex;
@@ -790,7 +790,7 @@ textarea.f {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--line);
+  background: var(--bd);
 }
 .qdots i.on {
   background: var(--ac);
@@ -800,7 +800,7 @@ textarea.f {
   gap: 8px;
 }
 .qq {
-  font: 800 18px/1.2 var(--disp);
+  font: 800 calc(18px * var(--ts))/1.2 var(--disp);
 }
 .qopts {
   display: flex;
@@ -814,36 +814,53 @@ textarea.f {
   border-radius: 10px;
   background: var(--sf2);
   font-weight: 700;
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--ts));
 }
 .qopts.n5 button {
   flex: 1;
-  font: 700 19px/1 var(--num);
+  font: 700 calc(19px * var(--ts))/1 var(--num);
 }
 .qopts.big button {
   min-height: 46px;
-  font-size: 15px;
+  font-size: calc(15px * var(--ts));
 }
 .qopts button[aria-pressed='true'] {
   background: var(--ac);
   color: var(--oa);
 }
 .qscale {
-  font-size: 12px;
+  font-size: calc(12px * var(--ts));
   display: flex;
   justify-content: space-between;
 }
 .qnext {
   min-height: 44px;
-  font-size: 15px;
+  font-size: calc(15px * var(--ts));
 }
 .qdone {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: 14px;
+  font-size: calc(14px * var(--ts));
 }
 .quiz textarea.f {
   min-height: 64px;
+}
+
+/* Tela estreita ou texto maior: sem a palavra "Descanso", "Pular" cabe. O leitor de tela lê o nome do contador. */
+@media (max-width: 379px) {
+  .rest .rl {
+    display: none;
+  }
+}
+[data-text] .rest {
+  flex-wrap: nowrap;
+}
+[data-text] .rest .rdrop,
+[data-text] .rest .rl {
+  display: none;
+}
+.st input {
+  min-height: 44px;
 }

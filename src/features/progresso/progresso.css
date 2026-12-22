@@ -3,20 +3,20 @@
   overflow: auto;
 }
 .prog .small {
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 .prog .up {
-  color: var(--ok);
+  color: var(--okt);
 }
 .prog .down {
-  color: var(--pr);
+  color: var(--prt);
 }
 .mcard {
   display: grid;
   gap: 4px;
 }
 .mcard h2 {
-  font: 800 20px/1.2 var(--disp);
+  font: 800 calc(20px * var(--ts))/1.2 var(--disp);
 }
 .beltc {
   display: grid;
@@ -33,10 +33,10 @@
 }
 .beltc .link {
   min-height: 0;
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 .beltc h2 {
-  font: 800 19px/1.15 var(--disp);
+  font: 800 calc(19px * var(--ts))/1.15 var(--disp);
 }
 .grp {
   display: grid;
@@ -63,7 +63,7 @@
 }
 .grp .gh.more {
   color: var(--ac);
-  font-size: 14px;
+  font-size: calc(14px * var(--ts));
   border-top: 1px solid var(--line);
 }
 .prow {
@@ -82,18 +82,18 @@
 }
 .prow .tx b {
   display: block;
-  font-size: 15px;
+  font-size: calc(15px * var(--ts));
 }
 .prow .tx small {
   display: block;
-  font-size: 12px;
+  font-size: calc(12px * var(--ts));
   color: var(--mu);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .pill2 {
-  font-size: 12px;
+  font-size: calc(12px * var(--ts));
   font-weight: 700;
   border-radius: 999px;
   padding: 3px 8px;
@@ -102,23 +102,23 @@
   text-align: center;
 }
 .pill2.up {
-  background: color-mix(in srgb, var(--ok) 20%, var(--sf));
-  color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 12%, var(--sf));
+  color: var(--okt);
 }
 .pill2.flat {
   background: var(--sf2);
   color: var(--mu);
 }
 .pill2.down {
-  background: color-mix(in srgb, var(--pr) 18%, var(--sf));
-  color: var(--pr);
+  background: color-mix(in srgb, var(--pr) 12%, var(--sf));
+  color: var(--prt);
 }
 .demo {
   background: var(--gd);
   color: var(--gdo);
   border-radius: 10px;
   padding: 6px 10px;
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--ts));
   font-weight: 700;
   text-align: center;
 }
@@ -131,7 +131,7 @@
   gap: 10px;
   min-height: 42px;
   border-bottom: 1px solid var(--line);
-  font-size: 14px;
+  font-size: calc(14px * var(--ts));
 }
 .ladder .lr:last-child {
   border: 0;
@@ -149,7 +149,7 @@
 .ladder .lr span:last-child {
   margin-left: auto;
   color: var(--mu);
-  font-size: 12.5px;
+  font-size: calc(12.5px * var(--ts));
   text-align: right;
 }
 .fg {

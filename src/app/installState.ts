@@ -11,6 +11,7 @@ interface BeforeInstallPromptEvent extends Event {
 let deferred: BeforeInstallPromptEvent | null = null
 let dismissed = false
 let installed = false
+let steps = false
 const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((fn) => fn())
 
@@ -26,6 +27,13 @@ export function watchInstall(): void {
     deferred = null
     notify()
   })
+}
+
+/** O passo a passo, aberto pelo aviso ou por Pessoal (Feature 2, FR-003). */
+export const stepsOpen = (): boolean => steps
+export function openInstallSteps(): void {
+  steps = true
+  notify()
 }
 
 export const subscribeInstall = (fn: () => void): (() => void) => {
@@ -50,6 +58,7 @@ export const shouldOffer = (path: string): boolean => !installed && !dismissed &
 
 export function dismissInstall(): void {
   dismissed = true
+  steps = false
   notify()
 }
 
@@ -71,6 +80,7 @@ export function resetInstallState(): void {
   deferred = null
   dismissed = false
   installed = false
+  steps = false
   notify()
 }
 

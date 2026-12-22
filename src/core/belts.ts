@@ -1,7 +1,8 @@
 // Faixa (FR-047, FR-048; data-model.md › Pontos da faixa, Faixa e grau).
 // 1 ponto por treino completo, 0,5 por qualquer outro treino salvo; ×1,5 quando a sequência de semanas
 // completas já terminadas antes da semana do treino é 4 ou mais. Pular uma semana zera a sequência.
-// A faixa nunca cai (os pontos só somam).
+// Ficar sem treinar não baixa a faixa. Ela vem dos treinos que existem: apagar ou corrigir um treino salvo
+// recalcula os pontos e pode baixá-la (Feature 2, FR-031).
 import { weekStart } from './week'
 import type { Session } from './types'
 

@@ -55,11 +55,15 @@ export function supabasePushBackend(sb: SupabaseClient = supabase()): PushBacken
     async insertAlarm(row) {
       const { error } = await sb
         .from('rest_alarms')
-        .insert({ id: row.id, subscription_id: row.subscriptionId, fire_at: row.fireAt, exercise_name: row.exerciseName })
+        .insert({ id: row.id, subscription_id: row.subscriptionId, fire_at: row.fireAt, exercise_name: row.exerciseName, ...(row.kind ? { kind: row.kind } : {}) })
       if (error) throw error
     },
     async cancelAlarm(id) {
       const { error } = await sb.from('rest_alarms').update({ status: 'canceled' }).eq('id', id).eq('status', 'pending')
+      if (error) throw error
+    },
+    async cancelPending(subscriptionId) {
+      const { error } = await sb.from('rest_alarms').update({ status: 'canceled' }).eq('subscription_id', subscriptionId).eq('status', 'pending')
       if (error) throw error
     },
   }

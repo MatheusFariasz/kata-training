@@ -44,7 +44,7 @@ test('calendário, card do dia, séries e troca de mês', async ({ page, account
   await expect(page.getByText('45 min', { exact: false })).toBeVisible()
   await expect(page.getByText('Energia normal')).toBeVisible()
   await expect(page.getByText('Academia cheia.')).toBeVisible()
-  await page.getByRole('button', { name: 'Ver séries de cada exercício ›' }).click()
+  await page.getByRole('button', { name: 'Ver séries, editar ou apagar ›' }).click()
   await expect(page.getByRole('dialog', { name: 'Treino A · Peito e tríceps' })).toContainText('Supino reto60×10, 60×9')
   await page.getByRole('button', { name: 'Fechar' }).click()
 

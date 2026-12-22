@@ -7,19 +7,25 @@ import { useDb } from '../../app/DbContext'
 import { beltOf, rankOf } from '../../core/belts'
 import { localDate } from '../../core/ficha'
 import { clock } from '../../core/rest'
-import type { Profile, Theme } from '../../core/types'
+import { soundPrefsOf } from '../../core/sound'
+import type { Profile, TextSize, Theme } from '../../core/types'
 import type { KataDb } from '../../data/db'
 import { getProfile, REST_MAX, REST_MIN, REST_WARM_MAX, resetTips, updateProfile, type ProfilePatch } from '../../data/repos/profile'
 import { useLiveQuery } from '../../data/useLiveQuery'
 import { Button } from '../../ui/Button'
 import { ErrorState } from '../../ui/ErrorState'
 import { save } from '../../ui/save'
+import { Segment, Stepper, Toggle } from '../../ui/Setting'
 import { Sheet } from '../../ui/Sheet'
+import { canVibrate } from '../../ui/sound'
+import { setTextSize } from '../../ui/textSize'
 import { setTheme } from '../../ui/theme'
 import { toast } from '../../ui/Toast'
 import { Coach } from '../dicas/Coach'
 import { exportCsv } from './exportData'
 import { ProfileSheet } from './ProfileSheet'
+import { RestNotice } from './RestNotice'
+import { SoundSheet, soundSummary } from './SoundSheet'
 import './pessoal.css'
 
 const STEP = 15
@@ -27,6 +33,11 @@ const THEMES: [Theme, string][] = [
   ['system', 'Sistema'],
   ['light', 'Claro'],
   ['dark', 'Escuro'],
+]
+const SIZES: [TextSize, string][] = [
+  ['md', 'Padrão'],
+  ['lg', 'Grande'],
+  ['xl', 'Muito grande'],
 ]
 
 interface MeView {
@@ -42,39 +53,7 @@ async function loadMe(db: KataDb): Promise<MeView | null> {
   return { profile, sessions: done.length, belt: beltOf(rankOf(done, localDate()).points).name }
 }
 
-type Settings = Pick<Profile, 'restS' | 'restWarmS' | 'vibration' | 'sound' | 'quotes' | 'theme'>
-
-function Stepper({ label, sub, value, min, max, onChange }: { label: string; sub?: string; value: number; min: number; max: number; onChange: (v: number) => void }) {
-  return (
-    <div className="set">
-      <span>
-        {label}
-        {sub && <small>{sub}</small>}
-      </span>
-      <div className="mini">
-        <button type="button" aria-label={`Diminuir ${label}`} disabled={value <= min} onClick={() => onChange(Math.max(min, value - STEP))}>
-          −
-        </button>
-        <span className="n">{clock(value)}</span>
-        <button type="button" aria-label={`Aumentar ${label}`} disabled={value >= max} onClick={() => onChange(Math.min(max, value + STEP))}>
-          +
-        </button>
-      </div>
-    </div>
-  )
-}
-
-function Toggle({ label, sub, on, onChange }: { label: string; sub?: string; on: boolean; onChange: (v: boolean) => void }) {
-  return (
-    <div className="set">
-      <span>
-        {label}
-        {sub && <small>{sub}</small>}
-      </span>
-      <button type="button" className="sw" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} />
-    </div>
-  )
-}
+type Settings = Pick<Profile, 'restS' | 'restWarmS' | 'vibration' | 'sound' | 'soundSet' | 'soundRest' | 'soundRecord' | 'volume' | 'textSize' | 'quotes' | 'theme'>
 
 export function PessoalPage() {
   const db = useDb()
@@ -83,7 +62,7 @@ export function PessoalPage() {
   const { email } = useSyncExternalStore(auth.store.subscribe, auth.store.getState)
   const live = useLiveQuery(() => loadMe(db), [db])
   const [draft, setDraft] = useState<Partial<Settings>>({})
-  const [sheet, setSheet] = useState<'profile' | 'logout' | 'delete' | null>(null)
+  const [sheet, setSheet] = useState<'profile' | 'sound' | 'logout' | 'delete' | null>(null)
   const [busy, setBusy] = useState(false)
   const current = live.status === 'ok' ? live.data?.profile : undefined
 
@@ -115,11 +94,13 @@ export function PessoalPage() {
 
   const { profile, sessions, belt } = live.data!
   const s: Settings = { ...profile, ...draft }
+  const sound = soundPrefsOf(s)
 
   /** Mostra na hora; grava; se gravou, a tela volta a seguir o banco. */
   function change(patch: Partial<Settings>) {
     setDraft((d) => ({ ...d, ...patch }))
     if (patch.theme) setTheme(patch.theme)
+    if (patch.textSize) setTextSize(patch.textSize)
     void save(() => updateProfile(db, patch as ProfilePatch))
   }
 
@@ -183,24 +164,29 @@ export function PessoalPage() {
         </button>
       </div>
 
+      <h2 className="lbl">Treino</h2>
       <div className="card setc">
-        <Stepper label="Descanso entre séries" sub="Começa sozinho após cada série" value={s.restS} min={REST_MIN} max={REST_MAX} onChange={(restS) => change({ restS })} />
-        <Stepper label="Descanso após aquecimento" value={s.restWarmS} min={0} max={REST_WARM_MAX} onChange={(restWarmS) => change({ restWarmS })} />
-        <Toggle label="Vibração" sub="Ao registrar e no fim do descanso" on={s.vibration} onChange={(vibration) => change({ vibration })} />
-        <Toggle label="Sons tradicionais" sub="Madeira ao registrar, taiko no recorde, sino no fim do descanso" on={s.sound} onChange={(sound) => change({ sound })} />
-        <Toggle label="Frases na tela inicial" on={s.quotes} onChange={(quotes) => change({ quotes })} />
-        <div className="set">
-          <span>Tema</span>
-          <div className="tseg" role="group" aria-label="Tema">
-            {THEMES.map(([t, label]) => (
-              <button key={t} type="button" aria-pressed={s.theme === t} onClick={() => change({ theme: t })}>
-                {label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <Stepper label="Descanso entre séries" sub="Começa sozinho após cada série" value={s.restS} min={REST_MIN} max={REST_MAX} step={STEP} format={clock} onChange={(restS) => change({ restS })} />
+        <Stepper label="Descanso após aquecimento" value={s.restWarmS} min={0} max={REST_WARM_MAX} step={STEP} format={clock} onChange={(restWarmS) => change({ restWarmS })} />
       </div>
 
+      <h2 className="lbl">Sons e avisos</h2>
+      <div className="card setc">
+        <RestNotice />
+        <button type="button" className="mrow" onClick={() => setSheet('sound')}>
+          Sons <span>{soundSummary(sound)} ›</span>
+        </button>
+        {canVibrate() && <Toggle label="Vibração" sub="Ao registrar e no fim do descanso" on={s.vibration} onChange={(vibration) => change({ vibration })} />}
+      </div>
+
+      <h2 className="lbl">Aparência</h2>
+      <div className="card setc">
+        <Segment label="Tema" options={THEMES} value={s.theme} onChange={(theme) => change({ theme })} />
+        <Segment label="Tamanho do texto" options={SIZES} value={s.textSize ?? 'md'} onChange={(textSize) => change({ textSize })} />
+        <Toggle label="Frases na tela inicial" on={s.quotes} onChange={(quotes) => change({ quotes })} />
+      </div>
+
+      <h2 className="lbl">Dados e conta</h2>
       <div className="card setc">
         <button type="button" className="mrow" onClick={() => void reviewTips()}>
           Rever as dicas do app <span>›</span>
@@ -217,6 +203,7 @@ export function PessoalPage() {
       </div>
 
       {sheet === 'profile' && <ProfileSheet profile={profile} email={email} onClose={() => setSheet(null)} />}
+      {sheet === 'sound' && <SoundSheet prefs={sound} onChange={(p) => change(p as Partial<Settings>)} onClose={() => setSheet(null)} />}
       <Sheet open={sheet === 'logout'} title="Sair da conta?" onClose={() => setSheet(null)}>
         <p className="mu">Seus dados continuam salvos na conta. Para ver de novo, é só entrar.</p>
         <Button onClick={() => void logout()}>Sair</Button>

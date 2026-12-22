@@ -1,4 +1,5 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { say } from '../../ui/announce'
 
 const HOLD_MS = 420
 const REPEAT_MS = 110
@@ -28,11 +29,31 @@ export function TuneRow({
   const step = useRef(onStep)
   step.current = onStep
 
+  // Anuncia o valor que resulta do toque; segurando, só o final (FR-022).
+  const dirty = useRef(false)
+  const [holding, setHolding] = useState(false)
+  useEffect(() => {
+    if (!dirty.current || holding) return
+    dirty.current = false
+    say(`${value} ${unit}`)
+  }, [value, unit, holding])
+
+  const move = (dir: 1 | -1) => {
+    dirty.current = true
+    step.current(dir)
+  }
   const stop = () => {
     clearTimeout(hold.current)
     clearInterval(rep.current)
+    setHolding(false)
   }
-  useEffect(() => stop, [])
+  useEffect(
+    () => () => {
+      clearTimeout(hold.current)
+      clearInterval(rep.current)
+    },
+    [],
+  )
 
   const btn = (dir: 1 | -1, label: string, sign: string) => (
     <button
@@ -43,15 +64,16 @@ export function TuneRow({
         held.current = false
         hold.current = setTimeout(() => {
           held.current = true
-          step.current(dir)
-          rep.current = setInterval(() => step.current(dir), REPEAT_MS)
+          setHolding(true)
+          move(dir)
+          rep.current = setInterval(() => move(dir), REPEAT_MS)
         }, HOLD_MS)
       }}
       onPointerUp={stop}
       onPointerLeave={stop}
       onPointerCancel={stop}
       onClick={() => {
-        if (!held.current) step.current(dir)
+        if (!held.current) move(dir)
         held.current = false
       }}
     >

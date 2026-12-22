@@ -2,8 +2,8 @@ import { setsByExercise, type DaySession } from '../../core/history'
 import { Button } from '../../ui/Button'
 import { Sheet } from '../../ui/Sheet'
 
-/** As séries feitas de cada exercício do treino (US7, cenário 3). */
-export function SessionSetsSheet({ d, onClose }: { d: DaySession; onClose: () => void }) {
+/** O treino aberto: séries de cada exercício (US7, cenário 3), editar e apagar (Feature 2, FR-025). */
+export function SessionSetsSheet({ d, onClose, onEdit, onDelete }: { d: DaySession; onClose: () => void; onEdit: () => void; onDelete: () => void }) {
   const rows = setsByExercise(d.sets)
   return (
     <Sheet open title={`Treino ${d.session.letter} · ${d.session.treinoName}`} onClose={onClose}>
@@ -16,6 +16,10 @@ export function SessionSetsSheet({ d, onClose }: { d: DaySession; onClose: () =>
         ))}
         {!rows.length && <p className="mu">Nenhuma série registrada.</p>}
       </div>
+      <Button onClick={onEdit}>Editar treino</Button>
+      <Button variant="danger" onClick={onDelete}>
+        Apagar treino
+      </Button>
       <Button variant="ghost" onClick={onClose}>
         Fechar
       </Button>

@@ -1,10 +1,10 @@
 // Aviso "Adicione o Kata à tela inicial" (FR-057, US5 cenários 8 e 9).
-import { useState, useSyncExternalStore } from 'react'
+import { useSyncExternalStore } from 'react'
 import { useLocation } from 'react-router-dom'
 import { Button } from '../ui/Button'
 import { Logo } from '../ui/Logo'
 import { Sheet } from '../ui/Sheet'
-import { dismissInstall, platform, promptInstall, shouldOffer, subscribeInstall } from './installState'
+import { dismissInstall, openInstallSteps, platform, promptInstall, shouldOffer, stepsOpen, subscribeInstall } from './installState'
 
 let version = 0
 const subscribe = (fn: () => void) =>
@@ -16,12 +16,11 @@ const subscribe = (fn: () => void) =>
 export function InstallPrompt() {
   const { pathname } = useLocation()
   useSyncExternalStore(subscribe, () => version)
-  const [steps, setSteps] = useState(false)
 
-  if (steps) {
+  if (stepsOpen()) {
     const ios = platform()
     return (
-      <Sheet open title="Adicione o Kata à tela inicial" onClose={() => (setSteps(false), dismissInstall())}>
+      <Sheet open title="Adicione o Kata à tela inicial" onClose={dismissInstall}>
         {ios === 'other' ? (
           <p className="mu">
             Abra o menu do navegador (⋮ ou ⋯) e toque em <b>Instalar app</b> ou <b>Adicionar à tela inicial</b>.
@@ -46,13 +45,13 @@ export function InstallPrompt() {
               </li>
             </ol>
             {ios === 'ios-other' && (
-              <div className="mu" style={{ fontSize: 12 }}>
+              <div className="mu" style={{ fontSize: 'calc(12px * var(--ts))' }}>
                 Usando outro navegador no iPhone? Abra o Kata no Safari para instalar.
               </div>
             )}
           </>
         )}
-        <Button onClick={() => (setSteps(false), dismissInstall())}>Entendi</Button>
+        <Button onClick={dismissInstall}>Entendi</Button>
       </Sheet>
     )
   }
@@ -64,13 +63,13 @@ export function InstallPrompt() {
         <span className="ilogo" aria-hidden="true">
           <Logo size={56} />
         </span>
-        <div className="mu" style={{ fontSize: 13 }}>
+        <div className="mu" style={{ fontSize: 'calc(13px * var(--ts))' }}>
           Abre em tela cheia, funciona sem internet e avisa quando o descanso terminar.
         </div>
       </div>
       <Button
         onClick={async () => {
-          if (!(await promptInstall())) setSteps(true)
+          if (!(await promptInstall())) openInstallSteps()
         }}
       >
         Instalar

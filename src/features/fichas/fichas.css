@@ -9,12 +9,12 @@
   border-left: 5px solid var(--ac);
 }
 .fsel b {
-  font: 800 18px/1.1 var(--disp);
+  font: 800 calc(18px * var(--ts))/1.1 var(--disp);
   display: block;
   margin-top: 4px;
 }
 .fsel .mu {
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 .tgrid {
   display: grid;
@@ -25,7 +25,7 @@
 }
 .tcard {
   background: var(--sf);
-  border: 1px solid var(--line);
+  border: 1px solid var(--bd);
   border-top: 4px solid var(--tc, var(--line));
   border-radius: 14px;
   padding: 12px;
@@ -36,10 +36,10 @@
   align-content: start;
 }
 .tcard b {
-  font: 800 16px/1.15 var(--disp);
+  font: 800 calc(16px * var(--ts))/1.15 var(--disp);
 }
 .tcard .mu {
-  font-size: 12px;
+  font-size: calc(12px * var(--ts));
 }
 /* Selo e contagem na primeira linha; nome e exercícios embaixo (a ordem no HTML segue o rótulo). */
 .tcard:not(.add) {
@@ -66,10 +66,10 @@
   min-width: 0;
 }
 .tdh h1 {
-  font: 800 22px/1.1 var(--disp);
+  font: 800 calc(22px * var(--ts))/1.1 var(--disp);
 }
 .tdh .mu {
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 .exlist {
   padding: 4px 12px;
@@ -88,7 +88,7 @@
   padding: 12px;
   border-radius: 14px;
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--bd);
   min-height: 62px;
 }
 .fitem .rd {
@@ -105,11 +105,11 @@
 }
 .fitem b {
   display: block;
-  font: 800 17px/1.15 var(--disp);
+  font: 800 calc(17px * var(--ts))/1.15 var(--disp);
 }
 .fitem small {
   color: var(--mu);
-  font-size: 12px;
+  font-size: calc(12px * var(--ts));
 }
 .fitem.on {
   border: 2px solid var(--ac);
@@ -126,7 +126,7 @@
   background: var(--ac);
 }
 .fitem .badge {
-  font-size: 12px;
+  font-size: calc(12px * var(--ts));
   font-weight: 700;
   color: var(--oa);
   background: var(--ac);

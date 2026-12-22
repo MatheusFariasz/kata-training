@@ -1,4 +1,5 @@
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
+import { LiveRegion } from '../ui/announce'
 import { CraneHost } from '../ui/Crane'
 import { LeavesHost } from '../ui/Leaves'
 import { ToastHost } from '../ui/Toast'
@@ -6,6 +7,7 @@ import { WaveCoverHost } from '../ui/WaveCover'
 import { showsTabs } from './guards'
 import { InstallPrompt } from './InstallPrompt'
 import { ThemeSync } from './ThemeSync'
+import { RouteTitle } from './titles'
 import { UpdatePrompt } from './UpdatePrompt'
 import './layout.css'
 
@@ -88,6 +90,8 @@ export function Layout() {
           ))}
         </nav>
       )}
+      <RouteTitle />
+      <LiveRegion />
       <ThemeSync />
       <UpdatePrompt />
       <InstallPrompt />

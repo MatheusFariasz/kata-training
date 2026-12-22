@@ -121,20 +121,46 @@ describe('ajustes', () => {
     expect(screen.getByRole('button', { name: 'Aumentar Descanso após aquecimento' })).toBeDisabled()
   })
 
-  it('vibração, sons e frases ligam e desligam; tema aplica na hora', async () => {
+  it('vibração e frases ligam e desligam; tema aplica na hora', async () => {
+    Object.defineProperty(navigator, 'vibrate', { value: vi.fn(), configurable: true })
     renderPage()
-    for (const name of ['Vibração', 'Sons tradicionais', 'Frases na tela inicial']) {
+    for (const name of ['Vibração', 'Frases na tela inicial']) {
       const sw = await screen.findByRole('switch', { name })
       expect(sw).toHaveAttribute('aria-checked', 'true')
       await userEvent.click(sw)
       await waitFor(() => expect(sw).toHaveAttribute('aria-checked', 'false'))
     }
-    expect(await getProfile(db)).toMatchObject({ vibration: false, sound: false, quotes: false })
+    expect(await getProfile(db)).toMatchObject({ vibration: false, quotes: false })
 
     await userEvent.click(screen.getByRole('button', { name: 'Escuro' }))
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark')
     expect(screen.getByRole('button', { name: 'Escuro' })).toHaveAttribute('aria-pressed', 'true')
     await waitFor(async () => expect((await getProfile(db))?.theme).toBe('dark'))
+  })
+
+  it('onde o celular não vibra, o ajuste não aparece (FR-014)', async () => {
+    delete (navigator as { vibrate?: unknown }).vibrate
+    renderPage()
+    await screen.findByText('Tema')
+    expect(screen.queryByRole('switch', { name: 'Vibração' })).toBeNull()
+  })
+
+  it('sons: abre a folha, muda um grupo e o resumo acompanha', async () => {
+    renderPage()
+    await userEvent.click(await screen.findByRole('button', { name: /^Sons 100%/ }))
+    const sheet = screen.getByRole('dialog', { name: 'Sons' })
+    await userEvent.click(within(sheet).getByRole('switch', { name: 'Ao registrar série' }))
+    await waitFor(async () => expect(await getProfile(db)).toMatchObject({ soundSet: false, soundRest: true, sound: true }))
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Fechar' }))
+    expect(screen.getByRole('button', { name: /^Sons 2 de 3 · 100%/ })).toBeInTheDocument()
+  })
+
+  it('tamanho do texto aplica na hora e fica na conta', async () => {
+    renderPage()
+    await userEvent.click(await screen.findByRole('button', { name: 'Muito grande' }))
+    expect(document.documentElement).toHaveAttribute('data-text', 'xl')
+    await waitFor(async () => expect((await getProfile(db))?.textSize).toBe('xl'))
+    document.documentElement.removeAttribute('data-text')
   })
 
   it('falha ao salvar mostra "Não foi possível salvar. Tentar novamente" sem perder o ajuste', async () => {

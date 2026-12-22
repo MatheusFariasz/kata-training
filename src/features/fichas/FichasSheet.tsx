@@ -53,7 +53,7 @@ export function FichasSheet({
           Nova
         </button>
       </div>
-      <p className="mu" style={{ fontSize: 12 }}>
+      <p className="mu" style={{ fontSize: 'calc(12px * var(--ts))' }}>
         Trocar de ficha guarda a atual com todo o histórico dela.
       </p>
     </Sheet>

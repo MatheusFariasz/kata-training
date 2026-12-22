@@ -16,7 +16,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font: 800 22px/1 var(--disp);
+  font: 800 calc(22px * var(--ts))/1 var(--disp);
   flex: none;
 }
 .acct .who {
@@ -25,7 +25,7 @@
   overflow-wrap: anywhere;
 }
 .acct b {
-  font: 800 20px/1.1 var(--disp);
+  font: 800 calc(20px * var(--ts))/1.1 var(--disp);
   display: block;
 }
 .acct .link {
@@ -36,7 +36,7 @@
 }
 .set > span small {
   display: block;
-  font-size: 12px;
+  font-size: calc(12px * var(--ts));
   color: var(--mu);
 }
 .mini button:disabled {
@@ -58,6 +58,7 @@
   height: 32px;
   border-radius: 16px;
   background: var(--sf2);
+  border: 1.5px solid var(--bd);
   transition: background 0.2s;
 }
 .sw::after {
@@ -68,15 +69,16 @@
   width: 26px;
   height: 26px;
   border-radius: 50%;
-  background: var(--sf);
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  background: var(--bd);
   transition: transform 0.2s;
 }
 .sw[aria-checked='true']::before {
   background: var(--ac);
+  border-color: var(--ac);
 }
 .sw[aria-checked='true']::after {
   transform: translateX(20px);
+  background: var(--sf);
 }
 .tseg {
   display: flex;
@@ -89,7 +91,7 @@
   min-height: 44px;
   padding: 0 10px;
   border-radius: 8px;
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
   font-weight: 700;
   color: var(--mu);
 }
@@ -104,7 +106,7 @@
   width: 100%;
   min-height: 48px;
   border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  font-size: calc(15px * var(--ts));
   text-align: left;
 }
 .mrow:last-child {
@@ -112,10 +114,10 @@
 }
 .mrow span {
   color: var(--mu);
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 .mrow.red {
-  color: var(--pr);
+  color: var(--prt);
   font-weight: 700;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -123,4 +125,28 @@
   .sw::after {
     transition: none;
   }
+}
+
+/* Sons e avisos (Feature 2) */
+.me-page > .lbl {
+  margin: 4px 2px -4px;
+}
+.notice {
+  padding: 8px 0;
+}
+.notice b {
+  display: block;
+  color: var(--prt);
+}
+.sndg {
+  border-bottom: 1px solid var(--line);
+}
+.sndg .set {
+  border: 0;
+}
+.sndg .link {
+  margin-top: -8px;
+}
+.small {
+  font-size: calc(13px * var(--ts));
 }

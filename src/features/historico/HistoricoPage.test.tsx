@@ -103,11 +103,11 @@ describe('Histórico', () => {
     expect(screen.getByText('B · Costas e bíceps')).toBeInTheDocument()
   })
 
-  it('"Ver séries de cada exercício" lista as séries feitas', async () => {
+  it('"Ver séries" lista as séries feitas', async () => {
     await seed()
     renderAt('/historico/2026-11')
     await userEvent.click(await screen.findByRole('button', { name: '3, treino A' }))
-    await userEvent.click(screen.getByRole('button', { name: 'Ver séries de cada exercício ›' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Ver séries, editar ou apagar ›' }))
     const sheet = screen.getByRole('dialog', { name: 'Treino A · Peito e tríceps' })
     expect(sheet).toHaveTextContent('Supino reto60×10, 60×9')
   })

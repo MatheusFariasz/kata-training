@@ -8,7 +8,7 @@ import { useLiveQuery } from '../../data/useLiveQuery'
 import { playSound, vibrate } from '../../ui/sound'
 import { SunriseHost } from '../../ui/Sunrise'
 import { toast } from '../../ui/Toast'
-import { DEFAULT_PREFS } from './queries'
+import { DEFAULT_PREFS, prefsOf } from './queries'
 import { RestAlarm } from './RestAlarm'
 import { setRestEndHandler } from './workoutStore'
 import { useWakeLock } from './useWakeLock'
@@ -18,10 +18,7 @@ export function TreinoShell() {
   useWakeLock()
   const profile = useLiveQuery(() => db.profiles.get(db.userId), [db])
   const prefs = useRef(DEFAULT_PREFS)
-  if (profile.status === 'ok' && profile.data && !profile.data.deletedAt) {
-    const p = profile.data
-    prefs.current = { restS: p.restS, restWarmS: p.restWarmS, vibration: p.vibration, sound: p.sound }
-  }
+  if (profile.status === 'ok' && profile.data && !profile.data.deletedAt) prefs.current = prefsOf(profile.data)
 
   useEffect(() => {
     setRestEndHandler(() => {

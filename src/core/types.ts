@@ -15,6 +15,10 @@ export interface Row {
 export const THEMES = ['system', 'light', 'dark'] as const
 export type Theme = (typeof THEMES)[number]
 
+/** Tamanho do texto do app (Feature 2, FR-018): padrão, grande e muito grande. */
+export const TEXT_SIZES = ['md', 'lg', 'xl'] as const
+export type TextSize = (typeof TEXT_SIZES)[number]
+
 /** data-model.md › treinos.color, na ordem em que são escolhidas ao criar um treino. */
 export const TREINO_COLORS = ['anil', 'vermelhao', 'pinheiro', 'ocre', 'ameixa', 'sumi'] as const
 export type TreinoColor = (typeof TREINO_COLORS)[number]
@@ -60,7 +64,13 @@ export interface Profile extends Row {
   restS: number
   restWarmS: number
   vibration: boolean
+  /** Algum grupo de som ligado; só para versões antigas do app. Use soundPrefsOf. */
   sound: boolean
+  soundSet: boolean
+  soundRest: boolean
+  soundRecord: boolean
+  volume: number
+  textSize: TextSize
   quotes: boolean
   theme: Theme
   tipsSeen: string[]
@@ -99,6 +109,13 @@ export interface FichaExercise extends Row {
   note: string | null
 }
 
+/** Séries previstas de um exercício no dia do treino. */
+export interface PlannedSets {
+  /** fichaExerciseId */
+  id: string
+  sets: number
+}
+
 export interface Session extends Row {
   fichaId: string
   treinoId: string
@@ -118,6 +135,8 @@ export interface Session extends Row {
   /** [] = "Nenhuma"; null = pulou a pergunta. */
   pain: PainSpot[] | null
   note: string | null
+  /** O que a ficha previa ao concluir; null (ou ausente) nos treinos de antes da Feature 2. */
+  planned: PlannedSets[] | null
 }
 
 export interface SetLog extends Row {
@@ -146,6 +165,7 @@ export interface RestAlarm extends Row {
   fireAt: string
   status: 'pending' | 'sent' | 'canceled'
   exerciseName: string
+  kind: 'rest' | 'test'
 }
 
 /** Uma série como as regras enxergam: carga e repetições. */

@@ -4,7 +4,7 @@
   padding: 20px 0 max(16px, env(safe-area-inset-bottom, 0px));
 }
 .onb h1 {
-  font: 800 30px/1.1 var(--disp);
+  font: 800 calc(30px * var(--tsb))/1.1 var(--disp);
   text-wrap: balance;
 }
 .onb-hero {
@@ -37,7 +37,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
-  font-size: 14px;
+  font-size: calc(14px * var(--ts));
 }
 .onb .link.center {
   justify-self: center;
@@ -50,9 +50,9 @@
   min-height: 52px;
   border-radius: 14px;
   background: var(--sf);
-  border: 1px solid var(--line);
+  border: 1px solid var(--bd);
   font-weight: 700;
-  font-size: 16px;
+  font-size: calc(16px * var(--ts));
   display: flex;
   align-items: center;
   justify-content: center;
@@ -68,7 +68,7 @@
   align-items: center;
   gap: 10px;
   color: var(--mu);
-  font-size: 13px;
+  font-size: calc(13px * var(--ts));
 }
 .onb .or::before,
 .onb .or::after {
@@ -81,7 +81,7 @@
   width: 100%;
   text-align: left;
   background: var(--sf);
-  border: 1px solid var(--line);
+  border: 1px solid var(--bd);
   border-radius: 16px;
   padding: 14px;
   display: grid;
@@ -89,11 +89,11 @@
   color: var(--fg);
 }
 .ocard b {
-  font: 800 18px/1.2 var(--disp);
+  font: 800 calc(18px * var(--ts))/1.2 var(--disp);
 }
 .ocard small {
   color: var(--mu);
-  font-size: 13.5px;
+  font-size: calc(13.5px * var(--ts));
   line-height: 1.4;
 }
 .ocard[aria-pressed='true'] {
@@ -112,7 +112,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--line);
+  background: var(--bd);
 }
 .onb .qdots i.on {
   background: var(--ac);

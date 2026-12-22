@@ -46,6 +46,7 @@ export async function startSession(db: KataDb, treinoId: string, opts: { countsI
       energy: null,
       pain: null,
       note: null,
+      planned: null,
     }
     await saveRow(db, 'sessions', s)
     return s
@@ -94,15 +95,20 @@ export interface Answers {
 
 export const NOTE_MAX = 500
 
+/** Confere as respostas do questionário e limpa a nota. */
+export function checkAnswers({ effort, energy, pain, note: raw }: Answers): Answers {
+  const note = raw?.trim() || null
+  if (note && note.length > NOTE_MAX) throw new RuleError(`A nota pode ter até ${NOTE_MAX} caracteres.`)
+  if (effort !== null && !(Number.isInteger(effort) && effort >= 1 && effort <= 5)) throw new RuleError('Esforço vai de 1 a 5.')
+  return { effort, energy, pain, note }
+}
+
 /**
  * Salvar (FR-041): o treino vira `done` com hora de término, respostas e `complete`
  * (data-model.md › sessions.complete, sessions.counts_in_queue fica como começou).
  */
 export async function finishSession(db: KataDb, sessionId: string, answers: Answers): Promise<Session> {
-  const note = answers.note?.trim() || null
-  if (note && note.length > NOTE_MAX) throw new RuleError(`A nota pode ter até ${NOTE_MAX} caracteres.`)
-  if (answers.effort !== null && !(Number.isInteger(answers.effort) && answers.effort >= 1 && answers.effort <= 5))
-    throw new RuleError('Esforço vai de 1 a 5.')
+  const clean = checkAnswers(answers)
   return db.transaction('rw', db.sessions, db.setLogs, db.fichaExercises, db.outbox, async () => {
     const s = await db.sessions.get(sessionId)
     if (!s || s.deletedAt || s.status !== 'in_progress') throw new RuleError('Este treino já foi concluído.')
@@ -115,10 +121,8 @@ export async function finishSession(db: KataDb, sessionId: string, answers: Answ
       status: 'done',
       finishedAt: new Date().toISOString(),
       complete,
-      effort: answers.effort,
-      energy: answers.energy,
-      pain: answers.pain,
-      note,
+      planned: exs.map((e) => ({ id: e.id, sets: e.sets })),
+      ...clean,
     }
     await saveRow(db, 'sessions', done)
     return done

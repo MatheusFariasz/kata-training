@@ -1,5 +1,6 @@
 // Detalhe do treino (US4): exercícios, editar nome e cor, excluir e adicionar exercício.
 import { useState } from 'react'
+import { PageTitle } from '../../ui/usePageTitle'
 import { Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { useDb } from '../../app/DbContext'
 import { letterOf, type FichaExercise } from '../../core/types'
@@ -76,6 +77,7 @@ export function TreinoDetail() {
         </button>
         <TagSeal letter={letter} color={treino.color} />
         <div className="tdh">
+          <PageTitle title={treino.name} />
           <h1>{treino.name}</h1>
           <span className="mu">
             Treino {letter}
