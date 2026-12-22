@@ -232,8 +232,8 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 - [X] T089 [US5] Implementar as telas `src/features/entrada/ContaPage.tsx` (logo "Mar raso", Google, e-mail, entrar, esqueci a senha) e `src/features/entrada/NovaSenhaPage.tsx` usando `src/data/auth.ts` (data-model.md › profiles.name); passar T085
 - [X] T090 [US5] Implementar `src/features/entrada/PrimeiraFichaPage.tsx` e `src/features/entrada/PerguntasPage.tsx` (do zero cria o treino A vazio e abre o detalhe com a dica); passar T086
 - [X] T091 [US5] Implementar o mecanismo de dicas em `src/features/dicas/Coach.tsx`, os textos do protótipo por tela em `src/features/dicas/tips.ts` e os dados de exemplo em `src/features/dicas/demoData.ts`; passar T087
-- [ ] T092 [P] [US5] [Dono] Criar no Google Cloud o projeto, a tela de consentimento e as credenciais OAuth (Web) com o retorno do Supabase, e colar ID e segredo no Supabase em Authentication → Google (tarefa 5)
-- [ ] T093 [P] [US5] [Dono] No Supabase real, ligar o login por e-mail com confirmação e cadastrar as URLs permitidas (tarefa 4)
+- [X] T092 [P] [US5] [Dono] Criar no Google Cloud o projeto, a tela de consentimento e as credenciais OAuth (Web) com o retorno do Supabase, e colar ID e segredo no Supabase em Authentication → Google (tarefa 5)
+- [X] T093 [P] [US5] [Dono] No Supabase real, ligar o login por e-mail com confirmação e cadastrar as URLs permitidas (tarefa 4)
 - [X] T094 [P] [US5] Escrever testes de componente do aviso de instalar (aparece a cada carregamento da página no navegador sem o app instalado e não reaparece ao voltar de outra aba sem recarregar; não aparece em `display-mode: standalone` nem em `/treino*`; Android usa `beforeinstallprompt`; iPhone mostra o passo a passo e, fora do Safari, orienta abrir no Safari; outros navegadores mostram o caminho pelo menu; "Agora não" fecha só até a próxima abertura) em `src/app/InstallPrompt.test.tsx`
 - [X] T095 [US5] Implementar a detecção de instalação e de plataforma em `src/app/installState.ts` e o aviso em `src/app/InstallPrompt.tsx` (FR-057, depois da aprovação em T017); passar T094
 - [X] T096 [US5] Escrever e passar o fluxo "entrar e ficha pronta" e o de "Esqueci a senha" (e-mail pego no Inbucket do Supabase local) e o aviso de instalar (aparece no navegador comum; não aparece com `display-mode: standalone` emulado) em `e2e/entrada.spec.ts`
@@ -367,7 +367,7 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 - [X] T142 [Dono] Criar a conta na Vercel com o GitHub, importar `kata-training` com o nome `kata-treino` (`kata-training` já estava em uso) e cadastrar `VITE_SUPABASE_URL`, `VITE_SUPABASE_PUBLISHABLE_KEY` e `VITE_VAPID_PUBLIC_KEY` (tarefa 6)
 - [X] T143 Aplicar as migrações e as funções no Supabase real (`supabase db push`, `supabase functions deploy`) e conferir a primeira publicação em `https://kata-treino.vercel.app`
 - [X] T144 Rodar o quickstart inteiro (portões, fluxos de ponta a ponta, conferência no Chrome lado a lado com `docs/prototipo.html`) conforme [quickstart.md](./quickstart.md); medir 20 alarmes de descanso no Supabase local e registrar o atraso (meta SC-008: 95% em até 10 s); conferir que todos os textos estão em português do Brasil com palavras de academia (FR-055)
-- [ ] T145 [Dono] Testar no próprio celular: instalar, entrar com Google, permitir notificações, treinar com o celular bloqueado e em modo avião (tarefa 11)
+- [X] T145 [Dono] Testar no próprio celular: instalar, entrar com Google, permitir notificações, treinar com o celular bloqueado e em modo avião (tarefa 11)
 - [ ] T146 [Dono] Teste com 5 pessoas que treinam, cronometrando criar conta e ficha pronta (menos de 2 min) e concluir com o questionário (menos de 30 s), sem ajuda (SC-004, SC-005, SC-009; tarefa 13 da spec)
 
 ---
