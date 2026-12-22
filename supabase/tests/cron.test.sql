@@ -1,7 +1,7 @@
 -- Agendador do fim do descanso (contracts/database.md › Agendador; migração 0004).
 begin;
 create extension if not exists pgtap with schema extensions;
-select plan(16);
+select plan(18);
 
 -- O job existe, a cada 5 s, e só roda a função de verificação.
 select is(
@@ -38,7 +38,9 @@ select is(
 select is(
   (select url from net.http_request_queue order by id desc limit 1), 'http://funcao.teste/send-rest-alarms', 'chamada vai para a função');
 
--- claim_rest_alarms: só pendentes vencidos, e marca como enviados.
+-- claim_rest_alarms: só pendentes vencidos, e marca como enviados. Roda como a função de verdade
+-- (service_role): se faltar um grant, o teste quebra.
+set local role service_role;
 select results_eq(
   $$select id, exercise_name, endpoint from public.claim_rest_alarms(100)$$,
   $$values ('d0000000-0000-0000-0000-000000000014'::uuid, 'Supino reto'::text, 'https://push.teste/d'::text)$$,
@@ -47,6 +49,12 @@ select is((select status::text from public.rest_alarms where id = 'd0000000-0000
 select is_empty($$select * from public.claim_rest_alarms(100)$$, 'segunda chamada não repete');
 select is((select status::text from public.rest_alarms where id = 'd0000000-0000-0000-0000-000000000011'), 'pending', 'futuro continua pendente');
 select is((select status::text from public.rest_alarms where id = 'd0000000-0000-0000-0000-000000000012'), 'canceled', 'cancelado continua cancelado');
+
+-- Inscrição que não existe mais (404/410): a função apaga pelo id.
+select lives_ok(
+  $$delete from public.push_subscriptions where id = 'd0000000-0000-0000-0000-0000000000ff'$$, 'função apaga inscrição');
+select throws_ok($$delete from public.rest_alarms$$, '42501', null, 'função não apaga alarmes');
+reset role;
 
 -- Quem entrou não chama as funções do agendador.
 set local role authenticated;
