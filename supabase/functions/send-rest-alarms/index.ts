@@ -13,6 +13,7 @@ const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE
 interface ClaimRow {
   id: string
   exercise_name: string
+  kind: 'rest' | 'test'
   subscription_id: string
   endpoint: string
   p256dh: string
@@ -29,6 +30,7 @@ Deno.serve((req) =>
         (r): DueAlarm => ({
           id: r.id,
           exerciseName: r.exercise_name,
+          kind: r.kind,
           subscription: { id: r.subscription_id, endpoint: r.endpoint, p256dh: r.p256dh, auth: r.auth },
         }),
       )

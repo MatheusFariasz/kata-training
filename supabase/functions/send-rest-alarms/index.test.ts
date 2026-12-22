@@ -76,3 +76,9 @@ Deno.test('sem alarme vencido: 200 com zero', async () => {
   const res = await handle(call(`Bearer ${SECRET}`), f.deps)
   assertEquals(await res.json(), { sent: 0, failed: 0 })
 })
+
+Deno.test('aviso de teste diz que é um teste e abre Pessoal', async () => {
+  const f = fake([{ ...alarm('a1', 's1'), kind: 'test' }])
+  await handle(call(`Bearer ${SECRET}`), f.deps)
+  assertEquals(f.sent[0].payload, { type: 'test', title: 'Aviso de teste', body: 'Tudo certo: o fim do descanso vai chegar assim.', url: '/pessoal' })
+})
