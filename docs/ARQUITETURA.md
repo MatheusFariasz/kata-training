@@ -98,7 +98,7 @@ Comandos: `npm test`, `npm run test:watch`, `npm run typecheck`, `npm run test:d
 - **Recorde:** 1RM estimado (Epley: `carga × (1 + reps/30)`). Fora do modo recorde, a meta nunca vem pronta para bater recorde. O modo recorde sugere o mínimo que passa.
   - **Recorde programado:** feito no modo recorde. Mostra o sol vermelho.
   - **Recorde surpresa:** feito fora do modo recorde. Mostra o sol dourado.
-- **Faixa (ritmo rápido):** treino completo vale 1 ponto e pela metade vale 0,5. Com 4 ou mais semanas seguidas de ficha completa, cada treino vale ×1,5. São 7 faixas, cada uma com 4 graus.
+- **Faixa (ritmo rápido):** treino completo vale 1 ponto e pela metade vale 0,5. Com 4 ou mais semanas seguidas de ficha completa, cada treino vale ×1,5. São 7 faixas, cada uma com 4 graus. Ficar sem treinar não baixa a faixa; apagar ou corrigir um treino salvo recalcula os pontos e pode baixá-la.
 
 | Faixa | Branca | Amarela | Laranja | Verde | Azul | Marrom | Preta |
 |---|---|---|---|---|---|---|---|
@@ -122,8 +122,8 @@ Comandos: `npm test`, `npm run test:watch`, `npm run typecheck`, `npm run test:d
   - lembrete de treino;
   - treino avulso;
   - semana leve;
-  - editar e apagar treino no histórico;
   - reordenar exercícios arrastando.
+- **Feito na Feature 2** (`specs/002-ajustes-acessibilidade-historico/`): editar e apagar treino no Histórico, sons em 3 grupos com volume, aviso do descanso em Pessoal, contraste, tamanho do texto e leitor de tela.
 - **Biblioteca:** pelo menos 100 exercícios com busca, e a opção de criar um que não está na lista.
 - **Fora do MVP:**
   - calculadora de anilhas;

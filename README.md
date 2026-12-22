@@ -5,7 +5,8 @@ ukiyo-e (A Grande Onda de Kanagawa, Hokusai, c. 1831, domínio público).
 
 - Protótipo navegável: `docs/prototipo.html`
 - Arquitetura: `docs/ARQUITETURA.md`
-- Especificação, plano e tarefas (Spec Kit): `specs/001-kata-mvp/`
+- Especificação, plano e tarefas (Spec Kit): `specs/001-kata-mvp/` e
+  `specs/002-ajustes-acessibilidade-historico/`
 
 ## Stack
 
