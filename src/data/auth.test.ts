@@ -13,6 +13,7 @@ function fakeAuthClient(over: Partial<AuthClient> = {}): AuthClient {
     signUp: vi.fn(async () => ({ data: { session: session() }, error: null })),
     signInWithPassword: vi.fn(async () => ({ data: { session: session() }, error: null })),
     signInWithOAuth: vi.fn(async () => ({ error: null })),
+    signInWithIdToken: vi.fn(async () => ({ data: { session: session() }, error: null })),
     resetPasswordForEmail: vi.fn(async () => ({ error: null })),
     updateUser: vi.fn(async () => ({ error: null })),
     signOut: vi.fn(async () => ({ error: null })),
@@ -96,10 +97,32 @@ describe('ações de conta', () => {
     expect(currentDb()).toBeNull()
   })
 
-  it('Google volta para a raiz do app', async () => {
+  it('Google sem ID do cliente passa pelo Supabase e volta para a raiz do app', async () => {
     const c = fakeAuthClient()
     await createAuth(c).signInWithGoogle()
     expect(c.signInWithOAuth).toHaveBeenCalledWith({ provider: 'google', options: { redirectTo: `${location.origin}/` } })
+  })
+
+  it('Google com ID do cliente vai direto, sem passar pelo endereço do Supabase', async () => {
+    const c = fakeAuthClient()
+    const go = vi.fn()
+    await createAuth(c, undefined, { clientId: 'cliente-1', go }).signInWithGoogle()
+    expect(c.signInWithOAuth).not.toHaveBeenCalled()
+    expect(go).toHaveBeenCalledWith(expect.stringMatching(/^https:\/\/accounts\.google\.com\/.*client_id=cliente-1/))
+  })
+
+  it('volta do Google: troca o comprovante pela sessão e abre o banco', async () => {
+    const c = fakeAuthClient()
+    const auth = createAuth(c)
+    await auth.finishGoogle('comprovante', 'nonce-1')
+    expect(c.signInWithIdToken).toHaveBeenCalledWith({ provider: 'google', token: 'comprovante', nonce: 'nonce-1' })
+    expect(auth.store.getState()).toMatchObject({ status: 'signedIn', userId: A })
+  })
+
+  it('volta do Google recusada pelo Supabase: repassa o erro e não entra', async () => {
+    const auth = createAuth(fakeAuthClient({ signInWithIdToken: vi.fn(async () => ({ data: { session: null }, error: new Error('Bad ID token') })) }))
+    await expect(auth.finishGoogle('ruim', 'nonce-1')).rejects.toThrow('Bad ID token')
+    expect(currentDb()).toBeNull()
   })
 
   it('esqueci a senha manda o link para /nova-senha', async () => {

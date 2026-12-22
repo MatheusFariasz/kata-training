@@ -2,12 +2,15 @@
 import { useSyncExternalStore } from 'react'
 import { createAuth, type Auth, type AuthState } from '../data/auth'
 import { currentDb, type KataDb, type SyncTable } from '../data/db'
+import { takeGoogleReturn } from '../data/googleLogin'
 import { onLocalWrite } from '../data/repos/base'
 import { supabase, supabaseSyncClient } from '../data/supabase'
 import { pullChanges } from '../data/sync/pull'
 import { pushOutbox } from '../data/sync/push'
 import { createSyncScheduler, type SyncScheduler } from '../data/sync/scheduler'
 import { useLiveQuery } from '../data/useLiveQuery'
+import { authMessage } from '../features/entrada/authMessage'
+import { toast } from '../ui/Toast'
 import type { GuardState } from './guards'
 
 let auth: Auth | null = null
@@ -28,15 +31,22 @@ async function markAttempted(db: KataDb) {
 const LOCAL_WRITE_DELAY_MS = 800
 
 export function getAuth(): Auth {
-  auth ??= createAuth(supabase().auth, async () => {
-    const { error } = await supabase().functions.invoke('delete-account', { body: { confirm: 'EXCLUIR' } })
-    if (error) throw error
-  })
+  const clientId = import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined
+  auth ??= createAuth(
+    supabase().auth,
+    async () => {
+      const { error } = await supabase().functions.invoke('delete-account', { body: { confirm: 'EXCLUIR' } })
+      if (error) throw error
+    },
+    clientId ? { clientId, go: (url) => location.assign(url) } : null,
+  )
   return auth
 }
 
 /** Liga o login e, com conta aberta, a sincronização. Chamado uma vez no main. */
 export async function startApp(): Promise<void> {
+  // Antes do getAuth: o cliente do Supabase também lê o endereço ao ser criado.
+  const google = takeGoogleReturn()
   const a = getAuth()
   a.listen()
   onLocalWrite(() => {
@@ -64,6 +74,13 @@ export async function startApp(): Promise<void> {
       sync.start()
     }
   })
+  if (google?.kind === 'token') {
+    try {
+      return await a.finishGoogle(google.idToken, google.nonce)
+    } catch (e) {
+      toast.show({ text: authMessage(e) })
+    }
+  } else if (google?.kind === 'failed') toast.show({ text: authMessage(null) })
   await a.init()
 }
 

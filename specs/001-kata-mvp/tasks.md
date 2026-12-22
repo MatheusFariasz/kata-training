@@ -369,6 +369,7 @@ Projeto único: `src/` (app), `supabase/` (nuvem), `e2e/` (Playwright), conforme
 - [X] T144 Rodar o quickstart inteiro (portões, fluxos de ponta a ponta, conferência no Chrome lado a lado com `docs/prototipo.html`) conforme [quickstart.md](./quickstart.md); medir 20 alarmes de descanso no Supabase local e registrar o atraso (meta SC-008: 95% em até 10 s); conferir que todos os textos estão em português do Brasil com palavras de academia (FR-055)
 - [X] T145 [Dono] Testar no próprio celular: instalar, entrar com Google, permitir notificações, treinar com o celular bloqueado e em modo avião (tarefa 11)
 - [ ] T146 [Dono] Teste com 5 pessoas que treinam, cronometrando criar conta e ficha pronta (menos de 2 min) e concluir com o questionário (menos de 30 s), sem ajuda (SC-004, SC-005, SC-009; tarefa 13 da spec)
+- [ ] T147 [US5] Receber o login com Google no próprio app, para a tela do Google mostrar o endereço do Kata: `src/data/googleLogin.ts` (com testes), `src/data/auth.ts`, `src/app/session.ts` e o endereço do app na credencial do Google Cloud (research R4)
 
 ---
 

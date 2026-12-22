@@ -3,6 +3,7 @@
 // última conta que entrou neste aparelho e só pede login de novo quando houver rede.
 import { createStore, type StoreApi } from 'zustand/vanilla'
 import { closeAccountDb, deleteAccountDb, openAccountDb } from './db'
+import { googleAuthUrl } from './googleLogin'
 
 type Err = { message: string } | null
 interface SessionLike {
@@ -16,6 +17,7 @@ export interface AuthClient {
   signUp(args: { email: string; password: string; options?: { data?: Record<string, unknown>; emailRedirectTo?: string } }): Promise<{ data: { session: SessionLike | null }; error: Err }>
   signInWithPassword(args: { email: string; password: string }): Promise<{ data: { session: SessionLike | null }; error: Err }>
   signInWithOAuth(args: { provider: 'google'; options?: { redirectTo?: string } }): Promise<{ error: Err }>
+  signInWithIdToken(args: { provider: 'google'; token: string; nonce: string }): Promise<{ data: { session: SessionLike | null }; error: Err }>
   resetPasswordForEmail(email: string, options?: { redirectTo?: string }): Promise<{ error: Err }>
   updateUser(attrs: { password?: string; email?: string }, options?: { emailRedirectTo?: string }): Promise<{ error: Err }>
   signOut(): Promise<{ error: Err }>
@@ -46,11 +48,21 @@ const writeLast = (id: string | null) => {
   }
 }
 
+/** Login com Google recebido pelo próprio app; sem ele, passa pelo endereço do Supabase. */
+export interface GoogleLogin {
+  clientId: string
+  go(url: string): void
+}
+
 /**
  * `deleteRemote` chama a função delete-account (contracts/edge-functions.md). Fica fora do AuthClient
  * porque não é do `supabase.auth`.
  */
-export function createAuth(client: AuthClient, deleteRemote: () => Promise<void> = () => Promise.reject(new Error('sem função'))) {
+export function createAuth(
+  client: AuthClient,
+  deleteRemote: () => Promise<void> = () => Promise.reject(new Error('sem função')),
+  google: GoogleLogin | null = null,
+) {
   const store: StoreApi<AuthState> = createStore<AuthState>(() => ({ status: 'loading', userId: null, email: null, offline: false }))
 
   async function enter(userId: string, email: string | null, offline = false) {
@@ -107,8 +119,16 @@ export function createAuth(client: AuthClient, deleteRemote: () => Promise<void>
   }
 
   async function signInWithGoogle() {
+    if (google) return google.go(await googleAuthUrl(google.clientId, location.origin))
     const { error } = await client.signInWithOAuth({ provider: 'google', options: { redirectTo: `${location.origin}/` } })
     if (error) throw error
+  }
+
+  /** Volta do Google: troca o comprovante de identidade por uma sessão. */
+  async function finishGoogle(idToken: string, nonce: string) {
+    const { data, error } = await client.signInWithIdToken({ provider: 'google', token: idToken, nonce })
+    if (error) throw error
+    if (data.session) await enter(data.session.user.id, data.session.user.email ?? null)
   }
 
   async function forgotPassword(email: string) {
@@ -153,7 +173,7 @@ export function createAuth(client: AuthClient, deleteRemote: () => Promise<void>
     leave()
   }
 
-  return { store, init, listen, signUp, signIn, signInWithGoogle, forgotPassword, setNewPassword, changeEmail, signOut, deleteAccount }
+  return { store, init, listen, signUp, signIn, signInWithGoogle, finishGoogle, forgotPassword, setNewPassword, changeEmail, signOut, deleteAccount }
 }
 
 export type Auth = ReturnType<typeof createAuth>

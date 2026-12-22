@@ -20,6 +20,7 @@ function fakeClient(over: Partial<AuthClient> = {}): AuthClient {
     signUp: vi.fn(async () => ({ data: { session }, error: null })),
     signInWithPassword: vi.fn(async () => ({ data: { session }, error: null })),
     signInWithOAuth: vi.fn(async () => ({ error: null })),
+    signInWithIdToken: vi.fn(async () => ({ data: { session: null }, error: null })),
     resetPasswordForEmail: vi.fn(async () => ({ error: null })),
     updateUser: vi.fn(async () => ({ error: null })),
     signOut: vi.fn(async () => ({ error: null })),

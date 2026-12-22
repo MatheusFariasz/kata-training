@@ -48,7 +48,9 @@ aqui ficam só os pontos que a spec abriu.
 ## R4. Conta e login
 
 - **Decisão**: Supabase Auth com e-mail e senha (confirmação por e-mail, "Esqueci a senha" por link que
-  abre `/nova-senha`) e Google (OAuth com redirecionamento). A sessão fica salva pelo `supabase-js`. Ao
+  abre `/nova-senha`) e Google (OAuth com redirecionamento). O Google devolve o comprovante de identidade
+  (`id_token`, com `state` e `nonce`) para o próprio app, que o troca por uma sessão com `signInWithIdToken`:
+  assim a tela do Google mostra `kata-treino.vercel.app`, e não o endereço do Supabase. A sessão fica salva pelo `supabase-js`. Ao
   abrir sem rede com sessão salva, o app entra direto no banco local; se o token expirou, o app segue
   offline e só pede login de novo quando houver rede e a renovação falhar.
 - **Por quê**: o princípio II (v2.0.0) exige conta antes do primeiro uso e uso offline depois de entrar.
